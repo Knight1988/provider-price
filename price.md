@@ -1,225 +1,245 @@
 # Bảng Giá Dịch Vụ / Price List
 
----
-
-## 🥇 VIP-100
-
-| Thông tin | Chi tiết |
-|-----------|----------|
-| **Giá (VND)** | 1.200.000 đ |
-| **Giá (Crypto)** | $60 |
-| **Credit hàng ngày** | $100 / ngày (reset mỗi ngày) |
-| **Thời hạn** | 30 ngày |
-| **AI Models** | Tất cả các mô hình AI |
-
-### Tính năng:
-- ✅ Reset $100 credit mỗi ngày
-- ✅ 30 ngày sử dụng
-- ✅ Bao gồm tất cả các mô hình AI
-
-### Thanh toán:
-- 💳 **[Buy Now](#)** — Thanh toán thông thường
-- 🪙 **[Mua bằng Crypto](#)** — Thanh toán bằng tiền điện tử ($60)
+> **Cập nhật:** 2026-08-18
 
 ---
 
-## 🥈 VIP-200
+## 🌐 OpenClaude (open-claude.com)
 
-| Thông tin | Chi tiết |
-|-----------|----------|
-| **Giá (VND)** | 2.000.000 đ |
-| **Giá (Crypto)** | $100 |
-| **Credit hàng ngày** | $200 / ngày (reset mỗi ngày) |
-| **Thời hạn** | 30 ngày |
-| **AI Models** | Tất cả các mô hình AI |
+> Nguồn: [open-claude.com/models](https://open-claude.com/models) · [open-claude.com/#pricing](https://open-claude.com/#pricing)
+> OpenAI-compatible endpoint. **Không có cache pricing riêng.**
 
-### Tính năng:
-- ✅ Reset $200 credit mỗi ngày
-- ✅ 30 ngày sử dụng
-- ✅ Bao gồm tất cả các mô hình AI
+### Gói VIP
 
-### Thanh toán:
-- 💳 **[Buy Now](#)** — Thanh toán thông thường
-- 🪙 **[Mua bằng Crypto](#)** — Thanh toán bằng tiền điện tử ($100)
+| Gói | Giá (VND) | Giá (Crypto) | Budget/ngày | Thời hạn |
+|-----|----------:|-----------:|------------:|---------|
+| **VIP-100** | 1.200.000 đ | $60 | $100/ngày (reset) | 30 ngày |
+| **VIP-200** | 2.000.000 đ | $100 | $200/ngày (reset) | 30 ngày |
 
----
+### Pay-As-You-Go (top-up)
 
-> **Lưu ý:** "Reset $100/ngày" hay "Reset $200/ngày" có nghĩa là **credit sử dụng AI được nạp lại mỗi ngày** theo mức gói tương ứng. Credit không dùng hết trong ngày sẽ **không cộng dồn** sang ngày tiếp theo.
+| Nạp (VND) | Tương đương | Bonus |
+|----------:|------------:|------:|
+| 100.000 đ | $100 quota | — |
+| 200.000 đ | $210 quota | +5% |
+| 500.000 đ | $560 quota | +12% |
+| 1.000.000 đ | $1,200 quota | +20% |
+| 2.000.000 đ | $2,600 quota | +30% |
 
----
+> Credit không hết hạn. Thanh toán bằng VND hoặc Crypto.
 
-## 🤖 Model Pricing (per 1M tokens)
+### Model Pricing (per 1M tokens)
 
-> Nguồn: [open-claude.com/models](https://open-claude.com/models)
-
-### 🟣 Anthropic
-
-| Model | Tags | Input | Cache Read | Cache Write 5m | Cache Write 1h | Output |
-|-------|------|-------|------------|----------------|----------------|--------|
-| `claude-opus-4-7` | Flagship | $5.00 | $0.50 | $6.25 | $10.00 | $25.00 |
-| `claude-opus-4-8` | Flagship | $5.00 | $0.50 | $6.25 | $10.00 | $25.00 |
-| `claude-opus-4-6` | Flagship | $5.00 | $0.50 | $6.25 | $10.00 | $25.00 |
-| `claude-opus-4-5` | Powerful | $5.00 | $0.50 | $6.25 | $10.00 | $25.00 |
-| `claude-sonnet-4-6` | — | $3.00 | $0.30 | $3.75 | $6.00 | $15.00 |
-| `claude-sonnet-4-5` | — | $3.00 | $0.30 | $3.75 | $6.00 | $15.00 |
-| `claude-haiku-4-5` | Fast | $1.00 | $0.10 | $1.25 | $2.00 | $5.00 |
-
-> **Prompt cache:** Cache Read = 10% giá input thường; Cache Write 5m = 125%; Cache Write 1h = 200%. Đơn vị của tất cả cột là **USD/1M tokens**.
-
-#### Đối chiếu chi phí OpenClaude
-
-Công thức khi không có Cache Write:
-
-```text
-Cost = Input × Input rate + Cached × Cache Read rate + Output × Output rate
-```
-
-| Model | Input | Cached | Output | Chi phí cache | Tổng chính xác | OpenClaude |
-|-------|------:|-------:|-------:|--------------:|---------------:|-----------:|
-| `claude-sonnet-4-6` | 30.321 | 268 | 6.631 | $0.0000804 | $0.1905084 | $0.1905 |
-| `claude-opus-4-8` | 46 | 65 | 1.274 | $0.0000325 | $0.0321125 | $0.0321 |
-| `claude-opus-4-8` | 30.062 | 268 | 341 | $0.0001340 | $0.1589690 | $0.1590 |
-
-- Tổng 3 request thành công: **$0.3815899** (hiển thị **$0.3816**).
-- 601 cached tokens tốn **$0.0002469**, thay vì **$0.0024690** theo giá input thường.
-- Tiết kiệm nhờ cache: **$0.0022221** (90% trên phần cached, khoảng 0,58% tổng hóa đơn).
-- Cache hit của mẫu là **601 / (60.429 + 601) ≈ 0,98%** tổng prompt tokens; tỷ lệ này thấp nên mức tiết kiệm trên toàn hóa đơn còn nhỏ.
-- Cột `Input` là token không cache; `Cached` được tính riêng. Hai request `Failed` không có usage nên không phát sinh phí token trong bảng này.
-
-### 🟢 OpenAI
+#### 🟣 Anthropic
 
 | Model | Tags | Input | Output |
-|-------|------|-------|--------|
-| `gpt-5.4-image` | Flagship | $40.00 | $150.00 |
+|-------|------|------:|-------:|
+| `fable-5` | Flagship | $10.00 | $50.00 |
+| `claude-opus-4-8` | Flagship | $5.00 | $25.00 |
+| `claude-opus-4-8-thinking` | Flagship | $5.00 | $25.00 |
+| `claude-opus-4-7` | Flagship | $5.00 | $25.00 |
+| `claude-opus-4-7-thinking` | Flagship | $5.00 | $25.00 |
+| `claude-opus-4-6` | Flagship | $5.00 | $25.00 |
+| `claude-opus-4-6-thinking` | Flagship | $5.00 | $25.00 |
+| `claude-opus-4-5` | Powerful | $5.00 | $25.00 |
+| `claude-sonnet-5` | — | $3.00 | $15.00 |
+| `claude-sonnet-4-6` | — | **$2.00** | **$10.00** |
+| `claude-haiku-4-5` | Fast | $1.00 | $5.00 |
+
+> ⚡ `claude-sonnet-4-6` tại OpenClaude = **$2/$10** — rẻ hơn 33% so với Anthropic gốc ($3/$15).
+> OpenClaude **không có `claude-opus-5`**. `fable-5` là Anthropic flagship cao nhất.
+
+#### 🟢 OpenAI
+
+| Model | Tags | Input | Output |
+|-------|------|------:|-------:|
+| `gpt-5.6-sol` | Code | $5.00 | $30.00 |
+| `gpt-5.6-terra` | Code | $2.50 | $15.00 |
+| `gpt-5.6` | Code | $5.00 | $30.00 |
 | `gpt-5.5-xhigh` | Code | $7.50 | $35.00 |
+| `gpt-5.5-high` | Code | $5.00 | $30.00 |
 | `gpt-5.5` | Code | $5.00 | $30.00 |
-| `gpt-5.4-xhigh` | Flagship | $3.00 | $20.00 |
-| `gpt-5.4` | Flagship | $2.50 | $15.00 |
+| `codex-auto-review` | Code | $5.00 | $30.00 |
 | `gpt-5` | — | $1.25 | $10.00 |
-| `gpt-image-2` | — | $8.00 | $30.00 |
+| `gpt-5.4-mini` | Flagship | $2.50 | $15.00 |
 
-### 🔵 Xiaomi
+#### 🔵 Xiaomi
 
 | Model | Tags | Input | Output |
-|-------|------|-------|--------|
+|-------|------|------:|-------:|
 | `mimo-v2.5-tts` | — | $2.00 | $6.00 |
 | `mimo-v2.5-pro` | Code, Fast | $1.00 | $3.00 |
-| `mimo-v2.5` | Fast | $1.00 | $5.00 |
 
-### ⚫ xAI
+#### ⚫ xAI / Other
 
 | Model | Tags | Input | Output |
-|-------|------|-------|--------|
-| `glm-5.1` | — | $1.50 | $5.00 |
-| `deepseek-v4-flash` | Fast | $0.14 | $0.28 |
+|-------|------|------:|-------:|
+| `deepseek-v3.2` | Fast | $0.30 | $0.50 |
+| `deepseek-3.2` | — | $0.30 | $0.50 |
+| `glm-5` | — | $1.00 | $3.50 |
+| `minimax-m2.1` | Fast | $1.00 | $5.00 |
 
 ---
 
-## 🐾 Techopenclaw Pricing
+## 🐾 Techopenclaw (techopenclaw.com)
 
 > Nguồn: [techopenclaw.com/#pricing](https://techopenclaw.com/#pricing)
-> Thanh toán bằng VND qua PayOS. Đơn vị: **credit** (xem bảng quy đổi bên dưới).
+> Thanh toán bằng VND qua PayOS. Đơn vị: **credit**. Reset theo **Rolling Window** (2h hoặc 5h).
 
 ### Gói dịch vụ
 
 | Gói | Giá | Credit/ngày | Credit/tháng | Thời hạn | Models |
-|-----|-----|-------------|--------------|----------|--------|
-| **Trial** | 10.000 ₫ | 50 | — | 1 ngày | Claude, Gemini, OpenAI |
-| **Starter** | 299.000 ₫ | 100 | 3.000 | 1 tháng | Claude, Gemini, OpenAI |
-| **Pro** ⭐ | 599.000 ₫ | 250 | 7.500 | 1 tháng | Claude, Gemini, OpenAI |
-| **Ultra** | 1.199.000 ₫ | 600 | 18.000 | 1 tháng | Claude, Gemini, OpenAI |
+|-----|----:|------------:|-------------:|---------:|--------|
+| **Trial** | 10.000 ₫/ngày | 30 | — | 1 ngày | Claude, Gemini, GPT, DeepSeek, ... |
+| **Starter** | 299.000 ₫/tháng | 100 | 3.000 | 1 tháng | Claude, Gemini, GPT, DeepSeek, ... |
+| **Pro** ⭐ | 599.000 ₫/tháng | 250 | 7.500 | 1 tháng | Claude, Gemini, GPT, DeepSeek, ... |
+| **Ultra** | 1.199.000 ₫/tháng | 600 | 18.000 | 1 tháng | Claude, Gemini, GPT, DeepSeek, ... |
+| **Supreme** | 2.290.000 ₫/tháng | 1.200 | 36.000 | 1 tháng | Claude, Gemini, GPT, DeepSeek, ... |
+| **Pay As Go** | nạp tùy ý | không giới hạn | — | không hết hạn | Tất cả |
 
-### Quy đổi Credit theo Model (per 1M tokens)
+### Model Pricing (credit/1M tokens)
 
-| Model | Input | Output |
-|-------|-------|--------|
-| `claude-opus-4-8` | 10 credit | 30 credit |
-| `claude-opus-4-6` | 5 credit | 10 credit |
-| `claude-sonnet-4-6` | 3 credit | 7 credit |
-| `gemini-3.5-flash` | 4 credit | 8 credit |
-| `gemini-3.1-pro` | 5 credit | 15 credit |
-| `gpt-5.5` | 5 credit | 10 credit |
-| `gpt-5.4` | 5 credit | 12 credit |
-| `gpt-5.3-codex` | 3 credit | 10 credit |
-| `gpt-5.2-codex` | 3 credit | 10 credit |
-| `glm-5.1` | 5 credit | 10 credit |
+#### 🟣 Claude — Tách giá cache
 
-> **Lưu ý:** Hạn mức credit reset theo **Rolling Window** (chu kỳ 2h hoặc 5h). Credit top-up không hết hạn và chỉ được dùng sau khi hạn mức gói trong window đã hết.
+| Model | Input | Cache Read | Cache Write | Output | Trạng thái |
+|-------|------:|-----------:|------------:|-------:|-----------|
+| `claude-fable-5` | 120 | 30 | 120 | 420 | ✅ Hoạt động |
+| `claude-opus-5` | 30 | 8 | 35 | 125 | ✅ Hoạt động |
+| `claude-opus-4-8` | 25 | 7,50 | 31,25 | 125 | ✅ Hoạt động |
+
+#### 🟣 Claude — Gộp cache vào đầu vào
+
+| Model | Input | Output | Trạng thái |
+|-------|------:|-------:|-----------|
+| `claude-opus-5-kiro` | 15 | 30 | ✅ Hoạt động |
+| `claude-opus-4-7` | 8 | 25 | ✅ Hoạt động |
+| `claude-opus-4-6` | 5 | 15 | ✅ Hoạt động |
+| `claude-sonnet-5` | 4 | 10 | ✅ Hoạt động |
+| `claude-sonnet-4-6` | 3 | 7 | ✅ Hoạt động |
+
+#### Gemini
+
+| Model | Input | Output | Trạng thái |
+|-------|------:|-------:|-----------|
+| `gemini-3.1-pro` | 3 | 8 | ✅ Hoạt động |
+| `gemini-3.6-flash` | 3 | 8 | ✅ Hoạt động |
+
+#### GPT
+
+| Model | Input | Output | Trạng thái |
+|-------|------:|-------:|-----------|
+| `gpt-5.4` | 4 | 8 | ✅ Hoạt động |
+| `gpt-5.5` | 6 | 15 | ✅ Hoạt động |
+| `gpt-5.6-sol` | 12 | 25 | ✅ Hoạt động |
+| `gpt-5.6-terra` | 8 | 15 | ✅ Hoạt động |
+
+#### GLM / GROK / KIMI / DeepSeek / QWEN
+
+| Model | Input | Output | Trạng thái |
+|-------|------:|-------:|-----------|
+| `glm-5.1` | 3 | 10 | ✅ Hoạt động |
+| `glm-5.2` | 6 | 12 | ✅ Hoạt động |
+| `glm-5.3` | 7 | 15 | ✅ Hoạt động |
+| `grok-4-6` | 7 | 15 | ✅ Hoạt động |
+| `grok-4.5` | 8 | 15 | ⚠️ Chập chờn |
+| `kimi-k3` | 7 | 15 | ⚠️ Chập chờn |
+| `deepseek-v4-flash` | 2 | 6 | ⚠️ Chập chờn |
+| `deepseek-v4-pro` | 4 | 10 | ⚠️ Chập chờn |
+| `qwen-3.8-max` | 7 | 15 | ⚠️ Chập chờn |
+
+> **Lưu ý:** Credit top-up không hết hạn và chỉ được dùng sau khi hạn mức gói trong window đã hết.
 
 ---
 
-## 🦊 Claudible Pricing
+## 🦊 Claudible (claudible.io)
 
 > Nguồn: [claudible.io/docs/pricing](https://claudible.io/docs/pricing) · [claudible.io/model-hub](https://claudible.io/model-hub)
 > Đơn vị: **☘️ credit**. Credit reset hàng ngày lúc nửa đêm.
 
 ### Gói đăng ký tháng
 
-| Gói | Giá | Credit/ngày | Ghi chú |
-|-----|-----|-------------|---------|
-| **Pro** | 760.000 ₫/tháng | 180 | Balanced for most users |
-| **Ultra** ⭐ | 1.680.000 ₫/tháng | 400 | Early access to new models |
-| **Super Ultra** | 3.600.000 ₫/tháng | 1.000 | For power users |
-| **Custom** | 7.200.000 ₫/tháng | 2.000 | Maximum capacity |
+| Gói | Giá/tháng | Giá/tuần | Credit/ngày |
+|-----|----------:|---------:|------------:|
+| **Pro** | 760.000 ₫ | 200.000 ₫ | ☘️180 |
+| **Ultra** ⭐ | 1.680.000 ₫ | 400.000 ₫ | ☘️400 |
+| **Super Ultra** | 3.600.000 ₫ | 1.000.000 ₫ | ☘️1.000 |
+| **Custom** | 7.200.000 ₫ | — | ☘️2.000 |
+| **Pay-as-You-Go** | nạp tùy ý | — | không hết hạn |
 
-> Tất cả gói đều bao gồm: Free MCP Answer Engine (web search & Q&A).
-> Pay-as-you-go: nạp bất kỳ mức nào, credit không hết hạn (giá cao hơn gói tháng).
+> Tất cả gói bao gồm: Free MCP Answer Engine (web search & Q&A).
 
-### Model Hub — Cổng VIP (`vip.claudible.io`)
+### Cổng VIP (`vip.claudible.io`) — Anthropic endpoint
 
-> Endpoint: `/v1/chat/completions`, `/v1/messages`, `/v1/messages/count_tokens`
+> Endpoint: `/v1/messages`, `/v1/messages/count_tokens`, `/v1/models`
 
-| Model | Input | Output |
-|-------|-------|--------|
-| `claude-haiku-4-5` | ☘️1.00 | ☘️5.00 |
-| `claude-haiku-4-5-20251001` | ☘️1.00 | ☘️5.00 |
-| `claude-sonnet-4-6` | ☘️3.00 | ☘️15.00 |
-| `claudible` | ☘️4.00 | ☘️10.00 |
-| `claude-opus-4-6` | ☘️10.00 | ☘️35.00 |
-| `claude-opus-4-7` | ☘️10.00 | ☘️35.00 |
-| `claude-opus-4-8` | ☘️10.00 | ☘️35.00 |
+| Model | Input | Cache Write | Cache Read | Output | Trạng thái |
+|-------|------:|------------:|-----------:|-------:|-----------|
+| `claude-opus-5` | ☘️10.00 | ☘️12.50 | ☘️1.00 | ☘️35.00 | ✅ Operational |
+| `claude-opus-4-8` | ☘️10.00 | ☘️12.50 | ☘️1.00 | ☘️35.00 | ✅ Operational |
+| `claude-opus-4-7` | ☘️10.00 | — | — | ☘️35.00 | ✅ Operational |
+| `claude-opus-4-6` | ☘️10.00 | — | — | ☘️35.00 | ✅ Operational |
+| `claude-sonnet-5` | ☘️5.00 | ☘️6.25 | ☘️0.50 | ☘️20.00 | ✅ Operational |
+| `claude-sonnet-4-6` | ☘️3.00 | — | — | ☘️15.00 | ✅ Operational |
+| `claude-haiku-4-5` | ☘️1.00 | — | — | ☘️5.00 | ✅ Operational |
+| `claude-haiku-4-5-20251001` | ☘️1.00 | — | — | ☘️5.00 | ✅ Operational |
 
-### Model Hub — Cổng Model Trung (`cn.claudible.io`)
+### Cổng Grok (`grok.claudible.io`)
+
+> Endpoint: `/v1/chat/completions`, `/v1/completions`, `/v1/responses`, `/v1/models`
+
+| Model | Input | Cache Hit | Output | Trạng thái |
+|-------|------:|----------:|-------:|-----------|
+| `grok-4.5` | ☘️20.00 | ☘️5.00 | ☘️50.00 | ⚠️ Degraded |
+| `grok-4.5-cli` | ☘️20.00 | ☘️5.00 | ☘️50.00 | ⚠️ Degraded |
+
+### Cổng Claude Subscription & GPT (`claude.claudible.io`)
+
+> Endpoint: `/v1/messages`, `/v1/responses` · *Claude models tạm tắt — chỉ GPT qua Responses*
+
+| Model | Input | Cache Write | Cache Hit | Output | Trạng thái |
+|-------|------:|------------:|----------:|-------:|-----------|
+| `gpt-5.6-sol` | ☘️400 | ☘️500 | ☘️40 | ☘️2.000 | ✅ Operational |
+| `gpt-5.6-terra` | ☘️200 | ☘️250 | ☘️20 | ☘️1.000 | ✅ Operational |
+| `gpt-5.6-luna` | ☘️100 | ☘️125 | ☘️10 | ☘️400 | ✅ Operational |
+| `gpt-5.5` | ☘️400 | — | ☘️40 | ☘️2.000 | ✅ Operational |
+| `gpt-5.4` | ☘️200 | — | ☘️20 | ☘️1.000 | ✅ Operational |
+| `gpt-5.4-mini` | ☘️67 | — | ☘️7 | ☘️333 | ✅ Operational |
+
+### Cổng Model Trung (`cn.claudible.io`) — OpenAI-compatible
 
 > Endpoint: `/v1/chat/completions`, `/chat/completions` · Có prompt caching
 
-| Model | Input | Output |
-|-------|-------|--------|
-| `deepseek-v4-flash` | ☘️8.00 | ☘️16.00 |
-| `qwen3.6-plus` | ☘️84.00 | ☘️168.00 |
-| `deepseek-v4-pro` | ☘️80.00 | ☘️160.00 |
-| `kimi-k2.6` | ☘️240.00 | ☘️480.00 |
-| `glm-5.1` | ☘️320.00 | ☘️640.00 |
+| Model | Input | Output | Trạng thái |
+|-------|------:|-------:|-----------|
+| `deepseek-v4-flash` | ☘️8 | ☘️16 | ✅ Operational |
+| `deepseek-v4-pro` | ☘️80 | ☘️160 | ✅ Operational |
+| `glm-5.1` | ☘️320 | ☘️640 | ✅ Operational |
+| `kimi-k2.6` | ☘️240 | ☘️480 | ✅ Operational |
+| `mimo-v2.5` | ☘️8 | ☘️16 | ✅ Operational |
+| `mimo-v2.5-pro` | ☘️80 | ☘️160 | ✅ Operational |
+| `qwen3.6-plus` | ☘️84 | ☘️168 | ✅ Operational |
+| `qwen3.7-max` | ☘️115 | ☘️345 | ✅ Operational |
+| `qwen3.7-plus` | ☘️18 | ☘️74 | ✅ Operational |
 
-### Model Hub — Cổng Minimax (`minimax.claudible.io`)
+### Cổng Minimax (`minimax.claudible.io`) — tính theo request
 
-> Endpoint: `/messages`, `/v1/messages`, `/v1/chat/completions`, `/v1/coding_plan` · Giá: **☘️/request**
+> Endpoint: `/messages`, `/v1/messages`, `/v1/chat/completions`, `/v1/coding_plan`
 
-| Model | Giá |
-|-------|-----|
-| `MiniMax-CodingPlan` | ☘️0.15/req |
-| `MiniMax-M2.7` | ☘️0.15/req |
-| `MiniMax-M2.7-highspeed` | ☘️0.15/req |
-| `MiniMax-M3` | ☘️0.20/req |
+| Model | Giá | Trạng thái |
+|-------|----:|-----------|
+| `MiniMax-CodingPlan` | ☘️0.15/req | ❌ Outage |
+| `MiniMax-M2.7` | ☘️0.15/req | ❌ Outage |
+| `MiniMax-M2.7-highspeed` | ☘️0.15/req | ❌ Outage |
+| `MiniMax-M3` | ☘️0.20/req | ❌ Outage |
 
-### Model Hub — Cổng Claude Subscription & GPT (`claude.claudible.io`)
+---
 
-> Endpoint: `/v1/messages`, `/v1/responses` · *Claude đang tắt, chỉ available GPT qua Responses*
+## 📎 Nguồn dữ liệu
 
-| Model | Input | Output | Cache Hit |
-|-------|-------|--------|-----------|
-| `gpt-5.4` | ☘️200.00 | ☘️1000.00 | ☘️20.00 |
-| `gpt-5.4-mini` | ☘️67.00 | ☘️333.00 | ☘️7.00 |
-| `gpt-5.5` | ☘️400.00 | ☘️2000.00 | ☘️40.00 |
-
-### Model Hub — Cổng Codex (`codex.claudible.io`)
-
-> Endpoint: `/v1/responses` · Dùng được Openclaw, Codex CLI, Opencode
-
-| Model | Tags | Input | Output |
-|-------|------|-------|--------|
-| `codex-auto-review` | code, analysis | ☘️10.00 | ☘️20.00 |
-| `gpt-5.3-codex` | code, analysis | ☘️15.00 | ☘️40.00 |
-| `gpt-5.4` | code, analysis | ☘️15.00 | ☘️40.00 |
-| `gpt-5.4-mini` | code, analysis | ☘️5.00 | ☘️20.00 |
-| `gpt-5.5` | code, analysis | ☘️20.00 | ☘️70.00 |
+| Provider | URL | Ngày cập nhật |
+|----------|-----|--------------|
+| OpenClaude Models | https://open-claude.com/models | 2026-08-18 |
+| OpenClaude Pricing | https://open-claude.com/#pricing | 2026-08-18 |
+| Techopenclaw Pricing | https://techopenclaw.com/#pricing | 2026-08-18 |
+| Claudible Pricing | https://claudible.io/docs/pricing | 2026-08-18 |
+| Claudible Model Hub | https://claudible.io/model-hub | 2026-08-18 |
