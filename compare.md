@@ -1,6 +1,6 @@
-# So sánh Token/Ngày theo Provider — `claude-sonnet-4-6`, `claude-opus-5`, `claude-fable-5`
+# So sánh Token/Ngày theo Provider — Claude & GPT 5.6 series
 
-> **Cập nhật:** 2026-08-18 — Bổ sung OpenClaude model list (sau login), so sánh opus-5 và fable-5, cập nhật giá OpenClaude thực tế (claude-sonnet-4-6 = $2/$10, rẻ hơn Anthropic gốc).
+> **Cập nhật:** 2026-08-18 — Bổ sung GPT 5.6 series (sol/terra/luna), OpenClaude model list (sau login), so sánh opus-5/opus-4-8/sonnet-5/fable-5, cập nhật giá OpenClaude thực tế (claude-sonnet-4-6 = $2/$10, rẻ hơn Anthropic gốc).
 >
 > **Giả định workload:** 80% prompt input + 20% output, tính trên 1 triệu tổng tokens.
 >
@@ -288,6 +288,65 @@ Chi phí/1M tổng tokens = `0,8 × input_price + 0,2 × output_price`
 | 🐾 Techopenclaw | Supreme ⭐ | 2.290.000 đ | 1.200 cr | **~6,67M** |
 
 > OpenClaude VIP-100 (~5,56M) thắng Techopenclaw Supreme (~6,67M) ở mức giá ~1,2M₫ so với 2,29M₫ — **hiệu quả hơn gần 2× về giá** với fable-5.
+
+---
+
+## 🧮 Tokens/ngày — GPT 5.6 series
+
+> GPT 5.6 có mặt trên **OpenClaude** (OpenAI-compat) và **Techopenclaw** (credit). Claudible cung cấp riêng qua cổng GPT với giá ☘️ rất cao — chủ yếu phù hợp với Pay-as-You-Go, không khuyến nghị dùng gói tháng.
+
+### Công thức (80% input / 20% output)
+
+| Model | OpenClaude ($/1M) | Techopenclaw (cr/1M) | Claudible GPT (☘️/1M) |
+|-------|------------------:|---------------------:|----------------------:|
+| `gpt-5.6-sol` | 0,8×$5+0,2×$30 = **$10,00** | 0,8×12+0,2×25 = **14,6 cr** | 0,8×☘️400+0,2×☘️2000 = **☘️720** |
+| `gpt-5.6-terra` | 0,8×$2,5+0,2×$15 = **$5,00** | 0,8×8+0,2×15 = **9,4 cr** | 0,8×☘️200+0,2×☘️1000 = **☘️360** |
+| `gpt-5.6` | 0,8×$5+0,2×$30 = **$10,00** | — | — |
+| `gpt-5.6-luna` | — | — | 0,8×☘️100+0,2×☘️400 = **☘️160** |
+
+### Model: `gpt-5.6-sol`
+
+| Provider | Gói | Giá/tháng (VND) | Budget/ngày | Tokens/ngày |
+|----------|-----|-----------------:|-------------:|-------------:|
+| 🌐 OpenClaude | VIP-100 | 1.200.000 đ | $100 | **~10,0M** |
+| 🌐 OpenClaude | VIP-200 | 2.000.000 đ | $200 | **~20,0M** |
+| 🐾 Techopenclaw | Starter | 299.000 đ | 100 cr | **~6,8M** |
+| 🐾 Techopenclaw | Pro | 599.000 đ | 250 cr | **~17,1M** |
+| 🐾 Techopenclaw | Ultra | 1.199.000 đ | 600 cr | **~41,1M** |
+| 🐾 Techopenclaw | Supreme ⭐ | 2.290.000 đ | 1.200 cr | **~82,2M** |
+| 🦊 Claudible GPT | Pro | 760.000 đ | ☘️180 | **~0,25M** |
+| 🦊 Claudible GPT | Ultra | 1.680.000 đ | ☘️400 | **~0,56M** |
+
+### Model: `gpt-5.6-terra`
+
+| Provider | Gói | Giá/tháng (VND) | Budget/ngày | Tokens/ngày |
+|----------|-----|-----------------:|-------------:|-------------:|
+| 🌐 OpenClaude | VIP-100 | 1.200.000 đ | $100 | **~20,0M** |
+| 🌐 OpenClaude | VIP-200 | 2.000.000 đ | $200 | **~40,0M** |
+| 🐾 Techopenclaw | Starter | 299.000 đ | 100 cr | **~10,6M** |
+| 🐾 Techopenclaw | Pro | 599.000 đ | 250 cr | **~26,6M** |
+| 🐾 Techopenclaw | Ultra | 1.199.000 đ | 600 cr | **~63,8M** |
+| 🐾 Techopenclaw | Supreme ⭐ | 2.290.000 đ | 1.200 cr | **~127,7M** |
+| 🦊 Claudible GPT | Pro | 760.000 đ | ☘️180 | **~0,50M** |
+| 🦊 Claudible GPT | Ultra | 1.680.000 đ | ☘️400 | **~1,11M** |
+
+### Model: `gpt-5.6-luna` (Claudible only)
+
+| Provider | Gói | Giá/tháng (VND) | Budget/ngày | Tokens/ngày |
+|----------|-----|-----------------:|-------------:|-------------:|
+| 🦊 Claudible GPT | Pro | 760.000 đ | ☘️180 | **~1,13M** |
+| 🦊 Claudible GPT | Ultra | 1.680.000 đ | ☘️400 | **~2,50M** |
+| 🦊 Claudible GPT | Super Ultra | 3.600.000 đ | ☘️1.000 | **~6,25M** |
+
+### So sánh GPT 5.6 cùng mức giá ~1,2M₫
+
+| Provider | Gói | gpt-5.6-sol | gpt-5.6-terra | gpt-5.6-luna |
+|----------|-----|------------:|--------------:|-------------:|
+| 🌐 OpenClaude | VIP-100 | **~10,0M** | **~20,0M** | — |
+| 🐾 Techopenclaw | Ultra | **~41,1M** | **~63,8M** | — |
+| 🦊 Claudible GPT | Ultra (1,68M₫) | **~0,56M** | **~1,11M** | **~2,50M** |
+
+> **Kết luận GPT 5.6:** Techopenclaw thắng tuyệt đối về tokens/ngày cho gpt-5.6-sol (~4× OpenClaude) và gpt-5.6-terra (~3,2× OpenClaude). Claudible GPT rất đắt — chỉ phù hợp nếu cần tính năng riêng của cổng này. `gpt-5.6-luna` chỉ có trên Claudible.
 
 ---
 
