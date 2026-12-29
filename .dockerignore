@@ -1,0 +1,4 @@
+.git
+.playwright-mcp
+*.md
+web/build_data.py

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Provider Price Explorer</title>
+<style>
+  :root {
+    --bg: #0f1115; --panel: #171a21; --border: #262b36;
+    --fg: #e6e8ee; --muted: #9aa3b2; --accent: #5b9dff;
+    --green: #3ecf8e; --red: #ff6b6b; --amber: #ffb454;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font: 14px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding: 20px 24px 12px; border-bottom:1px solid var(--border); }
+  h1 { margin:0 0 4px; font-size:20px; }
+  .sub { color:var(--muted); font-size:13px; }
+  .wrap { padding: 16px 24px 60px; }
+  .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+              background:var(--panel); border:1px solid var(--border);
+              border-radius:10px; padding:12px 14px; margin-bottom:14px; }
+  .controls label { color:var(--muted); font-size:12px; display:flex;
+                    flex-direction:column; gap:4px; }
+  select, input[type=search] { background:#0d0f13; color:var(--fg);
+      border:1px solid var(--border); border-radius:6px; padding:6px 8px;
+      font-size:13px; min-width:140px; }
+  input[type=search] { min-width:220px; }
+  .seg { display:flex; border:1px solid var(--border); border-radius:8px; overflow:hidden; }
+  .seg button { background:#0d0f13; color:var(--muted); border:0; padding:7px 14px;
+                cursor:pointer; font-size:13px; }
+  .seg button.on { background:var(--accent); color:#fff; }
+  .hint { color:var(--muted); font-size:12px; margin-left:auto; }
+  table { width:100%; border-collapse:collapse; background:var(--panel);
+          border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+  th, td { padding:8px 10px; text-align:left; border-bottom:1px solid var(--border);
+           font-size:13px; white-space:nowrap; }
+  th { background:#12151b; color:var(--muted); font-weight:600; cursor:pointer;
+       user-select:none; position:sticky; top:0; }
+  th:hover { color:var(--fg); }
+  th .arr { color:var(--accent); }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  tr:hover td { background:#1b1f28; }
+  .model { font-family: ui-monospace, Consolas, monospace; font-size:12.5px; }
+  .prov { display:inline-block; padding:1px 8px; border-radius:10px;
+          background:#232a38; font-size:11.5px; }
+  .badge { display:inline-block; padding:1px 7px; border-radius:10px;
+           font-size:11px; margin-left:6px; }
+  .badge.ok { background:#123524; color:var(--green); }
+  .badge.no_data { background:#3a2f10; color:var(--amber); }
+  .badge.degraded, .badge.down { background:#3a1518; color:var(--red); }
+  .badge.historical { background:#2a2140; color:#b9a7ff; }
+  .date { color:var(--muted); font-size:11.5px; }
+  .cost { font-weight:600; }
+  .note { color:var(--muted); font-size:11.5px; max-width:340px;
+          white-space:normal; }
+  .empty { padding:40px; text-align:center; color:var(--muted); }
+  .legend { color:var(--muted); font-size:12px; margin:8px 2px 0; }
+  @media (max-width: 900px) {
+    .controls { flex-direction:column; align-items:stretch; }
+    .hint { margin-left:0; }
+    table { display:block; overflow-x:auto; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>LLM Provider Price Explorer</h1>
+  <div class="sub">Lọc theo subscription / PAYG · model · nhà cung cấp · chi phí/1M tokens.
+    Nguồn: price.md trong repo. Workload: 80% input / 20% output, 1M tổng tokens.</div>
+</header>
+<div class="wrap">
+  <div class="controls">
+    <div class="seg" id="modeSeg">
+      <button data-mode="sub" class="on">Subscription</button>
+      <button data-mode="payg">PAYG</button>
+    </div>
+    <label>Model search
+      <input type="search" id="q" placeholder="gpt-6.1-sol, opus, haiku…">
+    </label>
+    <label>Family
+      <select id="fam">
+        <option value="">Tất cả</option>
+        <option value="opus">Opus</option>
+        <option value="astra">Astra</option>
+        <option value="sol">Sol</option>
+      </select>
+    </label>
+    <label>Provider
+      <select id="prov"><option value="">Tất cả</option></select>
+    </label>
+    <label>Sắp xếp
+      <select id="sort">
+        <option value="cost">Chi phí /1M tăng dần</option>
+        <option value="cost_desc">Chi phí /1M giảm dần</option>
+        <option value="model">Model A→Z</option>
+        <option value="provider">Provider</option>
+        <option value="date">Ngày check (mới nhất)</option>
+      </select>
+    </label>
+    <label>Cache
+      <select id="cache">
+        <option value="">Không cache (mặc định)</option>
+        <option value="hit">80% cache hit</option>
+      </select>
+    </label>
+    <span class="hint" id="count"></span>
+  </div>
+
+  <table>
+    <thead><tr>
+      <th data-k="model">Model</th>
+      <th data-k="provider">Provider</th>
+      <th data-k="plan">Gói / route</th>
+      <th class="num" data-k="in">Input $/1M</th>
+      <th class="num" data-k="out">Output $/1M</th>
+      <th class="num" data-k="cost">C /1M tổng</th>
+      <th data-k="date">Ngày check</th>
+      <th>Trạng thái / ghi chú</th>
+    </tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+  <div class="legend" id="legend"></div>
+</div>
+
+<script>
+let DATA = null;
+const state = { mode:"sub", q:"", fam:"", prov:"", sort:"cost", cache:"" };
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s??"").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = (v,d=4) => v==null ? "—" : (v>=100? v.toFixed(1) : v>=1? v.toFixed(3) : v.toFixed(4));
+const vnd = v => v==null? "—" : Math.round(v*26000).toLocaleString("vi-VN") + "₫";
+
+async function init(){
+  DATA = await (await fetch("data.json")).json();
+  const sel = $("#prov");
+  Object.entries(DATA.providers).forEach(([k,p])=>{
+    const o=document.createElement("option"); o.value=k;
+    o.textContent=`${p.name} (${DATA.verified[k]||"?"})`;
+    sel.appendChild(o);
+  });
+  bind(); render();
+}
+
+function bind(){
+  $("#modeSeg").addEventListener("click", e=>{
+    const b=e.target.closest("button"); if(!b) return;
+    document.querySelectorAll("#modeSeg button").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on"); state.mode=b.dataset.mode; render();
+  });
+  $("#q").addEventListener("input", e=>{state.q=e.target.value.toLowerCase(); render();});
+  $("#fam").addEventListener("change", e=>{state.fam=e.target.value; render();});
+  $("#prov").addEventListener("change", e=>{state.prov=e.target.value; render();});
+  $("#sort").addEventListener("change", e=>{state.sort=e.target.value; render();});
+  $("#cache").addEventListener("change", e=>{state.cache=e.target.value; render();});
+  document.querySelectorAll("th[data-k]").forEach(th=>{
+    th.addEventListener("click", ()=>{
+      const k=th.dataset.k;
+      state.sort = state.sort===k ? k+"_desc" : k;
+      render();
+    });
+  });
+}
+
+function costOf(price, cache){
+  if(!price) return null;
+  const key = cache ? "cost_cache" : "cost";
+  return price[key] ?? price.cost;
+}
+
+function render(){
+  const rows = DATA.entries.filter(e=>{
+    const p = e[state.mode];
+    if(!p || costOf(p,state.cache)==null) return false;
+    if(state.prov && e.provider!==state.prov) return false;
+    if(state.fam && e.family!==state.fam) return false;
+    if(state.q){
+      const hay = (e.model+" "+e.provider+" "+(p.plan||"")+" "+(e.note||"")).toLowerCase();
+      if(!hay.includes(state.q)) return false;
+    }
+    return true;
+  });
+
+  const key = state.sort.replace(/_desc$/,"");
+  const desc = state.sort.endsWith("_desc");
+  rows.sort((a,b)=>{
+    let va,vb;
+    if(key==="cost"){ va=costOf(a[state.mode],state.cache); vb=costOf(b[state.mode],state.cache);}
+    else if(key==="model"){va=a.model;vb=b.model;}
+    else if(key==="provider"){va=DATA.providers[a.provider].name;vb=DATA.providers[b.provider].name;}
+    else if(key==="date"){va=DATA.verified[a.provider]||"";vb=DATA.verified[b.provider]||"";}
+    else if(key==="plan"){va=a[state.mode]?.plan||"";vb=b[state.mode]?.plan||"";}
+    else if(key==="in"){va=a[state.mode]?.in;vb=b[state.mode]?.in;}
+    else if(key==="out"){va=a[state.mode]?.out;vb=b[state.mode]?.out;}
+    if(va==null) va=Infinity; if(vb==null) vb=Infinity;
+    if(typeof va==="string"){ return desc? vb.localeCompare(va): va.localeCompare(vb);}
+    return desc? vb-va : va-vb;
+  });
+
+  const tb=$("#tb");
+  const LIMIT = 500;
+  const shown = rows.slice(0, LIMIT);
+  tb.innerHTML = shown.map(e=>{
+    const p=e[state.mode];
+    const prov=DATA.providers[e.provider];
+    const ver=DATA.verified[e.provider]||"—";
+    const st=e.status||"";
+    const badgeCls = st==="historical"?"historical":(st==="ok"||!st?"ok":st);
+    const badgeTxt = st==="historical"?"lịch sử":(st&&st!=="ok"?st:"");
+    const c = costOf(p,state.cache);
+    return `<tr>
+      <td class="model">${esc(e.model)}</td>
+      <td><span class="prov">${esc(prov.name)}</span></td>
+      <td class="note">${esc(p.plan||"")}</td>
+      <td class="num">${fmt(p.in)}</td>
+      <td class="num">${fmt(p.out)}</td>
+      <td class="num cost">${fmt(c)} <span style="color:var(--muted);font-weight:400">(${vnd(c)})</span></td>
+      <td class="date">${esc(ver)}</td>
+      <td class="note">${badgeTxt?`<span class="badge ${badgeCls}">${esc(badgeTxt)}</span>`:""}${esc(e.note||"")}</td>
+    </tr>`;
+  }).join("") || `<tr><td colspan="8" class="empty">Không có kết quả.</td></tr>`;
+
+  $("#count").textContent = `${rows.length} kết quả${rows.length>LIMIT?` (hiển thị ${LIMIT})`:""} · ${state.mode==="sub"?"subscription":"PAYG"}${state.cache==="hit"?" · 80% cache hit":""}`;
+  $("#legend").textContent = `C/1M = 0.8×input + 0.2×output trên 1M tổng tokens. Cache hit = 80% prompt input dùng cache read. FX tham chiếu 26.000₫/USD. Model degraded/down vẫn liệt kê nhưng nên loại khỏi xếp hạng.`;
+}
+
+init();
+</script>
+</body>
+</html>
