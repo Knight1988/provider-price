@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PRICE_MD = ROOT / "price.md"
-OUT = Path(__file__).resolve().parent / "data.json"
+OUT = ROOT / "data.json"
 
 text = PRICE_MD.read_text(encoding="utf-8")
 

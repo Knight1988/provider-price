@@ -1,3 +1,3 @@
 FROM nginx:alpine
-COPY web/ /usr/share/nginx/html/
+COPY index.html data.json .nojekyll /usr/share/nginx/html/
 EXPOSE 80
