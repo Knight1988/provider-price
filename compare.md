@@ -4,7 +4,7 @@
 >
 > **Cập nhật 2026-12-29:** bảng **Top rẻ nhất** tính lại toàn bộ sau khi Techopenclaw bỏ subscription; giá PAYG Techopenclaw lấy từ `/api/site` mới (83 model chat, gồm biến thể tier3/standard). Các phần phía sau (Sol Experiential, Claude Tech vs Claudible, PAYG IR vs Tech, Selora) là snapshot 2026-10-26 / 2026-12-04 / 2026-12-25, **chưa tính lại** — bảng so sánh cũ có thể chứa giá Techopenclaw không còn đúng (sub đã bỏ, output Sol tăng).
 >
-> **Rà soát:** 2026-12-29 (Techopenclaw bỏ sub, PAYG only). Snapshot gốc 2026-10-26; Claudible/Experiential/Selora/InfinityRouter/TrollLLM giữ giá 2026-12-25; OpenClaude lịch sử 2026-08-18.
+> **Rà soát:** 2026-12-29 (Techopenclaw bỏ sub, PAYG only; **OpenClaude mở lại** — `/api/models` + `/api/payment/plan-pricing` public). Snapshot gốc 2026-10-26; Claudible/Experiential/Selora/InfinityRouter/TrollLLM giữ giá 2026-12-25; OpenClaude cập nhật 2026-12-29.
 >
 > **Giả định workload:** 80% prompt input + 20% output, tính trên 1 triệu tổng tokens.
 >
@@ -20,7 +20,7 @@
 >
 > **Sub** = chi phí hiệu dụng khi dùng **hết quota** của gói rẻ nhất/credit: Claudible Super Ultra 3.600.000₫/(1.000 cr×30) = 120₫/cr; Selora Lunar $10 chia cap tuần $420 ×30/7; Experiential credit = ½ phí gói (Pro $20 → $10 usage) nên model tính phí ≈ 2× list. **PAYG** = trả theo token, không cam kết.
 >
-> **Loại khỏi bảng:** endpoint `down`/`degraded`, OpenClaude (login gate), InfinityRouter subscription (quota không công bố), và Techopenclaw model có tỉ lệ thành công 7 ngày <95% (`kimi-k3` 20%, `gemma-4-26b…uncensored` 24%, `gemini-4-neon` 56%, `claude-opus-4-6` 87%, `deepseek-v4.1-flash-1017` 67%, `gemini-flash-3.8-high` 89%…). `no_data` = chưa đủ mẫu traffic, không phải outage — giá tier3/standard đa số ở nhóm này, xếp hạng lạc quan.
+> **Loại khỏi bảng:** endpoint `down`/`degraded`, InfinityRouter subscription (quota không công bố), OpenClaude subscription (đơn vị quota top-up/VIP chưa đối chiếu request thật — chỉ dùng giá niêm yết USD), và Techopenclaw model có tỉ lệ thành công 7 ngày <95% (`kimi-k3` 20%, `gemma-4-26b…uncensored` 24%, `gemini-4-neon` 56%, `claude-opus-4-6` 87%, `deepseek-v4.1-flash-1017` 67%, `gemini-flash-3.8-high` 89%…). `no_data` = chưa đủ mẫu traffic, không phải outage — giá tier3/standard đa số ở nhóm này, xếp hạng lạc quan.
 >
 > **Độ tin cậy:** Selora ghi giá không nhất quán (zoo vs matrix) — dùng giá zoo cao hơn, coi là ước lượng lạc quan, chưa kiểm thử API. Experiential gói tháng chỉ cấp credit bằng ½ phí nên rất đắt với model tính phí. Techopenclaw tier3/standard là upstream tier khác, giá và độ ổn định khác kênh thường.
 
@@ -214,11 +214,11 @@ Claudible Pro 760.000, Ultra 1.680.000 VND/tháng; daily reset, timezone chưa c
 | Techopenclaw Pro | 250 cr/ngày | 8 cr | 31,250M/ngày | 2026-10-26 |
 | Claudible Pro / subscription GPT | 180 cr/ngày | 720 cr | 0,250M/ngày | 2026-10-26 |
 | Claudible Pro / Codex | 180 cr/ngày | 44 cr | 4,091M/ngày (Outage) | 2026-10-26 |
-| OpenClaude VIP-100 | $100/ngày | $10,00 | 10,000M/ngày | **Lịch sử 2026-08-18** |
+| OpenClaude VIP-100 | $100/ngày | $10,00 | 10,000M/ngày | 2026-12-29 (giá niêm yết; quota chưa kiểm chứng) |
 
 Không xếp hạng USD vs VND nếu chưa chọn tỷ giá; credit là đơn vị của từng provider, không so trực tiếp 8 cr với $7,20.[17][19]
 
-Experiential allotment tháng không được coi là reset hàng ngày. OpenClaude chỉ làm mốc lịch sử, không phải báo giá hiện tại.[5][22]
+Experiential allotment tháng không được coi là reset hàng ngày. OpenClaude quota "$/ngày" công bố nhưng đơn vị quy đổi sang usage chưa xác minh — chỉ là mốc niêm yết, không phải báo giá đã kiểm chứng.[5][22][40]
 
 ### Sol so với model khác tại Experiential (list price)
 
@@ -327,7 +327,7 @@ So với không cache $0.864/M → giảm 87%. Techopenclaw không có cache tie
 | `claude-sonnet-5` | **$3.60** | — | — | Không có ở Experiential list công bố |
 | `claude-opus-5` | $9.00 | — | — | Có tại Selora, thiếu ở các provider kia |
 | `claude-haiku-4-5` | $1.80 | — | — | |
-| `gpt-5-6-sol` (alias `gpt-5.6-sol`) | $7.20 | $7.20 (OpenAI std) | $10.00 (lịch sử) | Giá/M total ngang Experiential OpenAI standard |
+| `gpt-5-6-sol` (alias `gpt-5.6-sol`) | $7.20 | $7.20 (OpenAI std) | $10.00 | Giá/M total ngang Experiential OpenAI standard; OpenClaude sonnet-4-6 nay $4/$12 (C=$6.4) |
 | `kimi-k3` | $5.40 | — | — | |
 | `glm-5.3-flash` | $0.36 | — | — | Rẻ nhất trong 15 model Selora |
 
@@ -377,7 +377,7 @@ Selora Orbit ($20/mo) có **cap tuần $840** — không phải $20 allotment d�
 - Experiential bổ sung GPT 6.1 Sol với C **$3,60/1M tổng tokens**; Pro $20 cho **5,556M/tháng**, không phải 5,556M/ngày. Cache 80% giảm C còn $2,384.[11][15]
 - Techopenclaw GPT 5.6 Sol giảm giá còn 5/20 cr input/output, C **8 cr**; Pro theo budget cho **31,250M/ngày** lý thuyết. Các model Sol 6/6.1 cũng đã có trong catalog.[19][20]
 - Claudible giữ giá gói nhưng tăng giá VIP Claude. GPT Sol trên subscription không đổi; cổng Codex rẻ hơn nhưng công bố Outage, không đưa vào khuyến nghị dùng hiện tại.[16][17]
-- OpenClaude chưa cập nhật được vì login gate. Các giá $5/$30 GPT 5.6 Sol, VIP-100/200 và cache rules cũ vẫn là **snapshot 2026-08-18**, không được xác nhận hiện tại.[22][23]
+- OpenClaude **đã mở lại** (2026-12-29): `/api/models` và `/api/payment/plan-pricing` public, 31 model + 5 gói VIP. Giá niêm yết USD vẫn dùng cho cột OpenClaude ở bảng dưới (cập nhật `claude-sonnet-4-6` $2/$10 → $4/$12). **Chưa xếp hạng** vì đơn vị "quota credit" của top-up/VIP chưa đối chiếu được với usage thật; nếu quy 1.000đ ≈ $1 quota thì OpenClaude trở thành ứng viên PAYG rất rẻ.[22][23][40]
 - Giá promotional, Free allotment và rate limit của Experiential có thông tin không thống nhất giữa nguồn public; checkout/login cần xác minh lại. Không chốt giá $0 cho mọi gói và không suy ra tokens vô hạn.[3][5][15]
 - **Selora (2026-12-04):** giá USD thực, rolling window kép 4h+tuần. `claude-opus-5-5` ở $2/$10 (flagship) cho C **$3,60/M** — rẻ hơn Experiential ($7,20/M) ~50% nếu giá đó đúng; nhưng hai mức giá khác nhau trên cùng trang chưa được xác minh API. Không có cache discount; `gpt-5-6-sol` ngang Experiential OpenAI standard ($7,20/M).[30][31]
 
@@ -399,6 +399,7 @@ Tất cả phép tính dùng tỷ lệ 80% input/20% output và 30 ngày khi bì
 [21] https://user.top1data.com/v1/user/credit-packages
 [22] https://open-claude.com/models
 [23] https://open-claude.com
+[40] https://open-claude.com/api/payment/plan-pricing
 [24] https://api.experientiallabs.ai/api/models/claude-opus-5.5
 [25] https://api.experientiallabs.ai/api/models/claude-haiku-5.5
 [26] https://api.experientiallabs.ai/api/models/gemini-4-argon

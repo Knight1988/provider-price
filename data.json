@@ -33,7 +33,7 @@
   }
  },
  "verified": {
-  "openclaude": "2026-08-18 (historical — login gated)",
+  "openclaude": "2026-12-29",
   "techopenclaw": "2026-12-29",
   "claudible": "2026-12-25",
   "experiential": "2026-12-25",
@@ -3911,599 +3911,481 @@
    "provider": "openclaude",
    "model": "fable-5",
    "family": "all",
-   "sub": {
-    "in": 10.0,
-    "out": 50.0,
-    "unit": "USD/1M",
-    "plan": "VIP-100 $100/ngày (lịch sử)",
-    "cost": 18.0,
-    "cost_cache": 18.0
-   },
+   "sub": null,
    "payg": {
     "in": 10.0,
     "out": 50.0,
     "unit": "USD/1M",
-    "plan": "PAYG top-up (có bonus)",
+    "plan": "PAYG top-up (quota chưa kiểm chứng)",
     "cost": 18.0,
     "cost_cache": 18.0
    },
-   "note": "LỊCH SỬ 2026-08-18 — login gate, chưa xác minh",
-   "status": "historical"
+   "note": "giá niêm yết USD; đơn vị quota top-up/VIP chưa đối chiếu request thật",
+   "status": null
   },
   {
    "provider": "openclaude",
    "model": "claude-opus-4-8",
    "family": "opus",
-   "sub": {
-    "in": 5.0,
-    "out": 25.0,
-    "unit": "USD/1M",
-    "plan": "VIP-100 $100/ngày (lịch sử)",
-    "cost": 9.0,
-    "cost_cache": 9.0
-   },
+   "sub": null,
    "payg": {
     "in": 5.0,
     "out": 25.0,
     "unit": "USD/1M",
-    "plan": "PAYG top-up (có bonus)",
+    "plan": "PAYG top-up (quota chưa kiểm chứng)",
     "cost": 9.0,
     "cost_cache": 9.0
    },
-   "note": "LỊCH SỬ 2026-08-18 — login gate, chưa xác minh",
-   "status": "historical"
+   "note": "giá niêm yết USD; đơn vị quota top-up/VIP chưa đối chiếu request thật",
+   "status": null
   },
   {
    "provider": "openclaude",
    "model": "claude-opus-4-8-thinking",
    "family": "opus",
-   "sub": {
-    "in": 5.0,
-    "out": 25.0,
-    "unit": "USD/1M",
-    "plan": "VIP-100 $100/ngày (lịch sử)",
-    "cost": 9.0,
-    "cost_cache": 9.0
-   },
+   "sub": null,
    "payg": {
     "in": 5.0,
     "out": 25.0,
     "unit": "USD/1M",
-    "plan": "PAYG top-up (có bonus)",
+    "plan": "PAYG top-up (quota chưa kiểm chứng)",
     "cost": 9.0,
     "cost_cache": 9.0
    },
-   "note": "LỊCH SỬ 2026-08-18 — login gate, chưa xác minh",
-   "status": "historical"
+   "note": "giá niêm yết USD; đơn vị quota top-up/VIP chưa đối chiếu request thật",
+   "status": null
   },
   {
    "provider": "openclaude",
    "model": "claude-opus-4-7",
    "family": "opus",
-   "sub": {
-    "in": 5.0,
-    "out": 25.0,
-    "unit": "USD/1M",
-    "plan": "VIP-100 $100/ngày (lịch sử)",
-    "cost": 9.0,
-    "cost_cache": 9.0
-   },
+   "sub": null,
    "payg": {
     "in": 5.0,
     "out": 25.0,
     "unit": "USD/1M",
-    "plan": "PAYG top-up (có bonus)",
+    "plan": "PAYG top-up (quota chưa kiểm chứng)",
     "cost": 9.0,
     "cost_cache": 9.0
    },
-   "note": "LỊCH SỬ 2026-08-18 — login gate, chưa xác minh",
-   "status": "historical"
+   "note": "giá niêm yết USD; đơn vị quota top-up/VIP chưa đối chiếu request thật",
+   "status": null
   },
   {
    "provider": "openclaude",
    "model": "claude-opus-4-7-thinking",
    "family": "opus",
-   "sub": {
-    "in": 5.0,
-    "out": 25.0,
-    "unit": "USD/1M",
-    "plan": "VIP-100 $100/ngày (lịch sử)",
-    "cost": 9.0,
-    "cost_cache": 9.0
-   },
+   "sub": null,
    "payg": {
     "in": 5.0,
     "out": 25.0,
     "unit": "USD/1M",
-    "plan": "PAYG top-up (có bonus)",
+    "plan": "PAYG top-up (quota chưa kiểm chứng)",
     "cost": 9.0,
     "cost_cache": 9.0
    },
-   "note": "LỊCH SỬ 2026-08-18 — login gate, chưa xác minh",
-   "status": "historical"
+   "note": "giá niêm yết USD; đơn vị quota top-up/VIP chưa đối chiếu request thật",
+   "status": null
   },
   {
    "provider": "openclaude",
    "model": "claude-opus-4-6",
    "family": "opus",
-   "sub": {
-    "in": 5.0,
-    "out": 25.0,
-    "unit": "USD/1M",
-    "plan": "VIP-100 $100/ngày (lịch sử)",
-    "cost": 9.0,
-    "cost_cache": 9.0
-   },
+   "sub": null,
    "payg": {
     "in": 5.0,
     "out": 25.0,
     "unit": "USD/1M",
-    "plan": "PAYG top-up (có bonus)",
+    "plan": "PAYG top-up (quota chưa kiểm chứng)",
     "cost": 9.0,
     "cost_cache": 9.0
    },
-   "note": "LỊCH SỬ 2026-08-18 — login gate, chưa xác minh",
-   "status": "historical"
+   "note": "giá niêm yết USD; đơn vị quota top-up/VIP chưa đối chiếu request thật",
+   "status": null
   },
   {
    "provider": "openclaude",
    "model": "claude-opus-4-6-thinking",
    "family": "opus",
-   "sub": {
-    "in": 5.0,
-    "out": 25.0,
-    "unit": "USD/1M",
-    "plan": "VIP-100 $100/ngày (lịch sử)",
-    "cost": 9.0,
-    "cost_cache": 9.0
-   },
+   "sub": null,
    "payg": {
     "in": 5.0,
     "out": 25.0,
     "unit": "USD/1M",
-    "plan": "PAYG top-up (có bonus)",
+    "plan": "PAYG top-up (quota chưa kiểm chứng)",
     "cost": 9.0,
     "cost_cache": 9.0
    },
-   "note": "LỊCH SỬ 2026-08-18 — login gate, chưa xác minh",
-   "status": "historical"
+   "note": "giá niêm yết USD; đơn vị quota top-up/VIP chưa đối chiếu request thật",
+   "status": null
   },
   {
    "provider": "openclaude",
    "model": "claude-opus-4-5",
    "family": "opus",
-   "sub": {
-    "in": 5.0,
-    "out": 25.0,
-    "unit": "USD/1M",
-    "plan": "VIP-100 $100/ngày (lịch sử)",
-    "cost": 9.0,
-    "cost_cache": 9.0
-   },
+   "sub": null,
    "payg": {
     "in": 5.0,
     "out": 25.0,
     "unit": "USD/1M",
-    "plan": "PAYG top-up (có bonus)",
+    "plan": "PAYG top-up (quota chưa kiểm chứng)",
     "cost": 9.0,
     "cost_cache": 9.0
    },
-   "note": "LỊCH SỬ 2026-08-18 — login gate, chưa xác minh",
-   "status": "historical"
+   "note": "giá niêm yết USD; đơn vị quota top-up/VIP chưa đối chiếu request thật",
+   "status": null
   },
   {
    "provider": "openclaude",
    "model": "claude-sonnet-5",
    "family": "all",
-   "sub": {
-    "in": 3.0,
-    "out": 15.0,
-    "unit": "USD/1M",
-    "plan": "VIP-100 $100/ngày (lịch sử)",
-    "cost": 5.4,
-    "cost_cache": 5.4
-   },
+   "sub": null,
    "payg": {
     "in": 3.0,
     "out": 15.0,
     "unit": "USD/1M",
-    "plan": "PAYG top-up (có bonus)",
+    "plan": "PAYG top-up (quota chưa kiểm chứng)",
     "cost": 5.4,
     "cost_cache": 5.4
    },
-   "note": "LỊCH SỬ 2026-08-18 — login gate, chưa xác minh",
-   "status": "historical"
+   "note": "giá niêm yết USD; đơn vị quota top-up/VIP chưa đối chiếu request thật",
+   "status": null
   },
   {
    "provider": "openclaude",
    "model": "claude-sonnet-4-6",
    "family": "all",
-   "sub": {
-    "in": 2.0,
-    "out": 10.0,
-    "unit": "USD/1M",
-    "plan": "VIP-100 $100/ngày (lịch sử)",
-    "cost": 3.6,
-    "cost_cache": 3.6
-   },
+   "sub": null,
    "payg": {
-    "in": 2.0,
-    "out": 10.0,
+    "in": 4.0,
+    "out": 12.0,
     "unit": "USD/1M",
-    "plan": "PAYG top-up (có bonus)",
-    "cost": 3.6,
-    "cost_cache": 3.6
+    "plan": "PAYG top-up (quota chưa kiểm chứng)",
+    "cost": 5.6000000000000005,
+    "cost_cache": 5.6000000000000005
    },
-   "note": "LỊCH SỬ 2026-08-18 — login gate, chưa xác minh",
-   "status": "historical"
+   "note": "giá niêm yết USD; đơn vị quota top-up/VIP chưa đối chiếu request thật",
+   "status": null
   },
   {
    "provider": "openclaude",
    "model": "claude-haiku-4-5",
    "family": "all",
-   "sub": {
-    "in": 1.0,
-    "out": 5.0,
-    "unit": "USD/1M",
-    "plan": "VIP-100 $100/ngày (lịch sử)",
-    "cost": 1.8,
-    "cost_cache": 1.8
-   },
+   "sub": null,
    "payg": {
     "in": 1.0,
     "out": 5.0,
     "unit": "USD/1M",
-    "plan": "PAYG top-up (có bonus)",
+    "plan": "PAYG top-up (quota chưa kiểm chứng)",
     "cost": 1.8,
     "cost_cache": 1.8
    },
-   "note": "LỊCH SỬ 2026-08-18 — login gate, chưa xác minh",
-   "status": "historical"
+   "note": "giá niêm yết USD; đơn vị quota top-up/VIP chưa đối chiếu request thật",
+   "status": null
   },
   {
    "provider": "openclaude",
    "model": "gpt-5.6-sol",
    "family": "sol",
-   "sub": {
-    "in": 5.0,
-    "out": 30.0,
-    "unit": "USD/1M",
-    "plan": "VIP-100 $100/ngày (lịch sử)",
-    "cost": 10.0,
-    "cost_cache": 10.0
-   },
+   "sub": null,
    "payg": {
     "in": 5.0,
     "out": 30.0,
     "unit": "USD/1M",
-    "plan": "PAYG top-up (có bonus)",
+    "plan": "PAYG top-up (quota chưa kiểm chứng)",
     "cost": 10.0,
     "cost_cache": 10.0
    },
-   "note": "LỊCH SỬ 2026-08-18 — login gate, chưa xác minh",
-   "status": "historical"
+   "note": "giá niêm yết USD; đơn vị quota top-up/VIP chưa đối chiếu request thật",
+   "status": null
   },
   {
    "provider": "openclaude",
    "model": "gpt-5.6-terra",
    "family": "all",
-   "sub": {
-    "in": 2.5,
-    "out": 15.0,
-    "unit": "USD/1M",
-    "plan": "VIP-100 $100/ngày (lịch sử)",
-    "cost": 5.0,
-    "cost_cache": 5.0
-   },
+   "sub": null,
    "payg": {
     "in": 2.5,
     "out": 15.0,
     "unit": "USD/1M",
-    "plan": "PAYG top-up (có bonus)",
+    "plan": "PAYG top-up (quota chưa kiểm chứng)",
     "cost": 5.0,
     "cost_cache": 5.0
    },
-   "note": "LỊCH SỬ 2026-08-18 — login gate, chưa xác minh",
-   "status": "historical"
+   "note": "giá niêm yết USD; đơn vị quota top-up/VIP chưa đối chiếu request thật",
+   "status": null
   },
   {
    "provider": "openclaude",
    "model": "gpt-5.6",
    "family": "all",
-   "sub": {
-    "in": 5.0,
-    "out": 30.0,
-    "unit": "USD/1M",
-    "plan": "VIP-100 $100/ngày (lịch sử)",
-    "cost": 10.0,
-    "cost_cache": 10.0
-   },
+   "sub": null,
    "payg": {
     "in": 5.0,
     "out": 30.0,
     "unit": "USD/1M",
-    "plan": "PAYG top-up (có bonus)",
+    "plan": "PAYG top-up (quota chưa kiểm chứng)",
     "cost": 10.0,
     "cost_cache": 10.0
    },
-   "note": "LỊCH SỬ 2026-08-18 — login gate, chưa xác minh",
-   "status": "historical"
+   "note": "giá niêm yết USD; đơn vị quota top-up/VIP chưa đối chiếu request thật",
+   "status": null
+  },
+  {
+   "provider": "openclaude",
+   "model": "gpt-5.6-luna",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 5.0,
+    "out": 30.0,
+    "unit": "USD/1M",
+    "plan": "PAYG top-up (quota chưa kiểm chứng)",
+    "cost": 10.0,
+    "cost_cache": 10.0
+   },
+   "note": "giá niêm yết USD; đơn vị quota top-up/VIP chưa đối chiếu request thật",
+   "status": null
   },
   {
    "provider": "openclaude",
    "model": "gpt-5.5-xhigh",
    "family": "all",
-   "sub": {
-    "in": 7.5,
-    "out": 35.0,
-    "unit": "USD/1M",
-    "plan": "VIP-100 $100/ngày (lịch sử)",
-    "cost": 13.0,
-    "cost_cache": 13.0
-   },
+   "sub": null,
    "payg": {
     "in": 7.5,
     "out": 35.0,
     "unit": "USD/1M",
-    "plan": "PAYG top-up (có bonus)",
+    "plan": "PAYG top-up (quota chưa kiểm chứng)",
     "cost": 13.0,
     "cost_cache": 13.0
    },
-   "note": "LỊCH SỬ 2026-08-18 — login gate, chưa xác minh",
-   "status": "historical"
+   "note": "giá niêm yết USD; đơn vị quota top-up/VIP chưa đối chiếu request thật",
+   "status": null
   },
   {
    "provider": "openclaude",
    "model": "gpt-5.5-high",
    "family": "all",
-   "sub": {
-    "in": 5.0,
-    "out": 30.0,
-    "unit": "USD/1M",
-    "plan": "VIP-100 $100/ngày (lịch sử)",
-    "cost": 10.0,
-    "cost_cache": 10.0
-   },
+   "sub": null,
    "payg": {
     "in": 5.0,
     "out": 30.0,
     "unit": "USD/1M",
-    "plan": "PAYG top-up (có bonus)",
+    "plan": "PAYG top-up (quota chưa kiểm chứng)",
     "cost": 10.0,
     "cost_cache": 10.0
    },
-   "note": "LỊCH SỬ 2026-08-18 — login gate, chưa xác minh",
-   "status": "historical"
+   "note": "giá niêm yết USD; đơn vị quota top-up/VIP chưa đối chiếu request thật",
+   "status": null
   },
   {
    "provider": "openclaude",
    "model": "gpt-5.5",
    "family": "all",
-   "sub": {
-    "in": 5.0,
-    "out": 30.0,
-    "unit": "USD/1M",
-    "plan": "VIP-100 $100/ngày (lịch sử)",
-    "cost": 10.0,
-    "cost_cache": 10.0
-   },
+   "sub": null,
    "payg": {
     "in": 5.0,
     "out": 30.0,
     "unit": "USD/1M",
-    "plan": "PAYG top-up (có bonus)",
+    "plan": "PAYG top-up (quota chưa kiểm chứng)",
     "cost": 10.0,
     "cost_cache": 10.0
    },
-   "note": "LỊCH SỬ 2026-08-18 — login gate, chưa xác minh",
-   "status": "historical"
+   "note": "giá niêm yết USD; đơn vị quota top-up/VIP chưa đối chiếu request thật",
+   "status": null
   },
   {
    "provider": "openclaude",
    "model": "codex-auto-review",
    "family": "all",
-   "sub": {
-    "in": 5.0,
-    "out": 30.0,
-    "unit": "USD/1M",
-    "plan": "VIP-100 $100/ngày (lịch sử)",
-    "cost": 10.0,
-    "cost_cache": 10.0
-   },
+   "sub": null,
    "payg": {
     "in": 5.0,
     "out": 30.0,
     "unit": "USD/1M",
-    "plan": "PAYG top-up (có bonus)",
+    "plan": "PAYG top-up (quota chưa kiểm chứng)",
     "cost": 10.0,
     "cost_cache": 10.0
    },
-   "note": "LỊCH SỬ 2026-08-18 — login gate, chưa xác minh",
-   "status": "historical"
+   "note": "giá niêm yết USD; đơn vị quota top-up/VIP chưa đối chiếu request thật",
+   "status": null
   },
   {
    "provider": "openclaude",
    "model": "gpt-5",
    "family": "all",
-   "sub": {
-    "in": 1.25,
-    "out": 10.0,
-    "unit": "USD/1M",
-    "plan": "VIP-100 $100/ngày (lịch sử)",
-    "cost": 3.0,
-    "cost_cache": 3.0
-   },
+   "sub": null,
    "payg": {
     "in": 1.25,
     "out": 10.0,
     "unit": "USD/1M",
-    "plan": "PAYG top-up (có bonus)",
+    "plan": "PAYG top-up (quota chưa kiểm chứng)",
     "cost": 3.0,
     "cost_cache": 3.0
    },
-   "note": "LỊCH SỬ 2026-08-18 — login gate, chưa xác minh",
-   "status": "historical"
+   "note": "giá niêm yết USD; đơn vị quota top-up/VIP chưa đối chiếu request thật",
+   "status": null
   },
   {
    "provider": "openclaude",
    "model": "gpt-5.4-mini",
    "family": "all",
-   "sub": {
-    "in": 2.5,
-    "out": 15.0,
-    "unit": "USD/1M",
-    "plan": "VIP-100 $100/ngày (lịch sử)",
-    "cost": 5.0,
-    "cost_cache": 5.0
-   },
+   "sub": null,
    "payg": {
     "in": 2.5,
     "out": 15.0,
     "unit": "USD/1M",
-    "plan": "PAYG top-up (có bonus)",
+    "plan": "PAYG top-up (quota chưa kiểm chứng)",
     "cost": 5.0,
     "cost_cache": 5.0
    },
-   "note": "LỊCH SỬ 2026-08-18 — login gate, chưa xác minh",
-   "status": "historical"
+   "note": "giá niêm yết USD; đơn vị quota top-up/VIP chưa đối chiếu request thật",
+   "status": null
   },
   {
    "provider": "openclaude",
    "model": "mimo-v2.5-tts",
    "family": "all",
-   "sub": {
-    "in": 2.0,
-    "out": 6.0,
-    "unit": "USD/1M",
-    "plan": "VIP-100 $100/ngày (lịch sử)",
-    "cost": 2.8000000000000003,
-    "cost_cache": 2.8000000000000003
-   },
+   "sub": null,
    "payg": {
     "in": 2.0,
     "out": 6.0,
     "unit": "USD/1M",
-    "plan": "PAYG top-up (có bonus)",
+    "plan": "PAYG top-up (quota chưa kiểm chứng)",
     "cost": 2.8000000000000003,
     "cost_cache": 2.8000000000000003
    },
-   "note": "LỊCH SỬ 2026-08-18 — login gate, chưa xác minh",
-   "status": "historical"
+   "note": "giá niêm yết USD; đơn vị quota top-up/VIP chưa đối chiếu request thật",
+   "status": null
   },
   {
    "provider": "openclaude",
    "model": "mimo-v2.5-pro",
    "family": "all",
-   "sub": {
-    "in": 1.0,
-    "out": 3.0,
-    "unit": "USD/1M",
-    "plan": "VIP-100 $100/ngày (lịch sử)",
-    "cost": 1.4000000000000001,
-    "cost_cache": 1.4000000000000001
-   },
+   "sub": null,
    "payg": {
     "in": 1.0,
     "out": 3.0,
     "unit": "USD/1M",
-    "plan": "PAYG top-up (có bonus)",
+    "plan": "PAYG top-up (quota chưa kiểm chứng)",
     "cost": 1.4000000000000001,
     "cost_cache": 1.4000000000000001
    },
-   "note": "LỊCH SỬ 2026-08-18 — login gate, chưa xác minh",
-   "status": "historical"
+   "note": "giá niêm yết USD; đơn vị quota top-up/VIP chưa đối chiếu request thật",
+   "status": null
+  },
+  {
+   "provider": "openclaude",
+   "model": "grok-4.5",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 3.0,
+    "out": 15.0,
+    "unit": "USD/1M",
+    "plan": "PAYG top-up (quota chưa kiểm chứng)",
+    "cost": 5.4,
+    "cost_cache": 5.4
+   },
+   "note": "giá niêm yết USD; đơn vị quota top-up/VIP chưa đối chiếu request thật",
+   "status": null
+  },
+  {
+   "provider": "openclaude",
+   "model": "grok-4.6",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 3.0,
+    "out": 15.0,
+    "unit": "USD/1M",
+    "plan": "PAYG top-up (quota chưa kiểm chứng)",
+    "cost": 5.4,
+    "cost_cache": 5.4
+   },
+   "note": "giá niêm yết USD; đơn vị quota top-up/VIP chưa đối chiếu request thật",
+   "status": null
+  },
+  {
+   "provider": "openclaude",
+   "model": "deepseek-v4.1-flash",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.15,
+    "out": 0.6,
+    "unit": "USD/1M",
+    "plan": "PAYG top-up (quota chưa kiểm chứng)",
+    "cost": 0.24,
+    "cost_cache": 0.24
+   },
+   "note": "giá niêm yết USD; đơn vị quota top-up/VIP chưa đối chiếu request thật",
+   "status": null
   },
   {
    "provider": "openclaude",
    "model": "deepseek-v3.2",
    "family": "all",
-   "sub": {
-    "in": 0.3,
-    "out": 0.5,
-    "unit": "USD/1M",
-    "plan": "VIP-100 $100/ngày (lịch sử)",
-    "cost": 0.33999999999999997,
-    "cost_cache": 0.33999999999999997
-   },
+   "sub": null,
    "payg": {
     "in": 0.3,
     "out": 0.5,
     "unit": "USD/1M",
-    "plan": "PAYG top-up (có bonus)",
+    "plan": "PAYG top-up (quota chưa kiểm chứng)",
     "cost": 0.33999999999999997,
     "cost_cache": 0.33999999999999997
    },
-   "note": "LỊCH SỬ 2026-08-18 — login gate, chưa xác minh",
-   "status": "historical"
+   "note": "giá niêm yết USD; đơn vị quota top-up/VIP chưa đối chiếu request thật",
+   "status": null
   },
   {
    "provider": "openclaude",
    "model": "deepseek-3.2",
    "family": "all",
-   "sub": {
-    "in": 0.3,
-    "out": 0.5,
-    "unit": "USD/1M",
-    "plan": "VIP-100 $100/ngày (lịch sử)",
-    "cost": 0.33999999999999997,
-    "cost_cache": 0.33999999999999997
-   },
+   "sub": null,
    "payg": {
     "in": 0.3,
     "out": 0.5,
     "unit": "USD/1M",
-    "plan": "PAYG top-up (có bonus)",
+    "plan": "PAYG top-up (quota chưa kiểm chứng)",
     "cost": 0.33999999999999997,
     "cost_cache": 0.33999999999999997
    },
-   "note": "LỊCH SỬ 2026-08-18 — login gate, chưa xác minh",
-   "status": "historical"
+   "note": "giá niêm yết USD; đơn vị quota top-up/VIP chưa đối chiếu request thật",
+   "status": null
   },
   {
    "provider": "openclaude",
    "model": "glm-5",
    "family": "all",
-   "sub": {
-    "in": 1.0,
-    "out": 3.5,
-    "unit": "USD/1M",
-    "plan": "VIP-100 $100/ngày (lịch sử)",
-    "cost": 1.5,
-    "cost_cache": 1.5
-   },
+   "sub": null,
    "payg": {
     "in": 1.0,
     "out": 3.5,
     "unit": "USD/1M",
-    "plan": "PAYG top-up (có bonus)",
+    "plan": "PAYG top-up (quota chưa kiểm chứng)",
     "cost": 1.5,
     "cost_cache": 1.5
    },
-   "note": "LỊCH SỬ 2026-08-18 — login gate, chưa xác minh",
-   "status": "historical"
+   "note": "giá niêm yết USD; đơn vị quota top-up/VIP chưa đối chiếu request thật",
+   "status": null
   },
   {
    "provider": "openclaude",
    "model": "minimax-m2.1",
    "family": "all",
-   "sub": {
-    "in": 1.0,
-    "out": 5.0,
-    "unit": "USD/1M",
-    "plan": "VIP-100 $100/ngày (lịch sử)",
-    "cost": 1.8,
-    "cost_cache": 1.8
-   },
+   "sub": null,
    "payg": {
     "in": 1.0,
     "out": 5.0,
     "unit": "USD/1M",
-    "plan": "PAYG top-up (có bonus)",
+    "plan": "PAYG top-up (quota chưa kiểm chứng)",
     "cost": 1.8,
     "cost_cache": 1.8
    },
-   "note": "LỊCH SỬ 2026-08-18 — login gate, chưa xác minh",
-   "status": "historical"
+   "note": "giá niêm yết USD; đơn vị quota top-up/VIP chưa đối chiếu request thật",
+   "status": null
   }
  ]
 }

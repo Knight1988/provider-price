@@ -1,22 +1,28 @@
 # Bảng Giá Dịch Vụ / Price List
 
-> **Rà soát:** 2026-12-29 (Techopenclaw — bỏ subscription, PAYG only; còn lại từ 2026-12-25). OpenClaude vẫn bị login gate nên giữ nhãn lịch sử. Mỗi provider ghi riêng ngày xác minh; giá cũ chưa truy cập được không được coi là giá hiện hành.
+> **Rà soát:** 2026-12-29 (Techopenclaw — bỏ subscription, PAYG only; OpenClaude mở lại — models + plans đọc được qua API public). Claudible/Experiential/Selora/InfinityRouter/TrollLLM từ 2026-12-25. Mỗi provider ghi riêng ngày xác minh; giá cũ chưa truy cập được không được coi là giá hiện hành.
 
 ---
 
 ## 🌐 OpenClaude (open-claude.com)
 
-> **Lịch sử 2026-08-18 — chưa xác minh lại (thử lại 2026-12-25, vẫn login gate):** cả models và pricing hiện yêu cầu login. Không có login lưu sẵn; giá, model, cache và gói bên dưới không được coi là hiện hành.[22][23]
+> **Xác minh:** 2026-12-29 qua `open-claude.com/api/models` (31 model, public, không cần login) và `open-claude.com/api/payment/plan-pricing` (5 gói VIP, public). Site Next.js render client-side; endpoint `/api/wallet/topup/crypto/tiers` vẫn 403 nhưng bảng PAYG nằm trong JS bundle trang chủ (`app/page-*.js`): 5 mốc nạp 100k–2M VND → $100–$2.600 quota, bonus +5% đến +30%.[22][23][40]
 >
-> Nguồn: [open-claude.com/models](https://open-claude.com/models) · [open-claude.com/#pricing](https://open-claude.com/#pricing)
-> OpenAI-compatible endpoint. **Không có cache pricing riêng.**
+> **Đơn vị:** USD/1M tokens cho model; quota gói tính bằng "quota credit" ($1 quota ≈ $1 usage theo giá niêm yết — chưa kiểm chứng bằng request thật). OpenAI-compatible endpoint. **Không có cache pricing riêng.**
+>
+> Nguồn: [open-claude.com/api/models](https://open-claude.com/api/models) · [open-claude.com/api/payment/plan-pricing](https://open-claude.com/api/payment/plan-pricing) · [open-claude.com](https://open-claude.com)
 
-### Gói VIP
+### Gói VIP (reset hàng ngày, kỳ 30 ngày)
 
-| Gói | Giá (VND) | Giá (Crypto) | Budget/ngày | Thời hạn |
-|-----|----------:|-----------:|------------:|---------|
-| **VIP-100** | 1.200.000 đ | $60 | $100/ngày (reset) | 30 ngày |
-| **VIP-200** | 2.000.000 đ | $100 | $200/ngày (reset) | 30 ngày |
+| Gói | Giá (VND) | Giá (Crypto) | Reset/ngày | Thời hạn |
+|-----|----------:|-------------:|-----------:|---------|
+| **VIP-100** | 1.200.000 đ | $60 | $100/ngày | 30 ngày |
+| **VIP-200** | 2.000.000 đ | $100 | $200/ngày | 30 ngày |
+| VIP-300 | 2.800.000 đ | — (chưa bật crypto) | $300/ngày | 30 ngày |
+| VIP-500 | 4.400.000 đ | — | $500/ngày | 30 ngày |
+| VIP-800 | 6.000.000 đ | — | $800/ngày | 30 ngày |
+
+> API trả `allowance` = 50.000.000 / 100.000.000 / 150.000.000 / 250.000.000 / 400.000.000 đơn vị quota — khớp tên gói ($100–$800/ngày), đơn vị quy đổi chính xác chưa công bố. Chỉ VIP-100 và VIP-200 bật thanh toán crypto trên trang chủ; 3 gói lớn hơn chỉ nhận VND.
 
 ### Pay-As-You-Go (top-up)
 
@@ -25,12 +31,14 @@
 | 100.000 đ | $100 quota | — |
 | 200.000 đ | $210 quota | +5% |
 | 500.000 đ | $560 quota | +12% |
-| 1.000.000 đ | $1,200 quota | +20% |
-| 2.000.000 đ | $2,600 quota | +30% |
+| 1.000.000 đ | $1.200 quota | +20% |
+| 2.000.000 đ | $2.600 quota | +30% |
 
-> Credit không hết hạn. Thanh toán bằng VND hoặc Crypto.
+> Credit không hết hạn. Thanh toán bằng VND hoặc Crypto (PayOS/crypto invoice). Tỉ giá thực tế ~1.000đ/$1 quota ở mốc nhỏ nhất — rẻ hơn nhiều so với giá niêm yết model USD, cần kiểm chứng bằng request thật trước khi xếp hạng.
 
 ### Model Pricing (per 1M tokens)
+
+Nguồn `/api/models` 2026-12-29 — 31 entry (30 model tính phí + 1 model image tính theo request). Biến thể `*-thinking` cùng giá với bản gốc.
 
 #### 🟣 Anthropic
 
@@ -43,12 +51,12 @@
 | `claude-opus-4-7-thinking` | Flagship | $5.00 | $25.00 |
 | `claude-opus-4-6` | Flagship | $5.00 | $25.00 |
 | `claude-opus-4-6-thinking` | Flagship | $5.00 | $25.00 |
-| `claude-opus-4-5` | Powerful | $5.00 | $25.00 |
+| `claude-opus-4-5` | — | $5.00 | $25.00 |
 | `claude-sonnet-5` | — | $3.00 | $15.00 |
-| `claude-sonnet-4-6` | — | **$2.00** | **$10.00** |
+| `claude-sonnet-4-6` | — | **$4.00** | **$12.00** |
 | `claude-haiku-4-5` | Fast | $1.00 | $5.00 |
 
-> ⚡ `claude-sonnet-4-6` tại OpenClaude = **$2/$10** — rẻ hơn 33% so với Anthropic gốc ($3/$15).
+> ⚠️ `claude-sonnet-4-6` **tăng giá**: snapshot 2026-08-18 là $2/$10, nay $4/$12 — không còn rẻ hơn Anthropic gốc. `claude-sonnet-5` vẫn $3/$15.
 > OpenClaude **không có `claude-opus-5`**. `fable-5` là Anthropic flagship cao nhất.
 
 #### 🟢 OpenAI
@@ -58,6 +66,7 @@
 | `gpt-5.6-sol` | Code | $5.00 | $30.00 |
 | `gpt-5.6-terra` | Code | $2.50 | $15.00 |
 | `gpt-5.6` | Code | $5.00 | $30.00 |
+| `gpt-5.6-luna` | — | $5.00 | $30.00 |
 | `gpt-5.5-xhigh` | Code | $7.50 | $35.00 |
 | `gpt-5.5-high` | Code | $5.00 | $30.00 |
 | `gpt-5.5` | Code | $5.00 | $30.00 |
@@ -72,14 +81,29 @@
 | `mimo-v2.5-tts` | — | $2.00 | $6.00 |
 | `mimo-v2.5-pro` | Code, Fast | $1.00 | $3.00 |
 
-#### ⚫ xAI / Other
+#### ⚫ xAI / Other / Copilot
 
-| Model | Tags | Input | Output |
-|-------|------|------:|-------:|
-| `deepseek-v3.2` | Fast | $0.30 | $0.50 |
-| `deepseek-3.2` | — | $0.30 | $0.50 |
-| `glm-5` | — | $1.00 | $3.50 |
-| `minimax-m2.1` | Fast | $1.00 | $5.00 |
+| Model | Provider | Tags | Input | Output |
+|-------|----------|------|------:|-------:|
+| `grok-4.5` | xai | — | $3.00 | $15.00 |
+| `grok-4.6` | xai | — | $3.00 | $15.00 |
+| `grok-imagine-image-quality` | xai | Image | $0.00 | $0.00 |
+| `deepseek-v4.1-flash` | xai | — | $0.15 | $0.60 |
+| `deepseek-v3.2` | xai | Fast | $0.30 | $0.50 |
+| `deepseek-3.2` | copilot | — | $0.30 | $0.50 |
+| `glm-5` | xai | — | $1.00 | $3.50 |
+| `minimax-m2.1` | xai | Fast | $1.00 | $5.00 |
+
+> `grok-imagine-image-quality` giá $0/$0 vì tính tiền theo request, không theo token — không đưa vào xếp hạng PAYG.
+
+### Thay đổi so với snapshot 2026-08-18
+
+- **Mở lại truy cập:** trước đây models + pricing đều login gate; nay `/api/models` và `/api/payment/plan-pricing` public, đọc được không cần tài khoản.
+- **VIP plans mở rộng 2 → 5 gói:** thêm VIP-300 ($2,8M), VIP-500 ($4,4M), VIP-800 ($6M) — đều reset $300/$500/$800 mỗi ngày trong 30 ngày; chỉ VIP-100/200 nhận crypto.
+- **Model mới:** `claude-opus-4-5`, `claude-opus-4-6/4-7/4-8-thinking`, `gpt-5.6`, `gpt-5.6-luna`, `grok-4.5`, `grok-4.6`, `deepseek-v4.1-flash`, `grok-imagine-image-quality`.
+- **Giá đổi:** `claude-sonnet-4-6` $2/$10 → **$4/$12** (mất lợi thế rẻ); `claude-sonnet-5` xác nhận $3/$15.
+- **Bị gỡ:** `mimo-v2.5` (bản non-pro) không còn trong catalog.
+- Chưa kiểm chứng: đơn vị "quota credit" so với giá model USD, và tỉ giá VND thực tế khi thanh toán — bảng xếp hạng dùng giá niêm yết USD, xem caveat trong `compare.md`.
 
 ---
 
@@ -580,3 +604,4 @@ Giá đã nhân hệ số; hệ số có thể đổi bất kỳ lúc nào. Cộ
 [37] https://trollllm.xyz/
 [38] https://trollllm.xyz/pricing
 [39] https://techopenclaw.com/api/site
+[40] https://open-claude.com/api/payment/plan-pricing

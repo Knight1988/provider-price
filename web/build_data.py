@@ -12,7 +12,7 @@ OUT = ROOT / "data.json"
 text = PRICE_MD.read_text(encoding="utf-8")
 
 VERIFIED = {
-    "openclaude": "2026-08-18 (historical — login gated)",
+    "openclaude": "2026-12-29",
     "techopenclaw": "2026-12-29",
     "claudible": "2026-12-25",
     "experiential": "2026-12-25",
@@ -348,9 +348,11 @@ for model, i, cr, cw, o, nci, nco in TROLL_MODELS:
               "cache_read": cr, "cache_in": i, "cache_out": o},
         note="giá đã nhân hệ số; FX 650₫/$1 chưa xác minh thanh toán")
 
-# =================== OpenClaude (historical) ===================
-# USD per 1M; sub = VIP-100 $100/day budget. PAYG top-up ~ list with bonus; use list.
-OC_SUB = "VIP-100 $100/ngày (lịch sử)"
+# =================== OpenClaude ===================
+# USD per 1M list price from /api/models (verified 2026-12-29, public).
+# PAYG top-up quota unit ("$100 quota" per 100k VND) is NOT verified against real usage —
+# do not convert to VND ranking; keep payg = list USD with caveat note.
+# VIP plans publish $/day reset quota but unit mapping to token cost is unverified -> sub=None.
 OC_MODELS = [
     ("fable-5", 10.00, 50.00),
     ("claude-opus-4-8", 5.00, 25.00),
@@ -361,11 +363,12 @@ OC_MODELS = [
     ("claude-opus-4-6-thinking", 5.00, 25.00),
     ("claude-opus-4-5", 5.00, 25.00),
     ("claude-sonnet-5", 3.00, 15.00),
-    ("claude-sonnet-4-6", 2.00, 10.00),
+    ("claude-sonnet-4-6", 4.00, 12.00),
     ("claude-haiku-4-5", 1.00, 5.00),
     ("gpt-5.6-sol", 5.00, 30.00),
     ("gpt-5.6-terra", 2.50, 15.00),
     ("gpt-5.6", 5.00, 30.00),
+    ("gpt-5.6-luna", 5.00, 30.00),
     ("gpt-5.5-xhigh", 7.50, 35.00),
     ("gpt-5.5-high", 5.00, 30.00),
     ("gpt-5.5", 5.00, 30.00),
@@ -374,6 +377,9 @@ OC_MODELS = [
     ("gpt-5.4-mini", 2.50, 15.00),
     ("mimo-v2.5-tts", 2.00, 6.00),
     ("mimo-v2.5-pro", 1.00, 3.00),
+    ("grok-4.5", 3.00, 15.00),
+    ("grok-4.6", 3.00, 15.00),
+    ("deepseek-v4.1-flash", 0.15, 0.60),
     ("deepseek-v3.2", 0.30, 0.50),
     ("deepseek-3.2", 0.30, 0.50),
     ("glm-5", 1.00, 3.50),
@@ -381,10 +387,9 @@ OC_MODELS = [
 ]
 for model, i, o in OC_MODELS:
     add("openclaude", model, "auto",
-        sub={"in": i, "out": o, "unit": "USD/1M", "plan": OC_SUB},
-        payg={"in": i, "out": o, "unit": "USD/1M", "plan": "PAYG top-up (có bonus)"},
-        note="LỊCH SỬ 2026-08-18 — login gate, chưa xác minh",
-        status="historical")
+        sub=None,
+        payg={"in": i, "out": o, "unit": "USD/1M", "plan": "PAYG top-up (quota chưa kiểm chứng)"},
+        note="giá niêm yết USD; đơn vị quota top-up/VIP chưa đối chiếu request thật")
 
 # ---------- compute cost metrics ----------
 # workload: 80% input / 20% output over 1M total tokens.
