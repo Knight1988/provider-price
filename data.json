@@ -34,7 +34,7 @@
  },
  "verified": {
   "openclaude": "2026-08-18 (historical — login gated)",
-  "techopenclaw": "2026-12-25",
+  "techopenclaw": "2026-12-29",
   "claudible": "2026-12-25",
   "experiential": "2026-12-25",
   "selora": "2026-12-25",
@@ -44,292 +44,315 @@
  "entries": [
   {
    "provider": "techopenclaw",
-   "model": "claude-fable-5-1",
+   "model": "claude-fable-5-1-tier3",
    "family": "all",
-   "sub": {
-    "in": 0.09719230769230769,
-    "out": 0.7331076923076922,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.2243753846153846,
-    "cost_cache": 0.2243753846153846
-   },
+   "sub": null,
    "payg": {
-    "in": 0.1346153846153846,
-    "out": 1.0153846153846153,
+    "in": 3.4865384615384616,
+    "out": 17.432692307692307,
     "unit": "USD/1M",
     "plan": "PAYG 100₫/cr",
-    "cost": 0.3107692307692308,
-    "cost_cache": 0.3107692307692308
+    "cache_read": 0.08716346153846154,
+    "cost": 6.275769230769232,
+    "cost_cache": 4.100169230769231
+   },
+   "note": "chưa đủ mẫu health",
+   "status": "no_data"
+  },
+  {
+   "provider": "techopenclaw",
+   "model": "claude-fable-5-tier3",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 10.55923076923077,
+    "out": 52.69653846153846,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 1.055923076923077,
+    "cost": 18.98669230769231,
+    "cost_cache": 12.904575384615386
    },
    "note": null,
    "status": "ok"
   },
   {
    "provider": "techopenclaw",
-   "model": "claude-fable-5-2",
+   "model": "claude-haiku-5-5-standard",
    "family": "all",
-   "sub": {
-    "in": 0.49984615384615383,
-    "out": 0.833076923076923,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.5664923076923076,
-    "cost_cache": 0.5664923076923076
-   },
+   "sub": null,
    "payg": {
-    "in": 0.6923076923076923,
-    "out": 1.1538461538461537,
+    "in": 0.019923076923076922,
+    "out": 0.09961538461538462,
     "unit": "USD/1M",
     "plan": "PAYG 100₫/cr",
-    "cost": 0.7846153846153846,
-    "cost_cache": 0.7846153846153846
+    "cache_read": 0.002659615384615385,
+    "cost": 0.03586153846153846,
+    "cost_cache": 0.02481292307692308
    },
-   "note": null,
-   "status": "ok"
+   "note": "chưa đủ mẫu health",
+   "status": "no_data"
   },
   {
    "provider": "techopenclaw",
-   "model": "claude-haiku-5-5",
+   "model": "claude-haiku-5-5-tier3",
    "family": "all",
-   "sub": {
-    "in": 0.013884615384615384,
-    "out": 0.02776923076923077,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.016661538461538464,
-    "cost_cache": 0.016661538461538464
-   },
+   "sub": null,
    "payg": {
-    "in": 0.019230769230769232,
-    "out": 0.038461538461538464,
+    "in": 0.019923076923076922,
+    "out": 0.09961538461538462,
     "unit": "USD/1M",
     "plan": "PAYG 100₫/cr",
-    "cost": 0.023076923076923078,
-    "cost_cache": 0.023076923076923078
+    "cache_read": 0.002659615384615385,
+    "cost": 0.03586153846153846,
+    "cost_cache": 0.02481292307692308
    },
-   "note": null,
-   "status": "ok"
+   "note": "chưa đủ mẫu health",
+   "status": "no_data"
   },
   {
    "provider": "techopenclaw",
    "model": "claude-opus-4-6",
    "family": "opus",
-   "sub": {
-    "in": 0.013884615384615384,
-    "out": 0.04165384615384615,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.019438461538461536,
-    "cost_cache": 0.019438461538461536
-   },
+   "sub": null,
    "payg": {
     "in": 0.019230769230769232,
     "out": 0.057692307692307696,
     "unit": "USD/1M",
     "plan": "PAYG 100₫/cr",
+    "cache_read": 0.004807692307692308,
     "cost": 0.026923076923076925,
-    "cost_cache": 0.026923076923076925
+    "cost_cache": 0.017692307692307695
    },
-   "note": "thiếu mẫu health",
-   "status": "no_data"
+   "note": "thành công 87%/7 ngày — loại khỏi xếp hạng",
+   "status": "degraded"
   },
   {
    "provider": "techopenclaw",
    "model": "claude-opus-4-7",
    "family": "opus",
-   "sub": {
-    "in": 0.022215384615384616,
-    "out": 0.06942307692307692,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.03165692307692308,
-    "cost_cache": 0.03165692307692308
-   },
+   "sub": null,
    "payg": {
     "in": 0.03076923076923077,
     "out": 0.09615384615384616,
     "unit": "USD/1M",
     "plan": "PAYG 100₫/cr",
+    "cache_read": 0.007692307692307693,
     "cost": 0.043846153846153854,
-    "cost_cache": 0.043846153846153854
+    "cost_cache": 0.02907692307692308
    },
-   "note": "thiếu mẫu health",
+   "note": null,
+   "status": "ok"
+  },
+  {
+   "provider": "techopenclaw",
+   "model": "claude-opus-4-8-tier3",
+   "family": "opus",
+   "sub": null,
+   "payg": {
+    "in": 0.4383076923076923,
+    "out": 2.191538461538461,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.043830769230769236,
+    "cost": 0.7889538461538461,
+    "cost_cache": 0.5364886153846153
+   },
+   "note": "chưa đủ mẫu health",
    "status": "no_data"
-  },
-  {
-   "provider": "techopenclaw",
-   "model": "claude-opus-4-8",
-   "family": "opus",
-   "sub": {
-    "in": 0.03332307692307693,
-    "out": 0.06942307692307692,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.04054307692307693,
-    "cost_cache": 0.04054307692307693
-   },
-   "payg": {
-    "in": 0.046153846153846156,
-    "out": 0.09615384615384616,
-    "unit": "USD/1M",
-    "plan": "PAYG 100₫/cr",
-    "cost": 0.05615384615384616,
-    "cost_cache": 0.05615384615384616
-   },
-   "note": null,
-   "status": "ok"
-  },
-  {
-   "provider": "techopenclaw",
-   "model": "claude-opus-5",
-   "family": "opus",
-   "sub": {
-    "in": 0.04165384615384615,
-    "out": 0.0833076923076923,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.04998461538461538,
-    "cost_cache": 0.04998461538461538
-   },
-   "payg": {
-    "in": 0.057692307692307696,
-    "out": 0.11538461538461539,
-    "unit": "USD/1M",
-    "plan": "PAYG 100₫/cr",
-    "cost": 0.06923076923076923,
-    "cost_cache": 0.06923076923076923
-   },
-   "note": null,
-   "status": "ok"
   },
   {
    "provider": "techopenclaw",
    "model": "claude-opus-5-5",
    "family": "opus",
-   "sub": {
-    "in": 0.09719230769230769,
-    "out": 0.7331076923076922,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.2243753846153846,
-    "cost_cache": 0.2243753846153846
-   },
+   "sub": null,
    "payg": {
     "in": 0.1346153846153846,
     "out": 1.0153846153846153,
     "unit": "USD/1M",
     "plan": "PAYG 100₫/cr",
+    "cache_read": 0.03076923076923077,
     "cost": 0.3107692307692308,
-    "cost_cache": 0.3107692307692308
+    "cost_cache": 0.2443076923076923
    },
    "note": null,
    "status": "ok"
   },
   {
    "provider": "techopenclaw",
-   "model": "claude-opus-5-6",
+   "model": "claude-opus-5-5-standard",
    "family": "opus",
-   "sub": {
-    "in": 0.09719230769230769,
-    "out": 0.7331076923076922,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.2243753846153846,
-    "cost_cache": 0.2243753846153846
-   },
+   "sub": null,
    "payg": {
-    "in": 0.1346153846153846,
-    "out": 1.0153846153846153,
+    "in": 4.223692307692308,
+    "out": 21.11846153846154,
     "unit": "USD/1M",
     "plan": "PAYG 100₫/cr",
-    "cost": 0.3107692307692308,
-    "cost_cache": 0.3107692307692308
+    "cache_read": 0.2111846153846154,
+    "cost": 7.6026461538461545,
+    "cost_cache": 5.034641230769231
    },
-   "note": null,
-   "status": "ok"
+   "note": "chưa đủ mẫu health",
+   "status": "no_data"
   },
   {
    "provider": "techopenclaw",
-   "model": "claude-sonnet-4-6",
-   "family": "all",
-   "sub": {
-    "in": 0.05553846153846154,
-    "out": 0.6942307692307692,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.18327692307692306,
-    "cost_cache": 0.18327692307692306
-   },
+   "model": "claude-opus-5-5-tier3",
+   "family": "opus",
+   "sub": null,
    "payg": {
-    "in": 0.07692307692307693,
-    "out": 0.9615384615384616,
+    "in": 0.6076538461538461,
+    "out": 3.038269230769231,
     "unit": "USD/1M",
     "plan": "PAYG 100₫/cr",
-    "cost": 0.25384615384615383,
-    "cost_cache": 0.25384615384615383
+    "cache_read": 0.12153076923076922,
+    "cost": 1.093776923076923,
+    "cost_cache": 0.7826581538461539
    },
-   "note": null,
-   "status": "ok"
+   "note": "chưa đủ mẫu health",
+   "status": "no_data"
   },
   {
    "provider": "techopenclaw",
-   "model": "claude-sonnet-5",
-   "family": "all",
-   "sub": {
-    "in": 0.02776923076923077,
-    "out": 0.05553846153846154,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.03332307692307693,
-    "cost_cache": 0.03332307692307693
-   },
+   "model": "claude-opus-5-6-tier3",
+   "family": "opus",
+   "sub": null,
    "payg": {
-    "in": 0.038461538461538464,
-    "out": 0.07692307692307693,
+    "in": 0.08437423076923077,
+    "out": 0.4223692307692308,
     "unit": "USD/1M",
     "plan": "PAYG 100₫/cr",
-    "cost": 0.046153846153846156,
-    "cost_cache": 0.046153846153846156
+    "cache_read": 0.08437423076923077,
+    "cost": 0.15197323076923078,
+    "cost_cache": 0.15197323076923078
    },
-   "note": null,
-   "status": "ok"
+   "note": "chưa đủ mẫu health",
+   "status": "no_data"
+  },
+  {
+   "provider": "techopenclaw",
+   "model": "claude-opus-5-tier3",
+   "family": "opus",
+   "sub": null,
+   "payg": {
+    "in": 0.26298461538461537,
+    "out": 1.3149230769230769,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.08437423076923077,
+    "cost": 0.47337230769230765,
+    "cost_cache": 0.35906166153846153
+   },
+   "note": "chưa đủ mẫu health",
+   "status": "no_data"
   },
   {
    "provider": "techopenclaw",
    "model": "claude-sonnet-5-5",
    "family": "all",
-   "sub": {
-    "in": 0.05553846153846154,
-    "out": 0.6942307692307692,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.18327692307692306,
-    "cost_cache": 0.18327692307692306
-   },
+   "sub": null,
    "payg": {
     "in": 0.07692307692307693,
     "out": 0.9615384615384616,
     "unit": "USD/1M",
     "plan": "PAYG 100₫/cr",
+    "cache_read": 0.019230769230769232,
     "cost": 0.25384615384615383,
-    "cost_cache": 0.25384615384615383
+    "cost_cache": 0.21692307692307694
    },
    "note": null,
    "status": "ok"
+  },
+  {
+   "provider": "techopenclaw",
+   "model": "claude-sonnet-5-5-tier3",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.5070423076923076,
+    "out": 2.540192307692308,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.025401923076923075,
+    "cost": 0.9136723076923077,
+    "cost_cache": 0.6054224615384616
+   },
+   "note": "chưa đủ mẫu health",
+   "status": "no_data"
+  },
+  {
+   "provider": "techopenclaw",
+   "model": "claude-sonnet-5-6",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.4230769230769231,
+    "out": 2.0961538461538463,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.023076923076923078,
+    "cost": 0.7576923076923078,
+    "cost_cache": 0.5016923076923078
+   },
+   "note": "thành công 94%/7 ngày — loại khỏi xếp hạng",
+   "status": "degraded"
+  },
+  {
+   "provider": "techopenclaw",
+   "model": "claude-sonnet-5-6-tier3",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.3984615384615385,
+    "out": 1.9923076923076923,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.06076538461538461,
+    "cost": 0.7172307692307693,
+    "cost_cache": 0.5011052307692307
+   },
+   "note": "chưa đủ mẫu health",
+   "status": "no_data"
+  },
+  {
+   "provider": "techopenclaw",
+   "model": "claude-sonnet-5-tier3",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.5070423076923076,
+    "out": 2.540192307692308,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.050704230769230765,
+    "cost": 0.9136723076923077,
+    "cost_cache": 0.6216159384615385
+   },
+   "note": "chưa đủ mẫu health",
+   "status": "no_data"
+  },
+  {
+   "provider": "techopenclaw",
+   "model": "deepseek-v4-flash-tier3",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.017731538461538462,
+    "out": 0.05299538461538462,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 5.576923076923078e-05,
+    "cost": 0.024784307692307696,
+    "cost_cache": 0.013471815384615386
+   },
+   "note": "chưa đủ mẫu health",
+   "status": "no_data"
   },
   {
    "provider": "techopenclaw",
    "model": "deepseek-v4-pro",
    "family": "all",
-   "sub": {
-    "in": 0.011107692307692308,
-    "out": 0.02776923076923077,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.014440000000000001,
-    "cost_cache": 0.014440000000000001
-   },
+   "sub": null,
    "payg": {
     "in": 0.015384615384615385,
     "out": 0.038461538461538464,
@@ -340,19 +363,29 @@
    },
    "note": null,
    "status": "ok"
+  },
+  {
+   "provider": "techopenclaw",
+   "model": "deepseek-v4-pro-tier3",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.16835000000000003,
+    "out": 0.5040538461538462,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.005907307692307693,
+    "cost": 0.23549076923076928,
+    "cost_cache": 0.13152744615384618
+   },
+   "note": "chưa đủ mẫu health",
+   "status": "no_data"
   },
   {
    "provider": "techopenclaw",
    "model": "deepseek-v4.1-flash",
    "family": "all",
-   "sub": {
-    "in": 0.011107692307692308,
-    "out": 0.02776923076923077,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.014440000000000001,
-    "cost_cache": 0.014440000000000001
-   },
+   "sub": null,
    "payg": {
     "in": 0.015384615384615385,
     "out": 0.038461538461538464,
@@ -366,16 +399,60 @@
   },
   {
    "provider": "techopenclaw",
+   "model": "deepseek-v4.1-flash-1017",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.03,
+    "out": 0.12,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.003,
+    "cost": 0.048,
+    "cost_cache": 0.03072
+   },
+   "note": "thành công 67%/7 ngày — loại khỏi xếp hạng",
+   "status": "degraded"
+  },
+  {
+   "provider": "techopenclaw",
+   "model": "deepseek-v4.1-flash-1017-standard",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.010957692307692309,
+    "out": 0.040543461538461535,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.010957692307692309,
+    "cost": 0.016874846153846157,
+    "cost_cache": 0.016874846153846157
+   },
+   "note": "chưa đủ mẫu health",
+   "status": "no_data"
+  },
+  {
+   "provider": "techopenclaw",
+   "model": "deepseek-v4.1-flash-1017-tier3",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.00537923076923077,
+    "out": 0.02151692307692308,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.00010769230769230771,
+    "cost": 0.008606769230769232,
+    "cost_cache": 0.005232984615384616
+   },
+   "note": "chưa đủ mẫu health",
+   "status": "no_data"
+  },
+  {
+   "provider": "techopenclaw",
    "model": "deepseek-v4.1-flash-1017-uncensored",
    "family": "all",
-   "sub": {
-    "in": 0.05553846153846154,
-    "out": 0.2776923076923077,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.09996923076923077,
-    "cost_cache": 0.09996923076923077
-   },
+   "sub": null,
    "payg": {
     "in": 0.07692307692307693,
     "out": 0.38461538461538464,
@@ -391,37 +468,41 @@
    "provider": "techopenclaw",
    "model": "deepseek-v4.1-flash-1214",
    "family": "all",
-   "sub": {
-    "in": 0.02166,
-    "out": 0.08664,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.034656,
-    "cost_cache": 0.034656
-   },
+   "sub": null,
    "payg": {
     "in": 0.03,
     "out": 0.12,
     "unit": "USD/1M",
     "plan": "PAYG 100₫/cr",
+    "cache_read": 0.003,
     "cost": 0.048,
-    "cost_cache": 0.048
+    "cost_cache": 0.03072
    },
-   "note": "degraded — excluded from ranking",
+   "note": "thành công 90%/7 ngày — loại khỏi xếp hạng",
    "status": "degraded"
+  },
+  {
+   "provider": "techopenclaw",
+   "model": "deepseek-v4.1-flash-1214-tier3",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.009284230769230769,
+    "out": 0.03715653846153846,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.0001853846153846154,
+    "cost": 0.014858692307692309,
+    "cost_cache": 0.00903543076923077
+   },
+   "note": null,
+   "status": "ok"
   },
   {
    "provider": "techopenclaw",
    "model": "deepseek-v4.1-flash-1214-uncensored",
    "family": "all",
-   "sub": {
-    "in": 0.05553846153846154,
-    "out": 0.2776923076923077,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.09996923076923077,
-    "cost_cache": 0.09996923076923077
-   },
+   "sub": null,
    "payg": {
     "in": 0.07692307692307693,
     "out": 0.38461538461538464,
@@ -430,21 +511,99 @@
     "cost": 0.13846153846153847,
     "cost_cache": 0.13846153846153847
    },
+   "note": "thành công 94%/7 ngày — loại khỏi xếp hạng",
+   "status": "degraded"
+  },
+  {
+   "provider": "techopenclaw",
+   "model": "deepseek-v4.1-flash-1214-uncensored-tier3",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.2171615384615385,
+    "out": 0.868646153846154,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.059071923076923084,
+    "cost": 0.3474584615384616,
+    "cost_cache": 0.24628110769230777
+   },
    "note": null,
    "status": "ok"
   },
   {
    "provider": "techopenclaw",
+   "model": "deepseek-v4.1-flash-standard",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.021915384615384618,
+    "out": 0.043830769230769236,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.021915384615384618,
+    "cost": 0.02629846153846154,
+    "cost_cache": 0.02629846153846154
+   },
+   "note": null,
+   "status": "ok"
+  },
+  {
+   "provider": "techopenclaw",
+   "model": "deepseek-v4.1-flash-tier3",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.01055923076923077,
+    "out": 0.03167769230769231,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.005060384615384616,
+    "cost": 0.014782923076923079,
+    "cost_cache": 0.01126366153846154
+   },
+   "note": null,
+   "status": "ok"
+  },
+  {
+   "provider": "techopenclaw",
+   "model": "gemini-3.5-flash-lite",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.04423076923076923,
+    "out": 0.36153846153846153,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.004615384615384616,
+    "cost": 0.1076923076923077,
+    "cost_cache": 0.08233846153846154
+   },
+   "note": null,
+   "status": "ok"
+  },
+  {
+   "provider": "techopenclaw",
+   "model": "gemini-3.5-flash-lite-tier3",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.03765461538461539,
+    "out": 0.3137884615384615,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.003765384615384615,
+    "cost": 0.09288138461538462,
+    "cost_cache": 0.07119227692307692
+   },
+   "note": "chưa đủ mẫu health",
+   "status": "no_data"
+  },
+  {
+   "provider": "techopenclaw",
    "model": "gemini-3.8-flash",
    "family": "all",
-   "sub": {
-    "in": 0.013884615384615384,
-    "out": 0.024992307692307696,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.016106153846153846,
-    "cost_cache": 0.016106153846153846
-   },
+   "sub": null,
    "payg": {
     "in": 0.019230769230769232,
     "out": 0.03461538461538462,
@@ -458,16 +617,26 @@
   },
   {
    "provider": "techopenclaw",
+   "model": "gemini-3.8-flash-tier3",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.28091538461538457,
+    "out": 1.4045769230769232,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.05060461538461539,
+    "cost": 0.5056476923076922,
+    "cost_cache": 0.35824880000000003
+   },
+   "note": "chưa đủ mẫu health",
+   "status": "no_data"
+  },
+  {
+   "provider": "techopenclaw",
    "model": "gemini-4-argon",
    "family": "all",
-   "sub": {
-    "in": 0.0833076923076923,
-    "out": 0.4165384615384615,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.14995384615384616,
-    "cost_cache": 0.14995384615384616
-   },
+   "sub": null,
    "payg": {
     "in": 0.11538461538461539,
     "out": 0.5769230769230769,
@@ -481,16 +650,26 @@
   },
   {
    "provider": "techopenclaw",
+   "model": "gemini-4-argon-tier3",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.27892307692307694,
+    "out": 1.3946153846153846,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.08437423076923077,
+    "cost": 0.5020615384615386,
+    "cost_cache": 0.37755027692307697
+   },
+   "note": "chưa đủ mẫu health",
+   "status": "no_data"
+  },
+  {
+   "provider": "techopenclaw",
    "model": "gemini-4-carbon",
    "family": "all",
-   "sub": {
-    "in": 0.09719230769230769,
-    "out": 0.48596153846153844,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.17494615384615386,
-    "cost_cache": 0.17494615384615386
-   },
+   "sub": null,
    "payg": {
     "in": 0.1346153846153846,
     "out": 0.6730769230769231,
@@ -504,16 +683,43 @@
   },
   {
    "provider": "techopenclaw",
+   "model": "gemini-4-carbon-tier3",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.16934615384615384,
+    "out": 0.5907192307692307,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.08437423076923077,
+    "cost": 0.25362076923076926,
+    "cost_cache": 0.19923873846153847
+   },
+   "note": "chưa đủ mẫu health",
+   "status": "no_data"
+  },
+  {
+   "provider": "techopenclaw",
+   "model": "gemini-4-helium-tier3",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.05060461538461539,
+    "out": 0.2032153846153846,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.005060384615384616,
+    "cost": 0.08112676923076922,
+    "cost_cache": 0.051978461538461536
+   },
+   "note": "chưa đủ mẫu health",
+   "status": "no_data"
+  },
+  {
+   "provider": "techopenclaw",
    "model": "gemini-4-hydrogen",
    "family": "all",
-   "sub": {
-    "in": 0.04998461538461539,
-    "out": 0.0833076923076923,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.05664923076923077,
-    "cost_cache": 0.05664923076923077
-   },
+   "sub": null,
    "payg": {
     "in": 0.06923076923076923,
     "out": 0.11538461538461539,
@@ -527,16 +733,26 @@
   },
   {
    "provider": "techopenclaw",
+   "model": "gemini-4-hydrogen-tier3",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.43033846153846156,
+    "out": 2.121807692307692,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.08437423076923077,
+    "cost": 0.7686323076923077,
+    "cost_cache": 0.5472152
+   },
+   "note": "chưa đủ mẫu health",
+   "status": "no_data"
+  },
+  {
+   "provider": "techopenclaw",
    "model": "gemini-4-neon",
    "family": "all",
-   "sub": {
-    "in": 0.08886153846153846,
-    "out": 0.4443076923076923,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.15995076923076923,
-    "cost_cache": 0.15995076923076923
-   },
+   "sub": null,
    "payg": {
     "in": 0.12307692307692308,
     "out": 0.6153846153846154,
@@ -545,21 +761,31 @@
     "cost": 0.22153846153846157,
     "cost_cache": 0.22153846153846157
    },
-   "note": "degraded — excluded from ranking",
+   "note": "thành công 56%/7 ngày — loại khỏi xếp hạng",
    "status": "degraded"
+  },
+  {
+   "provider": "techopenclaw",
+   "model": "gemini-4-neon-tier3",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.1016076923076923,
+    "out": 0.33769615384615387,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.01016076923076923,
+    "cost": 0.14882538461538464,
+    "cost_cache": 0.09029935384615387
+   },
+   "note": "chưa đủ mẫu health",
+   "status": "no_data"
   },
   {
    "provider": "techopenclaw",
    "model": "gemini-flash-3.8-high",
    "family": "all",
-   "sub": {
-    "in": 0.011107692307692308,
-    "out": 0.04165384615384615,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.017216923076923078,
-    "cost_cache": 0.017216923076923078
-   },
+   "sub": null,
    "payg": {
     "in": 0.015384615384615385,
     "out": 0.057692307692307696,
@@ -568,136 +794,65 @@
     "cost": 0.02384615384615385,
     "cost_cache": 0.02384615384615385
    },
-   "note": null,
-   "status": "ok"
+   "note": "thành công 89%/7 ngày — loại khỏi xếp hạng",
+   "status": "degraded"
   },
   {
    "provider": "techopenclaw",
    "model": "gemma-4-26b-a4b-it-uncensored",
    "family": "all",
-   "sub": {
-    "in": 0.11107692307692307,
-    "out": 0.11107692307692307,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.11107692307692307,
-    "cost_cache": 0.11107692307692307
-   },
+   "sub": null,
    "payg": {
     "in": 0.15384615384615385,
     "out": 0.15384615384615385,
     "unit": "USD/1M",
     "plan": "PAYG 100₫/cr",
+    "cache_read": 0.046153846153846156,
     "cost": 0.15384615384615385,
-    "cost_cache": 0.15384615384615385
+    "cost_cache": 0.08492307692307693
    },
-   "note": "degraded — excluded from ranking",
+   "note": "thành công 24%/7 ngày — loại khỏi xếp hạng",
    "status": "degraded"
-  },
-  {
-   "provider": "techopenclaw",
-   "model": "glm-5.1",
-   "family": "all",
-   "sub": {
-    "in": 0.008330769230769232,
-    "out": 0.02776923076923077,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.01221846153846154,
-    "cost_cache": 0.01221846153846154
-   },
-   "payg": {
-    "in": 0.011538461538461539,
-    "out": 0.038461538461538464,
-    "unit": "USD/1M",
-    "plan": "PAYG 100₫/cr",
-    "cost": 0.016923076923076923,
-    "cost_cache": 0.016923076923076923
-   },
-   "note": "degraded — excluded from ranking",
-   "status": "degraded"
-  },
-  {
-   "provider": "techopenclaw",
-   "model": "glm-5.2",
-   "family": "all",
-   "sub": {
-    "in": 0.016661538461538464,
-    "out": 0.03332307692307693,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.019993846153846157,
-    "cost_cache": 0.019993846153846157
-   },
-   "payg": {
-    "in": 0.023076923076923078,
-    "out": 0.046153846153846156,
-    "unit": "USD/1M",
-    "plan": "PAYG 100₫/cr",
-    "cost": 0.027692307692307697,
-    "cost_cache": 0.027692307692307697
-   },
-   "note": null,
-   "status": "ok"
-  },
-  {
-   "provider": "techopenclaw",
-   "model": "glm-5.3",
-   "family": "all",
-   "sub": {
-    "in": 0.013884615384615384,
-    "out": 0.04165384615384615,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.019438461538461536,
-    "cost_cache": 0.019438461538461536
-   },
-   "payg": {
-    "in": 0.019230769230769232,
-    "out": 0.057692307692307696,
-    "unit": "USD/1M",
-    "plan": "PAYG 100₫/cr",
-    "cost": 0.026923076923076925,
-    "cost_cache": 0.026923076923076925
-   },
-   "note": null,
-   "status": "ok"
   },
   {
    "provider": "techopenclaw",
    "model": "glm-5.3-flash",
    "family": "all",
-   "sub": {
-    "in": 0.013884615384615384,
-    "out": 0.04165384615384615,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.019438461538461536,
-    "cost_cache": 0.019438461538461536
-   },
+   "sub": null,
    "payg": {
     "in": 0.019230769230769232,
     "out": 0.057692307692307696,
     "unit": "USD/1M",
     "plan": "PAYG 100₫/cr",
+    "cache_read": 0.004807692307692308,
     "cost": 0.026923076923076925,
-    "cost_cache": 0.026923076923076925
+    "cost_cache": 0.017692307692307695
    },
-   "note": "degraded — excluded from ranking",
+   "note": "thành công 90%/7 ngày — loại khỏi xếp hạng",
    "status": "degraded"
+  },
+  {
+   "provider": "techopenclaw",
+   "model": "glm-5.3-flash-tier3",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.02091923076923077,
+    "out": 0.06973076923076924,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.004183846153846154,
+    "cost": 0.030681538461538465,
+    "cost_cache": 0.01997089230769231
+   },
+   "note": "chưa đủ mẫu health",
+   "status": "no_data"
   },
   {
    "provider": "techopenclaw",
    "model": "glm-5.3-flash-uncensored",
    "family": "all",
-   "sub": {
-    "in": 0.13884615384615384,
-    "out": 0.722,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.25547692307692305,
-    "cost_cache": 0.25547692307692305
-   },
+   "sub": null,
    "payg": {
     "in": 0.19230769230769232,
     "out": 1.0,
@@ -706,21 +861,31 @@
     "cost": 0.35384615384615387,
     "cost_cache": 0.35384615384615387
    },
-   "note": "degraded — excluded from ranking",
+   "note": "thành công 90%/7 ngày — loại khỏi xếp hạng",
    "status": "degraded"
+  },
+  {
+   "provider": "techopenclaw",
+   "model": "glm-5.3-tier3",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.04223692307692308,
+    "out": 0.12651153846153848,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.006743846153846154,
+    "cost": 0.05909184615384616,
+    "cost_cache": 0.03637627692307693
+   },
+   "note": null,
+   "status": "ok"
   },
   {
    "provider": "techopenclaw",
    "model": "glm-5.4",
    "family": "all",
-   "sub": {
-    "in": 0.013884615384615384,
-    "out": 0.04165384615384615,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.019438461538461536,
-    "cost_cache": 0.019438461538461536
-   },
+   "sub": null,
    "payg": {
     "in": 0.019230769230769232,
     "out": 0.057692307692307696,
@@ -729,28 +894,39 @@
     "cost": 0.026923076923076925,
     "cost_cache": 0.026923076923076925
    },
-   "note": null,
-   "status": "ok"
+   "note": "thành công 90%/7 ngày — loại khỏi xếp hạng",
+   "status": "degraded"
+  },
+  {
+   "provider": "techopenclaw",
+   "model": "glm-5.4-tier3",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.0777,
+    "out": 0.24505384615384615,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.01444423076923077,
+    "cost": 0.11117076923076924,
+    "cost_cache": 0.07068707692307694
+   },
+   "note": "chưa đủ mẫu health",
+   "status": "no_data"
   },
   {
    "provider": "techopenclaw",
    "model": "gpt-5.4",
    "family": "all",
-   "sub": {
-    "in": 0.011107692307692308,
-    "out": 0.022215384615384616,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.01332923076923077,
-    "cost_cache": 0.01332923076923077
-   },
+   "sub": null,
    "payg": {
     "in": 0.015384615384615385,
     "out": 0.03076923076923077,
     "unit": "USD/1M",
     "plan": "PAYG 100₫/cr",
+    "cache_read": 0.0038461538461538464,
     "cost": 0.018461538461538463,
-    "cost_cache": 0.018461538461538463
+    "cost_cache": 0.011076923076923078
    },
    "note": null,
    "status": "ok"
@@ -759,37 +935,41 @@
    "provider": "techopenclaw",
    "model": "gpt-5.5",
    "family": "all",
-   "sub": {
-    "in": 0.013884615384615384,
-    "out": 0.04165384615384615,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.019438461538461536,
-    "cost_cache": 0.019438461538461536
-   },
+   "sub": null,
    "payg": {
     "in": 0.019230769230769232,
     "out": 0.057692307692307696,
     "unit": "USD/1M",
     "plan": "PAYG 100₫/cr",
+    "cache_read": 0.004807692307692308,
     "cost": 0.026923076923076925,
-    "cost_cache": 0.026923076923076925
+    "cost_cache": 0.017692307692307695
    },
    "note": null,
    "status": "ok"
   },
   {
    "provider": "techopenclaw",
+   "model": "gpt-5.6-luna-tier3",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.0057776923076923075,
+    "out": 0.03466615384615385,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.0005776923076923077,
+    "cost": 0.011555384615384617,
+    "cost_cache": 0.008227384615384616
+   },
+   "note": "chưa đủ mẫu health",
+   "status": "no_data"
+  },
+  {
+   "provider": "techopenclaw",
    "model": "gpt-5.6-sol",
    "family": "sol",
-   "sub": {
-    "in": 0.013884615384615384,
-    "out": 0.05553846153846154,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.022215384615384616,
-    "cost_cache": 0.022215384615384616
-   },
+   "sub": null,
    "payg": {
     "in": 0.019230769230769232,
     "out": 0.07692307692307693,
@@ -803,62 +983,94 @@
   },
   {
    "provider": "techopenclaw",
-   "model": "gpt-5.6-terra",
-   "family": "all",
-   "sub": {
-    "in": 0.01943846153846154,
-    "out": 0.04165384615384615,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.02388153846153846,
-    "cost_cache": 0.02388153846153846
-   },
+   "model": "gpt-5.6-sol-tier3",
+   "family": "sol",
+   "sub": null,
    "payg": {
-    "in": 0.026923076923076925,
-    "out": 0.057692307692307696,
+    "in": 0.035662307692307695,
+    "out": 0.17831153846153844,
     "unit": "USD/1M",
     "plan": "PAYG 100₫/cr",
-    "cost": 0.03307692307692308,
-    "cost_cache": 0.03307692307692308
+    "cache_read": 0.003566153846153846,
+    "cost": 0.06419215384615384,
+    "cost_cache": 0.043650615384615385
+   },
+   "note": "chưa đủ mẫu health",
+   "status": "no_data"
+  },
+  {
+   "provider": "techopenclaw",
+   "model": "gpt-5.6-terra",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.026923076923076925,
+    "out": 0.11538461538461539,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.006730769230769231,
+    "cost": 0.04461538461538462,
+    "cost_cache": 0.03169230769230769
    },
    "note": null,
    "status": "ok"
+  },
+  {
+   "provider": "techopenclaw",
+   "model": "gpt-5.6-terra-tier3",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.01693461538461538,
+    "out": 0.08437423076923077,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.0016934615384615384,
+    "cost": 0.03042253846153846,
+    "cost_cache": 0.020668199999999998
+   },
+   "note": "chưa đủ mẫu health",
+   "status": "no_data"
   },
   {
    "provider": "techopenclaw",
    "model": "gpt-6-astra",
    "family": "astra",
-   "sub": {
-    "in": 0.0833076923076923,
-    "out": 0.3332307692307692,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.13329230769230768,
-    "cost_cache": 0.13329230769230768
-   },
+   "sub": null,
    "payg": {
     "in": 0.11538461538461539,
     "out": 0.46153846153846156,
     "unit": "USD/1M",
     "plan": "PAYG 100₫/cr",
+    "cache_read": 0.026923076923076925,
     "cost": 0.18461538461538463,
-    "cost_cache": 0.18461538461538463
+    "cost_cache": 0.128
    },
    "note": null,
    "status": "ok"
   },
   {
    "provider": "techopenclaw",
+   "model": "gpt-6-astra-tier3",
+   "family": "astra",
+   "sub": null,
+   "payg": {
+    "in": 0.2032153846153846,
+    "out": 1.016076923076923,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.02032153846153846,
+    "cost": 0.3657876923076923,
+    "cost_cache": 0.24873563076923078
+   },
+   "note": "chưa đủ mẫu health",
+   "status": "no_data"
+  },
+  {
+   "provider": "techopenclaw",
    "model": "gpt-6-luna",
    "family": "all",
-   "sub": {
-    "in": 0.008330769230769232,
-    "out": 0.02776923076923077,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.01221846153846154,
-    "cost_cache": 0.01221846153846154
-   },
+   "sub": null,
    "payg": {
     "in": 0.011538461538461539,
     "out": 0.038461538461538464,
@@ -872,23 +1084,34 @@
   },
   {
    "provider": "techopenclaw",
+   "model": "gpt-6-luna-tier3",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.016735384615384617,
+    "out": 0.07760038461538463,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.0016934615384615384,
+    "cost": 0.02890838461538462,
+    "cost_cache": 0.019281553846153848
+   },
+   "note": "chưa đủ mẫu health",
+   "status": "no_data"
+  },
+  {
+   "provider": "techopenclaw",
    "model": "gpt-6-sol",
    "family": "sol",
-   "sub": {
-    "in": 0.02776923076923077,
-    "out": 0.05553846153846154,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.03332307692307693,
-    "cost_cache": 0.03332307692307693
-   },
+   "sub": null,
    "payg": {
     "in": 0.038461538461538464,
     "out": 0.07692307692307693,
     "unit": "USD/1M",
     "plan": "PAYG 100₫/cr",
+    "cache_read": 0.009615384615384616,
     "cost": 0.046153846153846156,
-    "cost_cache": 0.046153846153846156
+    "cost_cache": 0.027692307692307697
    },
    "note": null,
    "status": "ok"
@@ -897,44 +1120,49 @@
    "provider": "techopenclaw",
    "model": "gpt-6.1-sol",
    "family": "sol",
-   "sub": {
-    "in": 0.03332307692307693,
-    "out": 0.05553846153846154,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.03776615384615385,
-    "cost_cache": 0.03776615384615385
-   },
+   "sub": null,
    "payg": {
     "in": 0.046153846153846156,
-    "out": 0.07692307692307693,
+    "out": 0.15384615384615385,
     "unit": "USD/1M",
     "plan": "PAYG 100₫/cr",
-    "cost": 0.05230769230769231,
-    "cost_cache": 0.05230769230769231
+    "cache_read": 0.011538461538461539,
+    "cost": 0.06769230769230769,
+    "cost_cache": 0.04553846153846154
    },
    "note": null,
    "status": "ok"
   },
   {
    "provider": "techopenclaw",
+   "model": "gpt-6.1-sol-tier3",
+   "family": "sol",
+   "sub": null,
+   "payg": {
+    "in": 0.02271230769230769,
+    "out": 0.11356153846153846,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.0011357692307692308,
+    "cost": 0.040882153846153846,
+    "cost_cache": 0.027073169230769235
+   },
+   "note": "chưa đủ mẫu health",
+   "status": "no_data"
+  },
+  {
+   "provider": "techopenclaw",
    "model": "gpt-6.2-astra",
    "family": "astra",
-   "sub": {
-    "in": 0.0833076923076923,
-    "out": 0.3332307692307692,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.13329230769230768,
-    "cost_cache": 0.13329230769230768
-   },
+   "sub": null,
    "payg": {
     "in": 0.11538461538461539,
     "out": 0.46153846153846156,
     "unit": "USD/1M",
     "plan": "PAYG 100₫/cr",
+    "cache_read": 0.026923076923076925,
     "cost": 0.18461538461538463,
-    "cost_cache": 0.18461538461538463
+    "cost_cache": 0.128
    },
    "note": null,
    "status": "ok"
@@ -943,67 +1171,117 @@
    "provider": "techopenclaw",
    "model": "gpt-6.2-sol",
    "family": "sol",
-   "sub": {
-    "in": 0.03332307692307693,
-    "out": 0.05553846153846154,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.03776615384615385,
-    "cost_cache": 0.03776615384615385
-   },
+   "sub": null,
    "payg": {
     "in": 0.046153846153846156,
-    "out": 0.07692307692307693,
+    "out": 0.15384615384615385,
     "unit": "USD/1M",
     "plan": "PAYG 100₫/cr",
-    "cost": 0.05230769230769231,
-    "cost_cache": 0.05230769230769231
+    "cache_read": 0.011538461538461539,
+    "cost": 0.06769230769230769,
+    "cost_cache": 0.04553846153846154
    },
    "note": null,
    "status": "ok"
+  },
+  {
+   "provider": "techopenclaw",
+   "model": "gpt-6.2-sol-standard",
+   "family": "sol",
+   "sub": null,
+   "payg": {
+    "in": 0.055685,
+    "out": 0.27991923076923075,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.003795384615384616,
+    "cost": 0.10053184615384617,
+    "cost_cache": 0.06732249230769231
+   },
+   "note": "chưa đủ mẫu health",
+   "status": "no_data"
+  },
+  {
+   "provider": "techopenclaw",
+   "model": "gpt-6.2-sol-tier3",
+   "family": "sol",
+   "sub": null,
+   "payg": {
+    "in": 0.043830769230769236,
+    "out": 0.21915384615384614,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.0037453846153846153,
+    "cost": 0.07889538461538462,
+    "cost_cache": 0.05324073846153846
+   },
+   "note": "chưa đủ mẫu health",
+   "status": "no_data"
   },
   {
    "provider": "techopenclaw",
    "model": "gpt-6.3-astra",
    "family": "astra",
-   "sub": {
-    "in": 0.0833076923076923,
-    "out": 0.3332307692307692,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.13329230769230768,
-    "cost_cache": 0.13329230769230768
-   },
+   "sub": null,
    "payg": {
     "in": 0.11538461538461539,
     "out": 0.46153846153846156,
     "unit": "USD/1M",
     "plan": "PAYG 100₫/cr",
+    "cache_read": 0.026923076923076925,
     "cost": 0.18461538461538463,
-    "cost_cache": 0.18461538461538463
+    "cost_cache": 0.128
    },
    "note": null,
    "status": "ok"
   },
   {
    "provider": "techopenclaw",
-   "model": "grok-4.7",
-   "family": "all",
-   "sub": {
-    "in": 0.03332307692307693,
-    "out": 0.05553846153846154,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.03776615384615385,
-    "cost_cache": 0.03776615384615385
-   },
+   "model": "gpt-6.3-astra-tier3",
+   "family": "astra",
+   "sub": null,
    "payg": {
-    "in": 0.046153846153846156,
+    "in": 0.08437423076923077,
+    "out": 0.4223692307692308,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.02111846153846154,
+    "cost": 0.15197323076923078,
+    "cost_cache": 0.11148953846153847
+   },
+   "note": "chưa đủ mẫu health",
+   "status": "no_data"
+  },
+  {
+   "provider": "techopenclaw",
+   "model": "hy4-flash",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.019230769230769232,
     "out": 0.07692307692307693,
     "unit": "USD/1M",
     "plan": "PAYG 100₫/cr",
-    "cost": 0.05230769230769231,
-    "cost_cache": 0.05230769230769231
+    "cache_read": 0.0009615384615384616,
+    "cost": 0.03076923076923077,
+    "cost_cache": 0.019076923076923078
+   },
+   "note": null,
+   "status": "ok"
+  },
+  {
+   "provider": "techopenclaw",
+   "model": "hy4-flash-tier3",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.013946153846153844,
+    "out": 0.05598384615384615,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.0005976923076923078,
+    "cost": 0.022353692307692307,
+    "cost_cache": 0.013810676923076923
    },
    "note": null,
    "status": "ok"
@@ -1012,93 +1290,154 @@
    "provider": "techopenclaw",
    "model": "kimi-k3",
    "family": "all",
-   "sub": {
-    "in": 0.01943846153846154,
-    "out": 0.04165384615384615,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.02388153846153846,
-    "cost_cache": 0.02388153846153846
-   },
+   "sub": null,
    "payg": {
     "in": 0.026923076923076925,
     "out": 0.057692307692307696,
     "unit": "USD/1M",
     "plan": "PAYG 100₫/cr",
+    "cache_read": 0.006730769230769231,
     "cost": 0.03307692307692308,
-    "cost_cache": 0.03307692307692308
+    "cost_cache": 0.020153846153846154
    },
-   "note": "degraded — excluded from ranking",
+   "note": "thành công 20%/7 ngày — loại khỏi xếp hạng",
    "status": "degraded"
   },
   {
    "provider": "techopenclaw",
    "model": "kimi-k3.1-pro",
    "family": "all",
-   "sub": {
-    "in": 0.04165384615384615,
-    "out": 0.0833076923076923,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.04998461538461538,
-    "cost_cache": 0.04998461538461538
-   },
+   "sub": null,
    "payg": {
     "in": 0.057692307692307696,
     "out": 0.11538461538461539,
     "unit": "USD/1M",
     "plan": "PAYG 100₫/cr",
+    "cache_read": 0.014423076923076924,
     "cost": 0.06923076923076923,
-    "cost_cache": 0.06923076923076923
+    "cost_cache": 0.04153846153846154
    },
-   "note": "degraded — excluded from ranking",
+   "note": "thành công 93%/7 ngày — loại khỏi xếp hạng",
    "status": "degraded"
   },
   {
    "provider": "techopenclaw",
    "model": "kimi-k3.1-pro-uncensored",
    "family": "all",
-   "sub": {
-    "in": 0.2527,
-    "out": 0.9025,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.38266,
-    "cost_cache": 0.38266
-   },
+   "sub": null,
    "payg": {
     "in": 0.35,
     "out": 1.25,
     "unit": "USD/1M",
     "plan": "PAYG 100₫/cr",
+    "cache_read": 0.1,
     "cost": 0.53,
-    "cost_cache": 0.53
+    "cost_cache": 0.37
    },
-   "note": "degraded — excluded from ranking",
+   "note": "thành công 90%/7 ngày — loại khỏi xếp hạng",
    "status": "degraded"
   },
   {
    "provider": "techopenclaw",
-   "model": "qwen-3.8-max",
+   "model": "kimi-k3.1-pro-uncensored-tier3",
    "family": "all",
-   "sub": {
-    "in": 0.01943846153846154,
-    "out": 0.04165384615384615,
-    "unit": "USD/1M",
-    "plan": "Ultra 1.299M₫ (72,2₫/cr)",
-    "cost": 0.02388153846153846,
-    "cost_cache": 0.02388153846153846
-   },
+   "sub": null,
    "payg": {
-    "in": 0.026923076923076925,
+    "in": 0.37654615384615386,
+    "out": 1.8827307692307693,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.14045769230769228,
+    "cost": 0.677783076923077,
+    "cost_cache": 0.5266864615384615
+   },
+   "note": null,
+   "status": "ok"
+  },
+  {
+   "provider": "techopenclaw",
+   "model": "kimi-k3.2-flash",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.11538461538461539,
+    "out": 0.5769230769230769,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.057692307692307696,
+    "cost": 0.20769230769230768,
+    "cost_cache": 0.17076923076923078
+   },
+   "note": null,
+   "status": "ok"
+  },
+  {
+   "provider": "techopenclaw",
+   "model": "kimi-k3.2-flash-tier3",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.08437423076923077,
+    "out": 0.4223692307692308,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.04223692307692308,
+    "cost": 0.15197323076923078,
+    "cost_cache": 0.12500535384615385
+   },
+   "note": "chưa đủ mẫu health",
+   "status": "no_data"
+  },
+  {
+   "provider": "techopenclaw",
+   "model": "minimax-m3.1-flash",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.015384615384615385,
     "out": 0.057692307692307696,
     "unit": "USD/1M",
     "plan": "PAYG 100₫/cr",
-    "cost": 0.03307692307692308,
-    "cost_cache": 0.03307692307692308
+    "cache_read": 0.0015384615384615385,
+    "cost": 0.02384615384615385,
+    "cost_cache": 0.014984615384615386
    },
-   "note": "degraded — excluded from ranking",
-   "status": "degraded"
+   "note": null,
+   "status": "ok"
+  },
+  {
+   "provider": "techopenclaw",
+   "model": "minimax-m3.1-flash-tier3",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.010459615384615385,
+    "out": 0.04183846153846154,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.0010461538461538462,
+    "cost": 0.016735384615384617,
+    "cost_cache": 0.010710769230769232
+   },
+   "note": "chưa đủ mẫu health",
+   "status": "no_data"
+  },
+  {
+   "provider": "techopenclaw",
+   "model": "minimax-m4-tier3",
+   "family": "all",
+   "sub": null,
+   "payg": {
+    "in": 0.07969230769230769,
+    "out": 0.30880769230769234,
+    "unit": "USD/1M",
+    "plan": "PAYG 100₫/cr",
+    "cache_read": 0.0049807692307692305,
+    "cost": 0.1255153846153846,
+    "cost_cache": 0.0777
+   },
+   "note": "chưa đủ mẫu health",
+   "status": "no_data"
   },
   {
    "provider": "claudible",

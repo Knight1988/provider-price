@@ -2,9 +2,9 @@
 
 > **TrollLLM thêm 2026-12-25 (chỉ PAYG):** mục Pay-as-you-go bên dưới đã tính lại.
 >
-> **Cập nhật 2026-12-25:** bảng **Top rẻ nhất** ngay bên dưới dùng giá mới nhất ([`price.md`](price.md)). Các phần phía sau (Sol Experiential, Claude Tech vs Claudible, PAYG IR vs Tech, Selora) là snapshot 2026-10-26 / 2026-12-04, **chưa tính lại** — nhiều giá Techopenclaw (Opus/Sonnet 5-5, Fable, Gemini Argon) và InfinityRouter đã đổi.
+> **Cập nhật 2026-12-29:** bảng **Top rẻ nhất** tính lại toàn bộ sau khi Techopenclaw bỏ subscription; giá PAYG Techopenclaw lấy từ `/api/site` mới (83 model chat, gồm biến thể tier3/standard). Các phần phía sau (Sol Experiential, Claude Tech vs Claudible, PAYG IR vs Tech, Selora) là snapshot 2026-10-26 / 2026-12-04 / 2026-12-25, **chưa tính lại** — bảng so sánh cũ có thể chứa giá Techopenclaw không còn đúng (sub đã bỏ, output Sol tăng).
 >
-> **Rà soát:** 2026-10-26. Bổ sung Experiential và tách GPT 6.1 / 6 / 5.6 Sol. Techopenclaw và Claudible đã xác minh giá public; OpenClaude giữ nhãn lịch sử 2026-08-18 vì yêu cầu đăng nhập. **Cập nhật 2026-12-04:** bổ sung Selora (selora.lol) và InfinityRouter PAYG (infinityrouter.dev).
+> **Rà soát:** 2026-12-29 (Techopenclaw bỏ sub, PAYG only). Snapshot gốc 2026-10-26; Claudible/Experiential/Selora/InfinityRouter/TrollLLM giữ giá 2026-12-25; OpenClaude lịch sử 2026-08-18.
 >
 > **Giả định workload:** 80% prompt input + 20% output, tính trên 1 triệu tổng tokens.
 >
@@ -12,15 +12,17 @@
 
 ---
 
-## 🏆 Top rẻ nhất — cập nhật 2026-12-25
+## 🏆 Top rẻ nhất — cập nhật 2026-12-29
 
+> **Thay đổi lớn:** Techopenclaw **đã bỏ subscription** (PAYG only, 100₫/credit). Toàn bộ hàng Techopenclaw ở bảng sub đã bị gỡ; bảng sub chỉ còn Selora / Claudible / Experiential.
+>
 > **Cách tính:** workload 80% input / 20% output, 1M tổng tokens, **không cache** (cột "80% cache hit" là steady-state, chỉ provider có Cache Read riêng mới giảm). Tỷ giá tham chiếu **26.000 ₫/USD**.
 >
-> **Sub** = chi phí hiệu dụng khi dùng **hết quota** của gói rẻ nhất/credit: Techopenclaw Ultra 1.299.000₫/(600 cr×30) = 72,2₫/cr (Supreme 66,4₫/cr rẻ hơn ~8% nhưng hết slot key); Claudible Super Ultra 3.600.000₫/(1.000 cr×30) = 120₫/cr; Selora Lunar $10 chia cap tuần $420 ×30/7. Dùng ít hơn quota thì $/1M thực tế cao hơn. **PAYG** = trả theo token, không cam kết.
+> **Sub** = chi phí hiệu dụng khi dùng **hết quota** của gói rẻ nhất/credit: Claudible Super Ultra 3.600.000₫/(1.000 cr×30) = 120₫/cr; Selora Lunar $10 chia cap tuần $420 ×30/7; Experiential credit = ½ phí gói (Pro $20 → $10 usage) nên model tính phí ≈ 2× list. **PAYG** = trả theo token, không cam kết.
 >
-> **Loại khỏi bảng:** endpoint `down`/`degraded` (Claudible VIP Opus 5-5 và nhóm GPT 30/150, toàn bộ cổng Codex, Techopenclaw `kimi-k3`…), OpenClaude (login gate, không xác minh được), InfinityRouter subscription (quota không công bố). `no_data` = thiếu mẫu health, không phải outage.
+> **Loại khỏi bảng:** endpoint `down`/`degraded`, OpenClaude (login gate), InfinityRouter subscription (quota không công bố), và Techopenclaw model có tỉ lệ thành công 7 ngày <95% (`kimi-k3` 20%, `gemma-4-26b…uncensored` 24%, `gemini-4-neon` 56%, `claude-opus-4-6` 87%, `deepseek-v4.1-flash-1017` 67%, `gemini-flash-3.8-high` 89%…). `no_data` = chưa đủ mẫu traffic, không phải outage — giá tier3/standard đa số ở nhóm này, xếp hạng lạc quan.
 >
-> **Độ tin cậy:** Selora ghi giá không nhất quán (zoo vs matrix) và cap USD hào phóng bất thường — dùng giá zoo cao hơn, coi là ước lượng lạc quan, chưa kiểm thử API. Techopenclaw `claude-opus-4-6/4-7` ghi `no_data`. Experiential gói tháng chỉ cấp credit bằng ½ phí (Pro $20 → $10 usage) nên rất đắt với model tính phí.
+> **Độ tin cậy:** Selora ghi giá không nhất quán (zoo vs matrix) — dùng giá zoo cao hơn, coi là ước lượng lạc quan, chưa kiểm thử API. Experiential gói tháng chỉ cấp credit bằng ½ phí nên rất đắt với model tính phí. Techopenclaw tier3/standard là upstream tier khác, giá và độ ổn định khác kênh thường.
 
 ### Subscription (gói tháng, dùng hết quota)
 
@@ -28,47 +30,43 @@
 
 | # | Provider | Gói / route | Model | In / Out /1M | $/1M tổng | ₫/1M | 80% cache hit $ | Ghi chú |
 |--:|---|---|---|---|--:|--:|--:|---|
-| 1 | Selora | Lunar $10 (trần tuần $420) | `glm-5.3-flash` | 0.3 / 0.6 $ | $0.0020 | 52 | $0.0020 |  |
-| 2 | Selora | Lunar $10 (trần tuần $420) | `gpt-5-6-luna` | 0.2 / 1.2 $ | $0.0022 | 58 | $0.0022 |  |
-| 3 | Selora | Lunar $10 (trần tuần $420) | `claude-haiku-4-5` | 1 / 5 $ | $0.0100 | 260 | $0.0100 |  |
-| 4 | Selora | Lunar $10 (trần tuần $420) | `glm-5.3` | 1.5 / 3 $ | $0.0100 | 260 | $0.0100 |  |
-| 5 | Techopenclaw | Ultra 1.299M₫ (72,2₫/cr) | `gpt-6-luna` | 3 / 10 cr | $0.0122 | 318 | $0.0122 |  |
-| 6 | Techopenclaw | Ultra 1.299M₫ (72,2₫/cr) | `gpt-5.4` | 4 / 8 cr | $0.0133 | 346 | $0.0133 |  |
-| 7 | Claudible | Super Ultra 3.6M₫ (120₫/cr) · cc | `claude-haiku-5-5` | 2 / 7 cr | $0.0138 | 360 | $0.0138 |  |
-| 8 | Techopenclaw | Ultra 1.299M₫ (72,2₫/cr) | `deepseek-v4-pro` · `deepseek-v4.1-flash` | 4 / 10 cr | $0.0144 | 375 | $0.0144 |  |
-| 9 | Techopenclaw | Ultra 1.299M₫ (72,2₫/cr) | `gemini-3.8-flash` | 5 / 9 cr | $0.0161 | 419 | $0.0161 |  |
-| 10 | Techopenclaw | Ultra 1.299M₫ (72,2₫/cr) | `claude-haiku-5-5` | 5 / 10 cr | $0.0167 | 433 | $0.0167 |  |
+| 1 | Selora | Lunar $10 (trần tuần $420) | `glm-5.3-flash` | 0.3 / 0.6 $ | $0.0020 | 52 | $0.0020 | giá zoo; cap USD rolling |
+| 2 | Selora | Lunar $10 (trần tuần $420) | `gpt-5-6-luna` | 0.2 / 1.2 $ | $0.0022 | 58 | $0.0022 | giá zoo; cap USD rolling |
+| 3 | Selora | Lunar $10 (trần tuần $420) | `claude-haiku-4-5` · `glm-5.3` | 1 / 5 · 1.5 / 3 $ | $0.0100 | 260 | $0.0100 | gộp giá trùng |
+| 4 | Claudible | Super Ultra 3.6M₫ (120₫/cr) · cc | `claude-haiku-5-5` | 2 / 7 cr | $0.0138 | 360 | $0.0138 | endpoint cc |
+| 5 | Selora | Lunar $10 (trần tuần $420) | `claude-sonnet-5` | 2 / 10 $ | $0.0200 | 520 | $0.0200 | giá zoo |
+| 6 | Claudible | Super Ultra 3.6M₫ (120₫/cr) · vip | `claude-haiku-4-5` · `claude-haiku-5-5` | 3 / 15 · 3 / 15 cr | $0.0249 | 648 | $0.0170 | endpoint vip |
+| 7 | Selora | Lunar $10 (trần tuần $420) | `kimi-k3` | 3 / 15 $ | $0.0300 | 780 | $0.0300 | giá zoo |
+| 8 | Selora | Lunar $10 (trần tuần $420) | `claude-opus-5-5` | 5 / 10 $ | $0.0333 | 867 | $0.0333 | zoo $5/$10; flagship $2/$10 |
+| 9 | Selora | Lunar $10 (trần tuần $420) | `gpt-5-6-sol` | 4 / 20 $ | $0.0400 | 1,040 | $0.0400 |  |
+| 10 | Claudible | Super Ultra 3.6M₫ (120₫/cr) · cn | `deepseek-flash` · `deepseek-v4-flash` · `mimo-v2.5` | 8 / 16 cr | $0.0443 | 1,152 | $0.0443 | endpoint cn |
 
 #### Opus (mọi phiên bản `claude-opus-*`)
 
 | # | Provider | Gói / route | Model | In / Out /1M | $/1M tổng | ₫/1M | 80% cache hit $ | Ghi chú |
 |--:|---|---|---|---|--:|--:|--:|---|
-| 1 | Techopenclaw | Ultra 1.299M₫ (72,2₫/cr) | `claude-opus-4-6` | 5 / 15 cr | $0.0194 | 505 | $0.0194 | no_data (thiếu mẫu health) |
-| 2 | Techopenclaw | Ultra 1.299M₫ (72,2₫/cr) | `claude-opus-4-7` | 8 / 25 cr | $0.0316 | 823 | $0.0316 | no_data (thiếu mẫu health) |
-| 3 | Selora | Lunar $10 (trần tuần $420) | `claude-opus-5-5` | 5 / 10 $ | $0.0333 | 867 | $0.0333 | zoo $5/$10; flagship $2/$10 |
-| 4 | Techopenclaw | Ultra 1.299M₫ (72,2₫/cr) | `claude-opus-4-8` | 12 / 25 cr | $0.0405 | 1,054 | $0.0405 |  |
-| 5 | Techopenclaw | Ultra 1.299M₫ (72,2₫/cr) | `claude-opus-5` | 15 / 30 cr | $0.0500 | 1,299 | $0.0500 |  |
-| 6 | Selora | Lunar $10 (trần tuần $420) | `claude-opus-5` · `claude-opus-4-8` · `claude-opus-4-7` · `claude-opus-4-6` | 5 / 25 $ | $0.0500 | 1,300 | $0.0500 |  |
-| 7 | Claudible | Super Ultra 3.6M₫ (120₫/cr) · vip | `claude-opus-4-6` · `claude-opus-4-7` · `claude-opus-4-8` · `claude-opus-5` | 20 / 50 cr | $0.1200 | 3,120 | $0.0668 |  |
-| 8 | Techopenclaw | Ultra 1.299M₫ (72,2₫/cr) | `claude-opus-5-5` · `claude-opus-5-6` | 35 / 264 cr | $0.2243 | 5,831 | $0.1763 |  |
+| 1 | Selora | Lunar $10 (trần tuần $420) | `claude-opus-5-5` | 5 / 10 $ | $0.0333 | 867 | $0.0333 | zoo $5/$10; flagship $2/$10 |
+| 2 | Selora | Lunar $10 (trần tuần $420) | `claude-opus-5` · `claude-opus-4-8` · `claude-opus-4-7` · `claude-opus-4-6` | 5 / 25 $ | $0.0500 | 1,300 | $0.0500 |  |
+| 3 | Claudible | Super Ultra 3.6M₫ (120₫/cr) · vip | `claude-opus-4-6` · `claude-opus-4-7` · `claude-opus-4-8` · `claude-opus-5` | 20 / 50 cr | $0.1200 | 3,120 | $0.0668 | cache 2 cr read |
+| 4 | Claudible | Super Ultra 3.6M₫ (120₫/cr) · cc | `claude-opus-5-5` | 50 / 250 cr | $0.4154 | 10,800 | — | preview; không cache công bố |
+| 5 | Experiential | Pro $20 (credit = ½ phí) | `claude-opus-5.6` · `claude-opus-5.5` | 4 / 20 $ | $14.40 | 374,400 | $9.54 | credit = ½ phí |
+| 6 | Experiential | Pro $20 (credit = ½ phí) | `claude-opus-5` · `claude-opus-4.8` · `claude-opus-4.7` · `claude-opus-4.6` | 5 / 25 $ | $18.00 | 468,000 | $12.24 | credit = ½ phí |
 
 #### Astra (`gpt-*-astra`)
 
 | # | Provider | Gói / route | Model | In / Out /1M | $/1M tổng | ₫/1M | 80% cache hit $ | Ghi chú |
 |--:|---|---|---|---|--:|--:|--:|---|
 | 1 | Selora | Lunar $10 (trần tuần $420) | `gpt-6-astra` | 5 / 25 $ | $0.0500 | 1,300 | $0.0500 | zoo $5/$25; matrix $2/$10 |
-| 2 | Techopenclaw | Ultra 1.299M₫ (72,2₫/cr) | `gpt-6-astra` · `gpt-6.2-astra` · `gpt-6.3-astra` | 30 / 120 cr | $0.1332 | 3,464 | $0.0924 |  |
-| 3 | Experiential | Ultra $2000 (credit = ½ phí) | `gpt-6-astra` | 10 / 50 $ | $27.0000 | 702,000 | $18.3600 | discount 25% Cloud |
+| 2 | Experiential | Pro $20 (credit = ½ phí) | `gpt-6.3-astra` · `gpt-6.2-astra` | 8 / 40 $ | $28.80 | 748,800 | $19.07 | credit = ½ phí |
+| 3 | Experiential | Pro $20 (credit = ½ phí) | `gpt-6-astra` | 10 / 50 $ | $36.00 | 936,000 | $24.48 | credit = ½ phí |
 
 #### Sol (`gpt-*-sol`)
 
 | # | Provider | Gói / route | Model | In / Out /1M | $/1M tổng | ₫/1M | 80% cache hit $ | Ghi chú |
 |--:|---|---|---|---|--:|--:|--:|---|
-| 1 | Techopenclaw | Ultra 1.299M₫ (72,2₫/cr) | `gpt-5.6-sol` | 5 / 20 cr | $0.0222 | 577 | $0.0222 |  |
-| 2 | Techopenclaw | Ultra 1.299M₫ (72,2₫/cr) | `gpt-6-sol` | 10 / 20 cr | $0.0333 | 866 | $0.0333 |  |
-| 3 | Techopenclaw | Ultra 1.299M₫ (72,2₫/cr) | `gpt-6.1-sol` · `gpt-6.2-sol` | 12 / 20 cr | $0.0377 | 981 | $0.0377 |  |
-| 4 | Selora | Lunar $10 (trần tuần $420) | `gpt-5-6-sol` | 4 / 20 $ | $0.0400 | 1,040 | $0.0400 |  |
-| 5 | Experiential | Ultra $2000 (credit = ½ phí) | `gpt-5.6-sol` | 4 / 20 $ | $10.8000 | 280,800 | $7.3440 | discount 25% Cloud |
+| 1 | Selora | Lunar $10 (trần tuần $420) | `gpt-5-6-sol` | 4 / 20 $ | $0.0400 | 1,040 | $0.0400 |  |
+| 2 | Experiential | Pro $20 (credit = ½ phí) | `gpt-6.2-sol` · `gpt-6.1-sol` · `gpt-6-sol` | 2 / 10 $ | $7.20 | 187,200 | $4.77 | OpenAI route ≤272K; credit = ½ phí |
+| 3 | Experiential | Pro $20 (credit = ½ phí) | `gpt-5.6-sol` | 4 / 20 $ | $14.40 | 374,400 | $9.79 | OpenAI route ≤272K; credit = ½ phí |
 
 ### Pay-as-you-go
 
@@ -76,73 +74,70 @@
 
 | # | Provider | Gói / route | Model | In / Out /1M | $/1M tổng | ₫/1M | 80% cache hit $ | Ghi chú |
 |--:|---|---|---|---|--:|--:|--:|---|
-| 1 | InfinityRouter | PAYG · tier thấp nhất | `deepseek-v4.1-flash-1214` | 0.002699 / 0.010795 $ | $0.0043 | 112 | $0.0026 | ≤272K (haiku ≤100K, ds-abl ≤200K) |
-| 2 | TrollLLM | PAYG 650₫/$1 · không cache | `claude-haiku-5-5` | 0.11 / 0.55 $ | $0.0050 | 129 | $0.0031 | giá đã nhân hệ số; không kiểm thử API |
-| 3 | TrollLLM | PAYG 650₫/$1 · không cache | `deepseek-v4-flash` | 0.211 / 0.575 $ | $0.0071 | 184 | $0.0039 | giá đã nhân hệ số; không kiểm thử API |
-| 4 | TrollLLM | PAYG 650₫/$1 · không cache | `deepseek-v4-1-flash` | 0.241 / 0.92 $ | $0.0094 | 245 | $0.0060 | giá đã nhân hệ số; không kiểm thử API |
-| 5 | TrollLLM | PAYG 650₫/$1 · không cache | `gpt-oss-120b` | 0.42 / 0.9 $ | $0.0129 | 335 | $0.0124 | giá đã nhân hệ số; không kiểm thử API |
-| 6 | TrollLLM | PAYG 650₫/$1 · không cache | `gpt-6-luna` | 0.36 / 1.2 $ | $0.0132 | 343 | $0.0085 | giá đã nhân hệ số; không kiểm thử API |
-| 7 | InfinityRouter | PAYG · tier thấp nhất | `deepseek-v4.1-flash-abliterated` | 0.008996 / 0.044978 $ | $0.0162 | 421 | $0.0110 | ≤272K (haiku ≤100K, ds-abl ≤200K) |
-| 8 | Experiential | top-up · greenference | `gpt-oss-20b` | 0.009 / 0.045 $ | $0.0162 | 421 | $0.0133 | uptime 100% |
-| 9 | Techopenclaw | PAYG 100₫/cr | `gpt-6-luna` | 3 / 10 cr | $0.0169 | 440 | $0.0169 |  |
-| 10 | TrollLLM | PAYG 650₫/$1 · không cache | `gpt-5.6-luna` | 0.36 / 2.16 $ | $0.0180 | 468 | $0.0123 | giá đã nhân hệ số; không kiểm thử API |
+| 1 | InfinityRouter | PAYG · tier thấp nhất | `deepseek-v4.1-flash-1214` | 0.0027 / 0.0108 $ | $0.0043 | 112 | $0.0026 | sau khi hết quota 12h/7-day |
+| 2 | Techopenclaw | PAYG 100₫/cr | `deepseek-v4.1-flash-1017-tier3` | 1.399 / 5.594 cr | $0.0086 | 224 | $0.0052 | tier3, chưa đủ mẫu |
+| 3 | Techopenclaw | PAYG 100₫/cr | `gpt-5.6-luna-tier3` | 1.502 / 9.013 cr | $0.0116 | 300 | $0.0082 | tier3, chưa đủ mẫu |
+| 4 | Techopenclaw | PAYG 100₫/cr | `deepseek-v4.1-flash-tier3` | 2.745 / 8.236 cr | $0.0148 | 384 | $0.0113 |  |
+| 5 | Techopenclaw | PAYG 100₫/cr | `deepseek-v4.1-flash-1214-tier3` | 2.414 / 9.661 cr | $0.0149 | 386 | $0.0090 |  |
+| 6 | InfinityRouter | PAYG · tier thấp nhất | `deepseek-v4.1-flash-abliterated` | 0.0090 / 0.0450 $ | $0.0162 | 421 | $0.0110 | sau khi hết quota |
+| 7 | Techopenclaw | PAYG 100₫/cr | `minimax-m3.1-flash-tier3` | 2.72 / 10.88 cr | $0.0167 | 435 | $0.0107 | tier3, chưa đủ mẫu |
+| 8 | Techopenclaw | PAYG 100₫/cr | `deepseek-v4.1-flash-1017-standard` | 2.849 / 10.54 cr | $0.0169 | 439 | — | standard, chưa đủ mẫu |
+| 9 | Techopenclaw | PAYG 100₫/cr | `gpt-6-luna` | 3 / 10 cr | $0.0169 | 440 | — | 99,7% OK |
+| 10 | Techopenclaw | PAYG 100₫/cr | `gpt-5.4` | 4 / 8 cr | $0.0185 | 480 | $0.0111 | 100% OK |
 
 #### Opus (mọi phiên bản `claude-opus-*`)
 
 | # | Provider | Gói / route | Model | In / Out /1M | $/1M tổng | ₫/1M | 80% cache hit $ | Ghi chú |
 |--:|---|---|---|---|--:|--:|--:|---|
-| 1 | Techopenclaw | PAYG 100₫/cr | `claude-opus-4-6` | 5 / 15 cr | $0.0269 | 700 | $0.0269 | no_data (thiếu mẫu health) |
-| 2 | Techopenclaw | PAYG 100₫/cr | `claude-opus-4-7` | 8 / 25 cr | $0.0438 | 1,140 | $0.0438 | no_data (thiếu mẫu health) |
-| 3 | Techopenclaw | PAYG 100₫/cr | `claude-opus-4-8` | 12 / 25 cr | $0.0562 | 1,460 | $0.0562 |  |
-| 4 | Techopenclaw | PAYG 100₫/cr | `claude-opus-5` | 15 / 30 cr | $0.0692 | 1,800 | $0.0692 |  |
-| 5 | TrollLLM | PAYG 650₫/$1 · không cache | `claude-opus-5-5` | 4.4 / 22 $ | $0.1980 | 5,148 | $0.1228 | giá đã nhân hệ số; không kiểm thử API |
-| 6 | TrollLLM | PAYG 650₫/$1 · không cache | `claude-opus-4-5` · `claude-opus-4-6` · `claude-opus-4-7` · `claude-opus-4-8` · `claude-opus-5` | 5.5 / 27.5 $ | $0.2475 | 6,435 | $0.1576 | giá đã nhân hệ số; không kiểm thử API |
-| 7 | Techopenclaw | PAYG 100₫/cr | `claude-opus-5-5` · `claude-opus-5-6` | 35 / 264 cr | $0.3108 | 8,080 | $0.2443 |  |
-| 8 | InfinityRouter | PAYG · tier thấp nhất | `claude-opus-5-5` | 0.3136 / 1.568 $ | $0.5645 | 14,676 | $0.3738 | ≤272K (haiku ≤100K, ds-abl ≤200K) |
-| 9 | Experiential | top-up · anthropic | `claude-opus-5.5` · `claude-opus-5.6` | 4 / 20 $ | $7.2000 | 187,200 | $4.7680 | uptime 100% |
-| 10 | Experiential | top-up · anthropic | `claude-opus-4.5` | 5 / 25 $ | $9.0000 | 234,000 | $6.1200 | uptime 93% |
+| 1 | Techopenclaw | PAYG 100₫/cr | `claude-opus-4-7` | 8 / 25 cr | $0.0438 | 1,140 | $0.0291 | 96% OK; `opus-4-6` degraded 87% |
+| 2 | Techopenclaw | PAYG 100₫/cr | `claude-opus-5-6-tier3` | 21.94 / 109.8 cr | $0.1520 | 3,951 | — | tier3, chưa đủ mẫu |
+| 3 | Techopenclaw | PAYG 100₫/cr | `claude-opus-5-5` | 35 / 264 cr | $0.3108 | 8,080 | $0.2443 | 100% OK |
+| 4 | Techopenclaw | PAYG 100₫/cr | `claude-opus-5-tier3` | 68.38 / 341.9 cr | $0.4734 | 12,308 | $0.3591 | tier3, chưa đủ mẫu |
+| 5 | InfinityRouter | PAYG · tier thấp nhất | `claude-opus-5-5` | 0.3136 / 1.568 $ | $0.5645 | 14,676 | $0.3738 | sau khi hết quota |
+| 6 | Techopenclaw | PAYG 100₫/cr | `claude-opus-4-8-tier3` | 114 / 569.8 cr | $0.7890 | 20,513 | $0.5365 | tier3, chưa đủ mẫu |
+| 7 | Techopenclaw | PAYG 100₫/cr | `claude-opus-5-5-tier3` | 158 / 790 cr | $1.0938 | 28,438 | $0.7827 | tier3, chưa đủ mẫu |
+| 8 | Experiential | top-up | `claude-opus-5.6` · `claude-opus-5.5` | 4 / 20 $ | $7.20 | 187,200 | $4.77 |  |
+| 9 | Techopenclaw | PAYG 100₫/cr | `claude-opus-5-5-standard` | 1098 / 5491 cr | $7.60 | 197,669 | $5.03 | standard, chưa đủ mẫu |
+| 10 | TrollLLM | PAYG 650₫/$1 · không cache | `claude-opus-5-5` | 4.4 / 22 $ | $7.92 | 205,920 | $5.24 | hệ số billing; FX chưa xác minh |
 
 #### Astra (`gpt-*-astra`)
 
 | # | Provider | Gói / route | Model | In / Out /1M | $/1M tổng | ₫/1M | 80% cache hit $ | Ghi chú |
 |--:|---|---|---|---|--:|--:|--:|---|
-| 1 | Techopenclaw | PAYG 100₫/cr | `gpt-6-astra` · `gpt-6.2-astra` · `gpt-6.3-astra` | 30 / 120 cr | $0.1846 | 4,800 | $0.1280 |  |
-| 2 | InfinityRouter | PAYG · tier thấp nhất | `gpt-6.2-astra` · `gpt-6.3-astra` | 0.23988 / 1.1994 $ | $0.4318 | 11,226 | $0.2859 | ≤272K (haiku ≤100K, ds-abl ≤200K) |
-| 3 | TrollLLM | PAYG 650₫/$1 · không cache | `gpt-6-2-astra` | 9.6 / 48 $ | $0.4320 | 11,232 | $0.2742 | giá đã nhân hệ số; không kiểm thử API |
-| 4 | TrollLLM | PAYG 650₫/$1 · không cache | `gpt-6-astra` | 12 / 60 $ | $0.5400 | 14,040 | $0.3519 | giá đã nhân hệ số; không kiểm thử API |
-| 5 | Experiential | top-up · openai | `gpt-6.2-astra` · `gpt-6.3-astra` | 8 / 40 $ | $14.4000 | 374,400 | $9.5360 | uptime 100% |
-| 6 | Experiential | top-up · openai | `gpt-6-astra` | 10 / 50 $ | $18.0000 | 468,000 | $12.2400 | uptime 100% |
+| 1 | Techopenclaw | PAYG 100₫/cr | `gpt-6.3-astra-tier3` | 21.94 / 109.8 cr | $0.1520 | 3,951 | $0.1115 | tier3, chưa đủ mẫu |
+| 2 | Techopenclaw | PAYG 100₫/cr | `gpt-6-astra` · `gpt-6.2-astra` · `gpt-6.3-astra` | 30 / 120 cr | $0.1846 | 4,800 | $0.1280 | ~100% OK |
+| 3 | Techopenclaw | PAYG 100₫/cr | `gpt-6-astra-tier3` | 52.84 / 264.2 cr | $0.3658 | 9,510 | $0.2487 | tier3, chưa đủ mẫu |
+| 4 | InfinityRouter | PAYG · tier thấp nhất | `gpt-6.2-astra` · `gpt-6.3-astra` | 0.2399 / 1.199 $ | $0.4318 | 11,226 | $0.2859 | sau khi hết quota |
+| 5 | Experiential | top-up | `gpt-6.3-astra` · `gpt-6.2-astra` | 8 / 40 $ | $14.40 | 374,400 | $9.54 |  |
+| 6 | TrollLLM | PAYG 650₫/$1 · không cache | `gpt-6-2-astra` | 9.6 / 48 $ | $17.28 | 449,280 | $11.43 | hệ số billing |
+| 7 | Experiential | top-up | `gpt-6-astra` | 10 / 50 $ | $18.00 | 468,000 | $12.24 |  |
+| 8 | TrollLLM | PAYG 650₫/$1 · không cache | `gpt-6-astra` | 12 / 60 $ | $21.60 | 561,600 | $14.66 | hệ số billing |
 
 #### Sol (`gpt-*-sol`)
 
 | # | Provider | Gói / route | Model | In / Out /1M | $/1M tổng | ₫/1M | 80% cache hit $ | Ghi chú |
 |--:|---|---|---|---|--:|--:|--:|---|
-| 1 | Techopenclaw | PAYG 100₫/cr | `gpt-5.6-sol` | 5 / 20 cr | $0.0308 | 800 | $0.0308 |  |
-| 2 | Techopenclaw | PAYG 100₫/cr | `gpt-6-sol` | 10 / 20 cr | $0.0462 | 1,200 | $0.0462 |  |
-| 3 | Techopenclaw | PAYG 100₫/cr | `gpt-6.1-sol` · `gpt-6.2-sol` | 12 / 20 cr | $0.0523 | 1,360 | $0.0523 |  |
-| 4 | InfinityRouter | PAYG · tier thấp nhất | `gpt-6.1-sol` · `gpt-6.2-sol` | 0.05997 / 0.29985 $ | $0.1079 | 2,807 | $0.0715 | ≤272K (haiku ≤100K, ds-abl ≤200K) |
-| 5 | TrollLLM | PAYG 650₫/$1 · không cache | `gpt-6-2-sol` · `gpt-6.1-sol` | 2.4 / 12 $ | $0.1080 | 2,808 | $0.0685 | giá đã nhân hệ số; không kiểm thử API |
-| 6 | TrollLLM | PAYG 650₫/$1 · không cache | `gpt-6-sol` | 2.4 / 12 $ | $0.1080 | 2,808 | $0.0704 | giá đã nhân hệ số; không kiểm thử API |
-| 7 | TrollLLM | PAYG 650₫/$1 · không cache | `gpt-5.6-sol` | 4.8 / 24 $ | $0.2160 | 5,616 | $0.1408 | giá đã nhân hệ số; không kiểm thử API |
-| 8 | Experiential | top-up · openai | `gpt-6.2-sol` | 2 / 10 $ | $3.6000 | 93,600 | $2.3840 | uptime 98% |
-| 9 | Experiential | top-up · openai | `gpt-6-sol` | 2 / 10 $ | $3.6000 | 93,600 | $2.4480 | uptime 100% |
-| 10 | Experiential | top-up · openai | `gpt-6.1-sol` | 2 / 10 $ | $3.6000 | 93,600 | $2.3840 | uptime 100% |
-| 11 | Experiential | top-up · openai | `gpt-5.6-sol` | 4 / 20 $ | $7.2000 | 187,200 | $4.8960 | uptime 100% |
+| 1 | Techopenclaw | PAYG 100₫/cr | `gpt-5.6-sol` | 5 / 20 cr | $0.0308 | 800 | — | 100% OK |
+| 2 | Techopenclaw | PAYG 100₫/cr | `gpt-6.1-sol-tier3` | 5.905 / 29.53 cr | $0.0409 | 1,063 | $0.0271 | tier3, chưa đủ mẫu |
+| 3 | Techopenclaw | PAYG 100₫/cr | `gpt-6-sol` | 10 / 20 cr | $0.0462 | 1,200 | $0.0277 | 100% OK |
+| 4 | Techopenclaw | PAYG 100₫/cr | `gpt-5.6-sol-tier3` | 9.272 / 46.36 cr | $0.0642 | 1,669 | $0.0437 | tier3, chưa đủ mẫu |
+| 5 | Techopenclaw | PAYG 100₫/cr | `gpt-6.1-sol` · `gpt-6.2-sol` | 12 / 40 cr | $0.0677 | 1,760 | $0.0455 | output tăng 20→40 cr |
+| 6 | Techopenclaw | PAYG 100₫/cr | `gpt-6.2-sol-tier3` | 11.4 / 56.98 cr | $0.0789 | 2,051 | $0.0532 | tier3, chưa đủ mẫu |
+| 7 | Techopenclaw | PAYG 100₫/cr | `gpt-6.2-sol-standard` | 14.48 / 72.78 cr | $0.1005 | 2,614 | $0.0673 | standard, chưa đủ mẫu |
+| 8 | InfinityRouter | PAYG · tier thấp nhất | `gpt-6.1-sol` · `gpt-6.2-sol` | 0.06 / 0.30 $ | $0.1079 | 2,807 | $0.0715 | sau khi hết quota |
+| 9 | Experiential | top-up · OpenAI | `gpt-6.2-sol` · `gpt-6.1-sol` · `gpt-6-sol` | 2 / 10 $ | $3.60 | 93,600 | $2.38 | OpenAI route ≤272K |
+| 10 | TrollLLM | PAYG 650₫/$1 · không cache | `gpt-6-2-sol` · `gpt-6-sol` · `gpt-6.1-sol` | 2.4 / 12 $ | $4.32 | 112,320 | $2.86 | hệ số billing |
 
 ### Tóm tắt nhanh
 
 | Hạng mục | Sub rẻ nhất | PAYG rẻ nhất |
 |---|---|---|
-| Tất cả model (không tính model mini/free-tier) | Selora `glm-5.3-flash` ≈ $0.002 (lạc quan); Techopenclaw `gpt-6-luna` ≈ $0.012 | InfinityRouter `deepseek-v4.1-flash-1214` ≈ $0.0043; TrollLLM `claude-haiku-5-5` ≈ $0.0050 (650₫/$1); Techopenclaw `gpt-6-luna` ≈ $0.017 |
-| Opus | Techopenclaw `claude-opus-4-6` ≈ $0.019 (`no_data`); `claude-opus-4-8` ≈ $0.040; `claude-opus-5` ≈ $0.050; dòng 5.5 chỉ Selora ≈ $0.033 (không nhất quán) | Techopenclaw `claude-opus-4-6` ≈ $0.027; `claude-opus-5` ≈ $0.069; `claude-opus-5-5` ≈ $0.31; TrollLLM `claude-opus-5-5` ≈ $0.198, `claude-opus-5` ≈ $0.248 |
-| Astra | Selora `gpt-6-astra` ≈ $0.050 (lạc quan); Techopenclaw ≈ $0.133 | Techopenclaw ≈ $0.185 (InfinityRouter $0.43; TrollLLM `gpt-6-2-astra` ≈ $0.43) |
-| Sol | Techopenclaw `gpt-5.6-sol` ≈ $0.022; `gpt-6.1/6.2-sol` ≈ $0.038 | Techopenclaw `gpt-5.6-sol` ≈ $0.031; `gpt-6.1/6.2-sol` ≈ $0.052 (InfinityRouter $0.108; TrollLLM `gpt-6.1-sol`/`gpt-6-2-sol` ≈ $0.108) |
+| Tất cả model | Selora `glm-5.3-flash` ≈ $0.002 (lạc quan); Claudible `claude-haiku-5-5` ≈ $0.014 | InfinityRouter `deepseek-v4.1-flash-1214` ≈ $0.0043; Techopenclaw tier3 `deepseek-v4.1-flash-1017-tier3` ≈ $0.009 (chưa đủ mẫu); Techopenclaw `gpt-6-luna` ≈ $0.017 (đã xác minh traffic) |
+| Opus | Selora `claude-opus-5-5` ≈ $0.033 (không nhất quán); Claudible VIP ≈ $0.12 | Techopenclaw `claude-opus-4-7` ≈ $0.044 (96% OK); `claude-opus-5-5` ≈ $0.31; `opus-4-6` degraded 87% |
+| Astra | Selora `gpt-6-astra` ≈ $0.050 (lạc quan) | Techopenclaw `gpt-6-astra/6.2/6.3` ≈ $0.185; tier3 `gpt-6.3-astra-tier3` ≈ $0.152 (chưa đủ mẫu) |
+| Sol | Selora `gpt-5-6-sol` ≈ $0.040 (lạc quan) | Techopenclaw `gpt-5.6-sol` ≈ $0.031; `gpt-6.1/6.2-sol` ≈ $0.068 (output tăng gấp đôi) |
 
-**TrollLLM (2026-12-25, PAYG 650₫/$1):** giá đã nhân hệ số billing, không cache. Rẻ hơn InfinityRouter cho Opus 5-5 (×2,9), Astra gần bằng, Sol bằng IR; đắt hơn Techopenclaw PAYG ở Sol/Astra (×2–2,3), nhưng rẻ hơn Techopenclaw cho `claude-opus-5-5` ($0,198 vs $0,311) và `claude-haiku-5-5` ($0,0050 vs $0,0231). `/pricing` ghi 1.000₫/$1: ở mức đó mọi giá TrollLLM ×1,54 và Opus 5-5 ≈ $0,305 (ngang Techopenclaw). Giá 650₫ chưa xác minh bằng thanh toán thực.
-
-Lưu ý: Techopenclaw output Opus 5-5/5-6 tăng lên 264 cr (cũ 35) nên `claude-opus-5-5` không còn rẻ nhất; Opus 5 / 4-8 là lựa chọn Opus rẻ nhất đang `ok`. PAYG InfinityRouter chỉ rẻ nhất cho DeepSeek Flash; với Sol/Astra/Opus Techopenclaw PAYG rẻ hơn 2–6×. Experiential rẻ hơn ở chỗ có model free-tier (GPT-6 Luna, DeepSeek Flash 1214 core, GPT-6.1 Terra cho Pro+), không phải Opus/Sol/Astra.
-
----
+**Techopenclaw PAYG:** vẫn rẻ nhất cho hầu hết model chat so với InfinityRouter/TrollLLM/Experiential. Đổi lại không còn sub nên chi phí không còn được "pha loãng" theo quota — mọi token đều tính 100₫/cr. Model `-tier3`/`-standard` rẻ hơn kênh thường ở một số model (DeepSeek Flash, `gpt-6.1-sol-tier3`) nhưng chưa có dữ liệu traffic.
 
 ## 📋 Dữ liệu giá nguồn
 
@@ -190,6 +185,8 @@ Long-context: `gpt-6-sol` >272K input có C = **$6,20/1M tổng tokens**; `gpt-5
 Chỉ ghép các hàng cùng **model ID**. GPT 6.1 Sol mới không được thay thế trực tiếp cho GPT 5.6 Sol trong bảng xếp hạng giá. Mỗi provider phải có giá hiện hành và quota đã xác minh; khi bị login gate, giữ giá 2026-08-18 dưới nhãn lịch sử thay vì giả vờ đã cập nhật.
 
 ### Cùng ID Sol — Techopenclaw (giá hiện hành)
+
+> ⚠️ **Cột Pro/Ultra/Supreme không còn áp dụng** (bỏ sub 2026-12-29); chỉ còn PAYG. Output `gpt-6.1-sol`/`gpt-6.2-sol` nay là 40 cr (C = 17,6 cr/1M), `gpt-5.6-terra` output 30 cr.
 
 | Model | C/1M tổng tokens | Pro: M/ngày | Ultra: M/ngày | Supreme: M/ngày | PAYG VND/1M tổng tokens |
 | --- | --- | --- | --- | --- | --- |
@@ -244,6 +241,8 @@ Bảng này so sánh **chi phí**, không chấm chất lượng, benchmark hay 
 
 ## Claude — so sánh hiện hành Techopenclaw và Claudible VIP
 
+> ⚠️ **Snapshot cũ (chưa tính lại):** Techopenclaw không còn subscription từ 2026-12-29 — các cột "Tech Pro/Ultra M/ngày" và hệ số sub không còn áp dụng. Giá PAYG mới xem bảng Top rẻ nhất phía trên.
+
 | Model | Techopenclaw C (cr/1M tổng) | Claudible VIP C (cr/1M tổng) | Tech Pro M/ngày | Claudible Pro M/ngày | Tech Ultra M/ngày | Claudible Ultra M/ngày |
 |---|---|---|---|---|---|---|
 | `claude-sonnet-4-6` | 3,8 | 16,0 | 65,789 | 11,250 | 157,895 | 25,000 |
@@ -260,6 +259,8 @@ Bảng này so sánh **chi phí**, không chấm chất lượng, benchmark hay 
 Techopenclaw `claude-opus-5`: C = **18 cr/1M tổng tokens** dù prompt có cache (`token_simple`). Claudible VIP: không cache C = **26 cr**, với 80% prompt cache hit C = `0,8 × (0,2 × 20 + 0,8 × 2) + 0,2 × 50` = **14,48 cr**. Claudible Pro khi đó ~**12,431M/ngày**, chưa tính write/warm-up; không suy ra provider tốt nhất từ riêng giá input/output.[17][19]
 
 ## PAYG: InfinityRouter vs Techopenclaw
+
+> ⚠️ **Snapshot 2026-10-26 — chưa tính lại:** Techopenclaw PAYG nay theo `/api/site` (2026-12-29), có thêm ~44 model `-tier3`/`-standard` và một số giá đổi (vd `gpt-6.1/6.2-sol` output 20→40 cr). Xem bảng Top rẻ nhất.
 
 > **Điều kiện so sánh:** workload 80% input / 20% output, không cache, 1M tổng tokens. Techopenclaw PAYG: 30.000 VND = 300 credit → 100 VND/credit; quy đổi sang USD theo tỷ giá tham chiếu **26.000 VND/USD**. InfinityRouter: USD thực, áp sau khi hết quota 12h/7-day. Hai đơn vị hoàn toàn khác nhau; không thể cộng dồn.
 

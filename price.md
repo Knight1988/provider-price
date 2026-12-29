@@ -1,6 +1,6 @@
 # Bảng Giá Dịch Vụ / Price List
 
-> **Rà soát:** 2026-12-25 (Techopenclaw, Claudible, Experiential, Selora, InfinityRouter, TrollLLM). OpenClaude vẫn bị login gate nên giữ nhãn lịch sử. Mỗi provider ghi riêng ngày xác minh; giá cũ chưa truy cập được không được coi là giá hiện hành.
+> **Rà soát:** 2026-12-29 (Techopenclaw — bỏ subscription, PAYG only; còn lại từ 2026-12-25). OpenClaude vẫn bị login gate nên giữ nhãn lịch sử. Mỗi provider ghi riêng ngày xác minh; giá cũ chưa truy cập được không được coi là giá hiện hành.
 
 ---
 
@@ -85,86 +85,119 @@
 
 ## Techopenclaw (techopenclaw.com)
 
-> **Xác minh:** 2026-12-25 qua `api.techopenclaw.com/v1/catalog` và `user.top1data.com/v1/user/plans`. Đơn vị credit riêng; thanh toán PayOS. Hạn mức refill theo rolling window 2h/5h; credit/window và lịch window của từng gói chưa công bố đủ.[18][20]
+> **Xác minh:** 2026-12-29 qua `techopenclaw.com/api/site` (154 model, trạng thái đo từ ~130k lượt gọi thật/7 ngày) và `api.techopenclaw.com/v1/catalog` (166 entry, giá niêm yết). **Đã bỏ gói subscription**: trang chủ ghi rõ "Không có gói tháng, số dư không hết hạn"; endpoint plans cũ (`user.top1data.com/v1/user/plans`, `/credit-packages`) trả 404.[18][19][39]
+>
+> **Đơn vị:** credit riêng; PAYG **100 VND/credit**, nạp tối thiểu **30.000 VND = 300 credits**, số dư không hết hạn. Có thưởng nạp +0,4% từ 1.000.000₫, +1% từ 3.000.000₫, +1,5% từ 10.000.000₫; nhận USDT (BSC) quy đổi 25.870₫/$1. Thanh toán PayOS/VN bank/USDT.[39]
 
-### Gói hiện hành
+### Model text — credit/1M tokens (83 model chat)
 
-| Gói | Giá VND | Credit/ngày | Thời hạn |
-| --- | --- | --- | --- |
-| Trial | 30,000 | 150 | 1 ngày |
-| Pro | 599,000 | 250 | 30 ngày |
-| Ultra | 1,299,000 | 600 | 30 ngày |
-| Supreme | 2,390,000 | 1200 | 30 ngày |
+Giá chuyển từ VND trên `/api/site` sang credit (100 VND = 1 cr). Cột "Tỉ lệ OK" là % lượt gọi thành công trong 7 ngày gần nhất do website đo; `no_data` = chưa đủ mẫu, không phải outage. Hậu tố `-tier3`/`-standard` là biến thể upstream tier khác, giá riêng.[39]
 
-Starter không còn trong catalog bán hiện tại. Pro/Ultra/Supreme quảng bá 7.500/18.000/36.000 credit/tháng, không phải ví tháng cấp một lần. Quota tokens/ngày chỉ là tính toán lý thuyết từ budget, không đảm bảo throughput.[20]
-
-PAYG: **100 VND/credit**, tối thiểu **30.000 VND = 300 credits**; không hết hạn, dùng sau khi quota window của gói đã hết. Backend package preset trả danh sách rỗng, không suy ra gói unlimited miễn phí từ `price_vnd: 0`.[18][21]
-
-### Model text — credit/1M tokens (46 model)
-
-| Model | Input | Cache Read | Cache Write | Output | Mode | Trạng thái công bố |
+| Model | Input | Cache Read | Cache Write | Output | Mode | Tỉ lệ OK |
 | --- | --- | --- | --- | --- | --- | --- |
-| `claude-fable-5-1` | 35 | 8 | 66 | 264 | token_simple | ok |
-| `claude-fable-5-2` | 180 | 20 | 200 | 300 | token_split | ok |
-| `claude-haiku-5-5` | 5 | — | — | 10 | token_simple | ok |
-| `claude-opus-4-6` | 5 | — | — | 15 | token_simple | no_data |
-| `claude-opus-4-7` | 8 | — | — | 25 | token_simple | no_data |
-| `claude-opus-4-8` | 12 | — | — | 25 | token_simple | ok |
-| `claude-opus-5` | 15 | — | — | 30 | token_simple | ok |
-| `claude-opus-5-5` | 35 | 8 | 66 | 264 | token_split | ok |
-| `claude-opus-5-6` | 35 | 8 | 66 | 264 | token_split | ok |
-| `claude-sonnet-4-6` | 20 | 5 | 62 | 250 | token_simple | ok |
-| `claude-sonnet-5` | 10 | — | — | 20 | token_simple | ok |
-| `claude-sonnet-5-5` | 20 | 5 | 62 | 250 | token_split | ok |
-| `deepseek-v4-pro` | 4 | — | — | 10 | token_simple | ok |
-| `deepseek-v4.1-flash` | 4 | — | — | 10 | token_simple | ok |
-| `deepseek-v4.1-flash-1017-uncensored` | 20 | — | — | 100 | token_simple | ok |
-| `deepseek-v4.1-flash-1214` | 7.8 | 0.78 | 7.8 | 31.2 | token_split | degraded |
-| `deepseek-v4.1-flash-1214-uncensored` | 20 | — | — | 100 | token_simple | ok |
-| `gemini-3.8-flash` | 5 | — | — | 9 | token_simple | ok |
-| `gemini-4-argon` | 30 | — | — | 150 | token_simple | ok |
-| `gemini-4-carbon` | 35 | — | — | 175 | token_simple | ok |
-| `gemini-4-hydrogen` | 18 | — | — | 30 | token_simple | ok |
-| `gemini-4-neon` | 32 | — | — | 160 | token_simple | degraded |
-| `gemini-flash-3.8-high` | 4 | — | — | 15 | token_simple | ok |
-| `gemma-4-26b-a4b-it-uncensored` | 40 | 12 | 40 | 40 | token_split | degraded |
-| `glm-5.1` | 3 | — | — | 10 | token_simple | degraded |
-| `glm-5.2` | 6 | — | — | 12 | token_simple | ok |
-| `glm-5.3` | 5 | — | — | 15 | token_simple | ok |
-| `glm-5.3-flash` | 5 | — | — | 15 | token_simple | degraded |
-| `glm-5.3-flash-uncensored` | 50 | — | — | 260 | token_simple | degraded |
-| `glm-5.4` | 5 | — | — | 15 | token_simple | ok |
-| `gpt-5.4` | 4 | — | — | 8 | token_simple | ok |
-| `gpt-5.5` | 5 | — | — | 15 | token_simple | ok |
-| `gpt-5.6-sol` | 5 | — | — | 20 | token_simple | ok |
-| `gpt-5.6-terra` | 7 | — | — | 15 | token_simple | ok |
-| `gpt-6-astra` | 30 | 7 | 60 | 120 | token_split | ok |
-| `gpt-6-luna` | 3 | — | — | 10 | token_simple | ok |
-| `gpt-6-sol` | 10 | — | — | 20 | token_simple | ok |
-| `gpt-6.1-sol` | 12 | — | — | 20 | token_simple | ok |
-| `gpt-6.2-astra` | 30 | 7 | 60 | 120 | token_split | ok |
-| `gpt-6.2-sol` | 12 | — | — | 20 | token_simple | ok |
-| `gpt-6.3-astra` | 30 | 7 | 60 | 120 | token_split | ok |
-| `grok-4.7` | 12 | — | — | 20 | token_simple | ok |
-| `kimi-k3` | 7 | — | — | 15 | token_simple | degraded |
-| `kimi-k3.1-pro` | 15 | — | — | 30 | token_simple | degraded |
-| `kimi-k3.1-pro-uncensored` | 91 | 26 | 113.75 | 325 | token_split | degraded |
-| `qwen-3.8-max` | 7 | — | — | 15 | token_simple | degraded |
+| `claude-fable-5-1-tier3` | 906.5 | 22.6625 | 1134.42 | 4532.5 | token_split | no_data |
+| `claude-fable-5-tier3` | 2745.4 | 274.54 | 3444.7 | 13701.1 | token_split | 100% |
+| `claude-haiku-5-5-standard` | 5.18 | 0.6915 | 6.475 | 25.9 | token_split | no_data |
+| `claude-haiku-5-5-tier3` | 5.18 | 0.6915 | 6.475 | 25.9 | token_split | no_data |
+| `claude-opus-4-6` | 5 | 1.25 | 6.25 | 15 | token_split | 87% |
+| `claude-opus-4-7` | 8 | 2 | 10 | 25 | token_split | 96% |
+| `claude-opus-4-8-tier3` | 113.96 | 11.396 | 142.45 | 569.8 | token_split | no_data |
+| `claude-opus-5-5` | 35 | 8 | 66 | 264 | token_split | 100% |
+| `claude-opus-5-5-standard` | 1098.16 | 54.908 | 1370.11 | 5490.8 | token_split | no_data |
+| `claude-opus-5-5-tier3` | 157.99 | 31.598 | 549.08 | 789.95 | token_split | no_data |
+| `claude-opus-5-6-tier3` | 21.9373 | 21.9373 | 21.9373 | 109.816 | token_split | no_data |
+| `claude-opus-5-tier3` | 68.376 | 21.9373 | 85.47 | 341.88 | token_split | no_data |
+| `claude-sonnet-5-5` | 20 | 5 | 62 | 250 | token_split | 99% |
+| `claude-sonnet-5-5-tier3` | 131.831 | 6.6045 | 164.724 | 660.45 | token_split | no_data |
+| `claude-sonnet-5-6` | 110 | 6 | 140 | 545 | token_split | 94% |
+| `claude-sonnet-5-6-tier3` | 103.6 | 15.799 | 274.54 | 518 | token_split | no_data |
+| `claude-sonnet-5-tier3` | 131.831 | 13.1831 | 164.724 | 660.45 | token_split | no_data |
+| `deepseek-v4-flash-tier3` | 4.6102 | 0.0145 | 4.6102 | 13.7788 | token_split | no_data |
+| `deepseek-v4-pro` | 4 | — | — | 10 | token_simple | 100% |
+| `deepseek-v4-pro-tier3` | 43.771 | 1.5359 | 42.217 | 131.054 | token_split | no_data |
+| `deepseek-v4.1-flash` | 4 | — | — | 10 | token_simple | 100% |
+| `deepseek-v4.1-flash-1017` | 7.8 | 0.78 | 7.8 | 31.2 | token_split | 67% |
+| `deepseek-v4.1-flash-1017-standard` | 2.849 | 2.849 | 4.1699 | 10.5413 | token_split | no_data |
+| `deepseek-v4.1-flash-1017-tier3` | 1.3986 | 0.028 | 1.3986 | 5.5944 | token_split | no_data |
+| `deepseek-v4.1-flash-1017-uncensored` | 20 | — | — | 100 | token_simple | 100% |
+| `deepseek-v4.1-flash-1214` | 7.8 | 0.78 | 7.8 | 31.2 | token_split | 90% |
+| `deepseek-v4.1-flash-1214-tier3` | 2.4139 | 0.0482 | 2.4139 | 9.6607 | token_split | 100% |
+| `deepseek-v4.1-flash-1214-uncensored` | 20 | — | — | 100 | token_simple | 94% |
+| `deepseek-v4.1-flash-1214-uncensored-tier3` | 56.462 | 15.3587 | 82.362 | 225.848 | token_split | 100% |
+| `deepseek-v4.1-flash-standard` | 5.698 | 5.698 | 5.698 | 11.396 | token_split | 100% |
+| `deepseek-v4.1-flash-tier3` | 2.7454 | 1.3157 | 2.7454 | 8.2362 | token_split | 100% |
+| `gemini-3.5-flash-lite` | 11.5 | 1.2 | 14.4 | 94 | token_split | 100% |
+| `gemini-3.5-flash-lite-tier3` | 9.7902 | 0.979 | 9.7902 | 81.585 | token_split | no_data |
+| `gemini-3.8-flash` | 5 | — | — | 9 | token_simple | 97% |
+| `gemini-3.8-flash-tier3` | 73.038 | 13.1572 | 91.427 | 365.19 | token_split | no_data |
+| `gemini-4-argon` | 30 | — | — | 150 | token_simple | 100% |
+| `gemini-4-argon-tier3` | 72.52 | 21.9373 | 105.413 | 362.6 | token_split | no_data |
+| `gemini-4-carbon` | 35 | — | — | 175 | token_simple | 95% |
+| `gemini-4-carbon-tier3` | 44.03 | 21.9373 | 109.816 | 153.587 | token_split | no_data |
+| `gemini-4-helium-tier3` | 13.1572 | 1.3157 | 17.5343 | 52.836 | token_split | no_data |
+| `gemini-4-hydrogen` | 18 | — | — | 30 | token_simple | 100% |
+| `gemini-4-hydrogen-tier3` | 111.888 | 21.9373 | 111.888 | 551.67 | token_split | no_data |
+| `gemini-4-neon` | 32 | — | — | 160 | token_simple | 56% |
+| `gemini-4-neon-tier3` | 26.418 | 2.6418 | 32.893 | 87.801 | token_split | no_data |
+| `gemini-flash-3.8-high` | 4 | — | — | 15 | token_simple | 89% |
+| `gemma-4-26b-a4b-it-uncensored` | 40 | 12 | 40 | 40 | token_split | 24% |
+| `glm-5.3-flash` | 5 | 1.25 | 6.25 | 15 | token_split | 90% |
+| `glm-5.3-flash-tier3` | 5.439 | 1.0878 | 5.439 | 18.13 | token_split | no_data |
+| `glm-5.3-flash-uncensored` | 50 | — | — | 260 | token_simple | 90% |
+| `glm-5.3-tier3` | 10.9816 | 1.7534 | 13.7011 | 32.893 | token_split | 100% |
+| `glm-5.4` | 5 | — | — | 15 | token_simple | 90% |
+| `glm-5.4-tier3` | 20.202 | 3.7555 | 20.202 | 63.714 | token_split | no_data |
+| `gpt-5.4` | 4 | 1 | 5 | 8 | token_split | 100% |
+| `gpt-5.5` | 5 | 1.25 | 6.25 | 15 | token_split | 100% |
+| `gpt-5.6-luna-tier3` | 1.5022 | 0.1502 | 1.8778 | 9.0132 | token_split | no_data |
+| `gpt-5.6-sol` | 5 | — | — | 20 | token_simple | 100% |
+| `gpt-5.6-sol-tier3` | 9.2722 | 0.9272 | 11.5773 | 46.361 | token_split | no_data |
+| `gpt-5.6-terra` | 7 | 1.75 | 8.75 | 30 | token_split | 100% |
+| `gpt-5.6-terra-tier3` | 4.403 | 0.4403 | 5.4908 | 21.9373 | token_split | no_data |
+| `gpt-6-astra` | 30 | 7 | 60 | 120 | token_split | 100% |
+| `gpt-6-astra-tier3` | 52.836 | 5.2836 | 219.373 | 264.18 | token_split | no_data |
+| `gpt-6-luna` | 3 | — | — | 10 | token_simple | 100% |
+| `gpt-6-luna-tier3` | 4.3512 | 0.4403 | 4.3512 | 20.1761 | token_split | no_data |
+| `gpt-6-sol` | 10 | 2.5 | 12.5 | 20 | token_split | 100% |
+| `gpt-6.1-sol` | 12 | 3 | 15 | 40 | token_split | 100% |
+| `gpt-6.1-sol-tier3` | 5.9052 | 0.2953 | 5.9052 | 29.526 | token_split | no_data |
+| `gpt-6.2-astra` | 30 | 7 | 60 | 120 | token_split | 100% |
+| `gpt-6.2-sol` | 12 | 3 | 15 | 40 | token_split | 99% |
+| `gpt-6.2-sol-standard` | 14.4781 | 0.9868 | 44.03 | 72.779 | token_split | no_data |
+| `gpt-6.2-sol-tier3` | 11.396 | 0.9738 | 11.396 | 56.98 | token_split | no_data |
+| `gpt-6.3-astra` | 30 | 7 | 60 | 120 | token_split | 100% |
+| `gpt-6.3-astra-tier3` | 21.9373 | 5.4908 | 40.663 | 109.816 | token_split | no_data |
+| `hy4-flash` | 5 | 0.25 | 6.25 | 20 | token_split | 100% |
+| `hy4-flash-tier3` | 3.626 | 0.1554 | 3.626 | 14.5558 | token_split | 100% |
+| `kimi-k3` | 7 | 1.75 | 8.75 | 15 | token_split | 20% |
+| `kimi-k3.1-pro` | 15 | 3.75 | 18.75 | 30 | token_split | 93% |
+| `kimi-k3.1-pro-uncensored` | 91 | 26 | 113.75 | 325 | token_split | 90% |
+| `kimi-k3.1-pro-uncensored-tier3` | 97.902 | 36.519 | 134.939 | 489.51 | token_split | 100% |
+| `kimi-k3.2-flash` | 30 | 15 | 37.5 | 150 | token_split | 99% |
+| `kimi-k3.2-flash-tier3` | 21.9373 | 10.9816 | 21.9373 | 109.816 | token_split | no_data |
+| `minimax-m3.1-flash` | 4 | 0.4 | 5 | 15 | token_split | 100% |
+| `minimax-m3.1-flash-tier3` | 2.7195 | 0.272 | 2.7195 | 10.878 | token_split | no_data |
+| `minimax-m4-tier3` | 20.72 | 1.295 | 20.72 | 80.29 | token_split | no_data |
 
-`token_simple` tính **toàn bộ prompt, gồm cached tokens, theo Input**; dấu — không phải cache miễn phí. `token_split` tách fresh input/read/write; hiện dùng cho `claude-fable-5-2`, `claude-opus-5-5/5-6`, `claude-sonnet-5-5`, các Astra (`gpt-6/6.2/6.3-astra`), `deepseek-v4.1-flash-1214`, `gemma-4`, `kimi-k3.1-pro-uncensored`. Trạng thái là snapshot provider, không phải kiểm thử inference; `no_data` là thiếu bằng chứng, không phải outage.[19]
+`token_simple` tính **toàn bộ prompt, gồm cached tokens, theo Input**; dấu — không phải cache miễn phí. `token_split` tách fresh input/read/write. Nhiều model trước đây `token_simple` (Opus 4-6/4-7, GPT-5.x, Kimi, GLM…) nay đã có cache read/write riêng → chuyển `token_split`. Output `gpt-5.6-terra`, `gpt-6.1-sol`, `gpt-6.2-sol` tăng gấp đôi (15→30, 20→40, 20→40 cr).
 
-### Model phi text
+### Model phi text (71 model: image 20, video 35, voice 12, embed 4)
 
-Embedding tính theo request: `gpt-embedding-3-small` 0,08; `gpt-embedding-3-larged` 0,10; `gemini-embedding` 0,20; `gemini-embedding-2` 0,30 credit/request. Giữ nguyên alias `larged` như catalog.[19]
+Catalog còn `stt-avevoice` (per-second, không giá niêm yết công khai). Giá niêm yết trên site tính bằng VND/request hoặc VND/giây, không phải credit token:
 
-Image (plans API, credit/request): `gpt-image-2` 1,5; `gpt-image-2.5-flare` 2,5; `gpt-image-2.6*` 33,33; `seedream-4.5/5.5` 20; `nano-banana-3` 6,67. Speech/transcription/video có đơn vị ký tự, giây hoặc clip riêng trong backend; không trộn với bảng token. `stt-avevoice`: 0,165 credit/giây. Xem backend cho từng duration/resolution.[20]
+- **Embedding** (credit/request): `gpt-embedding-3-small` 0,08; `gpt-embedding-3-larged` 0,10; `gemini-embedding` 0,20; `gemini-embedding-2` 0,30.
+- **Image** (credit/request): `gpt-image-2` / `gpt-image-2.5-flare` 2; `gpt-image-2.6*` 33,33; `seedream-4.5/5.5` 20; `seedream-4.7` 33,33; `seedream-5-pro` 15; `nano-banana-3` 6,67; `nano-banana-2.1`/`kling-*-image`/`minimax-h3-image`/`ideogram-4.5`/`seedream-5.0-flash` 46,8; `midjourney` 111,67; `kling-o1-image` 6,67.
+- **Voice** (credit/1.000 ký tự, quy đổi từ credit/ký tự ×1000): `tts-avevoice(-1.5-max)` 14,85; `tts-avevoice-fast(-1.5-mini)`, `tts-eleven-v3/v4/multilingual-v2` 9,9; `tts-eleven-v4-turbo`, `tts-eleven-flash-v2/v2.5`, `tts-eleven-turbo-v2/v2.5` 4,95.
+- **Video** (credit/giây hoặc credit/clip theo độ phân giải): `seedance_2.0_fast` 14,56 cr/s (1080p 20); `seedance_2.5` 19,5 (1080p 10); `Veo-3.1` 11,44; `grok-imagine-video(-1.5)` 3,9 (480p 2,34); `minimax-h3*` 3,15–8,06; `wan-3.0` 11,44; `seedance_2.0_pro` 26 (1080p 37, 4K 123,33); `kling-*` 14,56–27,56; `ltx-2.5-*` 1,78–3,26; `flux-3.1-video` 6,3; `happywan*` 10–46,65 theo resolution. `happy-horse-1.1`, `minimax-h3-v0.1`, `veo-3.1-fast/relaxed` tính theo clip (không có đơn giá/giây công bố). Xem `/api/site` cho bảng duration×resolution đầy đủ.[39]
 
-### Thay đổi so với 2026-10-26
+### Thay đổi so với 2026-12-25
 
-- **Output tăng mạnh:** `claude-opus-5-5` 35/35 → **35/264** (token_split, cache read 8, write 66); `claude-sonnet-5-5` 20/25 → **20/250** (cache 5/62); `claude-fable-5-1` 30/50 → **35/264**; `claude-sonnet-4-6` 3/7 → **20/250**; `claude-sonnet-5` 4/10 → **10/20**; `gemini-4-argon` 18/30 → **30/150**; `gemini-3.8-flash` output 10 → 9.[19]
-- **Model mới:** `claude-fable-5-2` (180/300, split), `claude-opus-5-6` (35/264, split), `gpt-6.2-sol` (12/20), `gpt-6.2-astra`, `gpt-6.3-astra` (30/120, split), `gemini-4-carbon/hydrogen/neon`, `gemini-flash-3.8-high`, `glm-5.4`, `kimi-k3.1-pro`, `deepseek-v4.1-flash-1214` và các bản uncensored.[19]
-- Giá không đổi: Opus 4-6/4-7/4-8/5, Sol 5.6/6/6.1, `gpt-6-astra`, DeepSeek v4. `claude-opus-4-6/4-7` ở trạng thái `no_data` (thiếu mẫu, không phải outage); `kimi-k3`, `glm-5.1`, `glm-5.3-flash`, `qwen-3.8-max`, `kimi-k3.1-pro`, `gemini-4-neon`, `deepseek-v4.1-flash-1214` đang `degraded`.[19]
-- Plans API: Trial/Pro/Ultra/Supreme giữ nguyên giá; Supreme hết slot key (`remaining_keys: 0`), Pro 12, Ultra 8. PAYG vẫn 100 VND/credit, tối thiểu 30.000 VND.[20][21]
+- **Bỏ subscription hoàn toàn:** Trial/Pro/Ultra/Supreme không còn trong catalog bán; trang chủ xác nhận "Không có gói tháng". Mọi so sánh sub trước đây của Techopenclaw không còn áp dụng — chỉ còn PAYG 100 VND/credit. Endpoint `user.top1data.com/v1/user/plans` và `/credit-packages` trả 404.[39]
+- **Thêm biến thể tier:** ~44 model mới dạng `*-tier3` / `*-standard` (upstream Tier 2/3 của từng hãng), đa số `no_data` (chưa có lượt gọi). Giá tier3 thường cao hơn nhiều (vd `claude-opus-5-5-tier3` 157,99/789,95 cr) nhưng có ngoại lệ rẻ hơn hẳn (`deepseek-v4.1-flash-1214-tier3` 2,41/9,66 cr; `gpt-6.1-sol-tier3` 5,9/29,5 cr).
+- **Đổi mode tính phí:** `claude-opus-4-6/4-7`, `gpt-5.4/5.5/5.6-terra/6-sol/6.1-sol/6.2-sol`, `kimi-k3*`, `glm-5.3-flash`, `hy4-flash`, `minimax-m3.1-flash`, `deepseek-v4.1-flash-1017/1214`… chuyển từ `token_simple` sang `token_split` (có cache read/write riêng).
+- **Giá đổi:** `gpt-5.6-terra` output 15→30; `gpt-6.1-sol`/`gpt-6.2-sol` output 20→40; `claude-sonnet-5-6` mới (110/545); `kimi-k3.2-flash`, `hy4-flash`, `minimax-m3.1-flash`, `gemini-3.5-flash-lite`, `deepseek-v4.1-flash-1017` mới ở kênh thường.
+- **Gỡ khỏi storefront:** `claude-opus-4-8`, `claude-opus-5`, `claude-opus-5-6`, `claude-sonnet-4-6`, `claude-sonnet-5`, `claude-fable-5-1`, `claude-fable-5-2`, `claude-haiku-5-5`, `glm-5.2`, `glm-5.3`, `grok-4.7`, `qwen-3.8-max` không còn là model chat riêng trên site — một số chỉ còn bản `-tier3`/`-standard` (vd `claude-opus-4-8-tier3`, `claude-haiku-5-5-tier3/standard`). `claude-opus-4-6/4-7`, `claude-opus-5-5`, `claude-sonnet-5-5/5-6` vẫn bán kênh thường. Catalog `/v1/catalog` vẫn liệt kê 94 entry token-priced; site bán 83 model chat.
+- Trạng thái mới là % thành công 7 ngày thật: `kimi-k3` 20%, `gemma-4-26b…uncensored` 24%, `gemini-4-neon` 56%, `deepseek-v4.1-flash-1017` 67%, `claude-opus-4-6` 87%, `deepseek-v4.1-flash-1214` 90%, `gemini-flash-3.8-high` 89% — các model này nên tránh hoặc chấp nhận fallback.
 
 ---
 
@@ -546,3 +579,4 @@ Giá đã nhân hệ số; hệ số có thể đổi bất kỳ lúc nào. Cộ
 [36] https://trollllm.xyz/api/public/billing-multipliers
 [37] https://trollllm.xyz/
 [38] https://trollllm.xyz/pricing
+[39] https://techopenclaw.com/api/site

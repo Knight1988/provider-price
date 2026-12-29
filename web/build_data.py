@@ -13,7 +13,7 @@ text = PRICE_MD.read_text(encoding="utf-8")
 
 VERIFIED = {
     "openclaude": "2026-08-18 (historical — login gated)",
-    "techopenclaw": "2026-12-25",
+    "techopenclaw": "2026-12-29",
     "claudible": "2026-12-25",
     "experiential": "2026-12-25",
     "selora": "2026-12-25",
@@ -98,11 +98,9 @@ def add(provider, model, family_, sub=None, payg=None, note=None, status=None):
 
 
 # =================== Techopenclaw ===================
-# credit/1M tokens; PAYG = 100 VND/cr. sub = effective $ via Ultra plan 72.2 VND/cr.
+# PAYG only since 2026-12-29 (subscriptions removed). credit/1M tokens; PAYG = 100 VND/cr.
 TECH_CREDIT_VND = 100.0          # PAYG per credit
-TECH_SUB_VND_PER_CR = 72.2       # Ultra effective
 FX = 26000.0                     # VND per USD
-TECH_SUB = "Ultra 1.299M₫ (72,2₫/cr)"
 TECH_PAYG = "PAYG 100₫/cr"
 
 for cells in rows_between("### Model text — credit/1M tokens", "### Model phi text"):
@@ -114,21 +112,30 @@ for cells in rows_between("### Model text — credit/1M tokens", "### Model phi 
     status = cells[6] if len(cells) > 6 else ""
     if inp is None or out is None:
         continue
-    # skip degraded/down for rankings? keep but mark; spec says exclude down/degraded from rankings.
-    sub_in = inp * TECH_SUB_VND_PER_CR / FX
-    sub_out = out * TECH_SUB_VND_PER_CR / FX
     payg_in = inp * TECH_CREDIT_VND / FX
     payg_out = out * TECH_CREDIT_VND / FX
+    cache_read_usd = None
+    if cr is not None:
+        cache_read_usd = cr * TECH_CREDIT_VND / FX
     note = None
+    pct = None
     if status == "no_data":
-        note = "thiếu mẫu health"
-    if status in ("degraded", "down"):
-        note = f"{status} — excluded from ranking"
-        # still include but flag
+        note = "chưa đủ mẫu health"
+        status_flag = "no_data"
+    elif status.endswith("%"):
+        pct = float(status.rstrip("%"))
+        status_flag = "ok" if pct >= 95 else "degraded"
+        if status_flag == "degraded":
+            note = f"thành công {pct:.0f}%/7 ngày — loại khỏi xếp hạng"
+    else:
+        status_flag = status
+    payg = {"in": payg_in, "out": payg_out, "unit": "USD/1M", "plan": TECH_PAYG}
+    if cache_read_usd is not None:
+        payg["cache_read"] = cache_read_usd
     add("techopenclaw", model, "auto",
-        sub={"in": sub_in, "out": sub_out, "unit": "USD/1M", "plan": TECH_SUB},
-        payg={"in": payg_in, "out": payg_out, "unit": "USD/1M", "plan": TECH_PAYG},
-        note=note, status=status)
+        sub=None,
+        payg=payg,
+        note=note, status=status_flag)
 
 # =================== Claudible ===================
 # credit/1M; sub = Super Ultra 120 VND/cr effective; PAYG price unpublished -> mark unavailable.
