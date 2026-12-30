@@ -2,6 +2,8 @@
 
 > **TrollLLM thêm 2026-12-25 (chỉ PAYG):** mục Pay-as-you-go bên dưới đã tính lại.
 >
+> **Cập nhật 2026-12-30:** thêm **MartLLM** và **OpenGateway** (PAYG, USD thực) vào bảng xếp hạng PAYG; thêm family filter **DeepSeek** trên site. Giá MartLLM lấy từ `api.martllm.com/v1/models/*` (marketplace, `offers_now` / `paid_7d`); OpenGateway từ `apis.opengateway.ai/v1/models` (schedule price, ultrafast có thay đổi giá theo giờ).
+>
 > **Cập nhật 2026-12-29:** bảng **Top rẻ nhất** tính lại toàn bộ sau khi Techopenclaw bỏ subscription; giá PAYG Techopenclaw lấy từ `/api/site` mới (83 model chat, gồm biến thể tier3/standard). Các phần phía sau (Sol Experiential, Claude Tech vs Claudible, PAYG IR vs Tech, Selora) là snapshot 2026-10-26 / 2026-12-04 / 2026-12-25, **chưa tính lại** — bảng so sánh cũ có thể chứa giá Techopenclaw không còn đúng (sub đã bỏ, output Sol tăng).
 >
 > **Rà soát:** 2026-12-29 (Techopenclaw bỏ sub, PAYG only; **OpenClaude mở lại** — `/api/models` + `/api/payment/plan-pricing` public). Snapshot gốc 2026-10-26; Claudible/Experiential/Selora/InfinityRouter/TrollLLM giữ giá 2026-12-25; OpenClaude cập nhật 2026-12-29.
@@ -21,6 +23,8 @@
 > **Sub** = chi phí hiệu dụng khi dùng **hết quota** của gói rẻ nhất/credit: Claudible Super Ultra 3.600.000₫/(1.000 cr×30) = 120₫/cr; Selora Lunar $10 chia cap tuần $420 ×30/7; Experiential credit = ½ phí gói (Pro $20 → $10 usage) nên model tính phí ≈ 2× list. **PAYG** = trả theo token, không cam kết.
 >
 > **Loại khỏi bảng:** endpoint `down`/`degraded`, InfinityRouter subscription (quota không công bố), OpenClaude subscription (đơn vị quota top-up/VIP chưa đối chiếu request thật — chỉ dùng giá niêm yết USD), và Techopenclaw model có tỉ lệ thành công 7 ngày <95% (`kimi-k3` 20%, `gemma-4-26b…uncensored` 24%, `gemini-4-neon` 56%, `claude-opus-4-6` 87%, `deepseek-v4.1-flash-1017` 67%, `gemini-flash-3.8-high` 89%…). `no_data` = chưa đủ mẫu traffic, không phải outage — giá tier3/standard đa số ở nhóm này, xếp hạng lạc quan.
+>
+> **MartLLM / OpenGateway (2026-12-30):** MartLLM là marketplace — giá `offers_now` = offer rẻ nhất hiện tại, `paid_7d` = trung bình người mua trả trong 7 ngày; range rộng, có thể biến động mạnh. OpenGateway là schedule price theo giờ (ultrafast giảm từ −70% → −40% → −60% trong ngày). Cả hai đều PAYG USD thực, không có subscription.
 >
 > **Độ tin cậy:** Selora ghi giá không nhất quán (zoo vs matrix) — dùng giá zoo cao hơn, coi là ước lượng lạc quan, chưa kiểm thử API. Experiential gói tháng chỉ cấp credit bằng ½ phí nên rất đắt với model tính phí. Techopenclaw tier3/standard là upstream tier khác, giá và độ ổn định khác kênh thường.
 
@@ -75,15 +79,15 @@
 | # | Provider | Gói / route | Model | In / Out /1M | $/1M tổng | ₫/1M | 80% cache hit $ | Ghi chú |
 |--:|---|---|---|---|--:|--:|--:|---|
 | 1 | InfinityRouter | PAYG · tier thấp nhất | `deepseek-v4.1-flash-1214` | 0.0027 / 0.0108 $ | $0.0043 | 112 | $0.0026 | sau khi hết quota 12h/7-day |
-| 2 | Techopenclaw | PAYG 100₫/cr | `deepseek-v4.1-flash-1017-tier3` | 1.399 / 5.594 cr | $0.0086 | 224 | $0.0052 | tier3, chưa đủ mẫu |
-| 3 | Techopenclaw | PAYG 100₫/cr | `gpt-5.6-luna-tier3` | 1.502 / 9.013 cr | $0.0116 | 300 | $0.0082 | tier3, chưa đủ mẫu |
-| 4 | Techopenclaw | PAYG 100₫/cr | `deepseek-v4.1-flash-tier3` | 2.745 / 8.236 cr | $0.0148 | 384 | $0.0113 |  |
-| 5 | Techopenclaw | PAYG 100₫/cr | `deepseek-v4.1-flash-1214-tier3` | 2.414 / 9.661 cr | $0.0149 | 386 | $0.0090 |  |
-| 6 | InfinityRouter | PAYG · tier thấp nhất | `deepseek-v4.1-flash-abliterated` | 0.0090 / 0.0450 $ | $0.0162 | 421 | $0.0110 | sau khi hết quota |
-| 7 | Techopenclaw | PAYG 100₫/cr | `minimax-m3.1-flash-tier3` | 2.72 / 10.88 cr | $0.0167 | 435 | $0.0107 | tier3, chưa đủ mẫu |
-| 8 | Techopenclaw | PAYG 100₫/cr | `deepseek-v4.1-flash-1017-standard` | 2.849 / 10.54 cr | $0.0169 | 439 | — | standard, chưa đủ mẫu |
-| 9 | Techopenclaw | PAYG 100₫/cr | `gpt-6-luna` | 3 / 10 cr | $0.0169 | 440 | — | 99,7% OK |
-| 10 | Techopenclaw | PAYG 100₫/cr | `gpt-5.4` | 4 / 8 cr | $0.0185 | 480 | $0.0111 | 100% OK |
+| 2 | MartLLM | PAYG · offers now | `deepseek/deepseek-v4.1-flash-1017` | 0.0040 / 0.0161 $ | $0.0064 | 167 | $0.0046 | marketplace, giá biến động |
+| 3 | MartLLM | PAYG · offers now | `deepseek/deepseek-v4.1-flash` | 0.0047 / 0.0169 $ | $0.0072 | 187 | $0.0049 | marketplace, giá biến động |
+| 4 | Techopenclaw | PAYG 100₫/cr | `deepseek-v4.1-flash-1017-tier3` | 1.399 / 5.594 cr | $0.0086 | 224 | $0.0052 | tier3, chưa đủ mẫu |
+| 5 | Techopenclaw | PAYG 100₫/cr | `gpt-5.6-luna-tier3` | 1.502 / 9.013 cr | $0.0116 | 300 | $0.0082 | tier3, chưa đủ mẫu |
+| 6 | Techopenclaw | PAYG 100₫/cr | `deepseek-v4.1-flash-tier3` | 2.745 / 8.236 cr | $0.0148 | 384 | $0.0113 |  |
+| 7 | Techopenclaw | PAYG 100₫/cr | `deepseek-v4.1-flash-1214-tier3` | 2.414 / 9.661 cr | $0.0149 | 386 | $0.0090 |  |
+| 8 | InfinityRouter | PAYG · tier thấp nhất | `deepseek-v4.1-flash-abliterated` | 0.0090 / 0.0450 $ | $0.0162 | 421 | $0.0110 | sau khi hết quota |
+| 9 | Techopenclaw | PAYG 100₫/cr | `minimax-m3.1-flash-tier3` | 2.72 / 10.88 cr | $0.0167 | 435 | $0.0107 | tier3, chưa đủ mẫu |
+| 10 | Techopenclaw | PAYG 100₫/cr | `deepseek-v4.1-flash-1017-standard` | 2.849 / 10.54 cr | $0.0169 | 439 | — | standard, chưa đủ mẫu |
 
 #### Opus (mọi phiên bản `claude-opus-*`)
 
@@ -132,10 +136,11 @@
 
 | Hạng mục | Sub rẻ nhất | PAYG rẻ nhất |
 |---|---|---|
-| Tất cả model | Selora `glm-5.3-flash` ≈ $0.002 (lạc quan); Claudible `claude-haiku-5-5` ≈ $0.014 | InfinityRouter `deepseek-v4.1-flash-1214` ≈ $0.0043; Techopenclaw tier3 `deepseek-v4.1-flash-1017-tier3` ≈ $0.009 (chưa đủ mẫu); Techopenclaw `gpt-6-luna` ≈ $0.017 (đã xác minh traffic) |
+| Tất cả model | Selora `glm-5.3-flash` ≈ $0.002 (lạc quan); Claudible `claude-haiku-5-5` ≈ $0.014 | InfinityRouter `deepseek-v4.1-flash-1214` ≈ $0.0043; MartLLM `deepseek-v4.1-flash-1017` ≈ $0.0064 (offers now); Techopenclaw tier3 `deepseek-v4.1-flash-1017-tier3` ≈ $0.009 (chưa đủ mẫu); Techopenclaw `gpt-6-luna` ≈ $0.017 (đã xác minh traffic) |
 | Opus | Selora `claude-opus-5-5` ≈ $0.033 (không nhất quán); Claudible VIP ≈ $0.12 | Techopenclaw `claude-opus-4-7` ≈ $0.044 (96% OK); `claude-opus-5-5` ≈ $0.31; `opus-4-6` degraded 87% |
 | Astra | Selora `gpt-6-astra` ≈ $0.050 (lạc quan) | Techopenclaw `gpt-6-astra/6.2/6.3` ≈ $0.185; tier3 `gpt-6.3-astra-tier3` ≈ $0.152 (chưa đủ mẫu) |
 | Sol | Selora `gpt-5-6-sol` ≈ $0.040 (lạc quan) | Techopenclaw `gpt-5.6-sol` ≈ $0.031; `gpt-6.1/6.2-sol` ≈ $0.068 (output tăng gấp đôi) |
+| DeepSeek | — (không sub) | InfinityRouter `v4.1-flash-1214` ≈ $0.0043; MartLLM `v4.1-flash-1017` ≈ $0.0064; OpenGateway `v4.1-flash-eco` ≈ $0.048; Techopenclaw tier3 ≈ $0.009–0.015 |
 
 **Techopenclaw PAYG:** vẫn rẻ nhất cho hầu hết model chat so với InfinityRouter/TrollLLM/Experiential. Đổi lại không còn sub nên chi phí không còn được "pha loãng" theo quota — mọi token đều tính 100₫/cr. Model `-tier3`/`-standard` rẻ hơn kênh thường ở một số model (DeepSeek Flash, `gpt-6.1-sol-tier3`) nhưng chưa có dữ liệu traffic.
 

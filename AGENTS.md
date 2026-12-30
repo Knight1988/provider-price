@@ -18,7 +18,7 @@ LLM provider price tracking repo. Two artifacts:
 
 ## Providers covered
 
-Techopenclaw (credit, 100₫/cr PAYG), Claudible (credit, per-endpoint pricing), Experiential Labs (USD, $0.01/credit), Selora (USD, rolling 4h+weekly caps), InfinityRouter (USD PAYG + unpublished-quota subs), TrollLLM (USD PAYG with billing multipliers, 650₫/$1 assumed), OpenClaude (historical only — login gated).
+Techopenclaw (credit, 100₫/cr PAYG), Claudible (credit, per-endpoint pricing), Experiential Labs (USD, $0.01/credit), Selora (USD, rolling 4h+weekly caps), InfinityRouter (USD PAYG + unpublished-quota subs), TrollLLM (USD PAYG with billing multipliers, 650₫/$1 assumed), OpenClaude (USD list price; quota unit unverified), MartLLM (USD PAYG marketplace, offers_now/paid_7d), OpenGateway (USD PAYG schedule price).
 
 ## Workflows
 
@@ -36,5 +36,5 @@ docker compose up -d --build # rebuild local site at localhost:8090
 
 - Content in `price.md`/`compare.md` is Vietnamese; keep model IDs, URLs, numbers exact.
 - `compare.md` keeps formulas and rankings only; raw prices live in `price.md`.
-- Ranking rules (in `compare.md` and the skill): workload = 80% input / 20% output over 1M tokens; FX reference 26,000₫/USD; family filters = `opus`/`astra` substrings, `sol` as whole token; exclude `down`/`degraded` endpoints and unpublished-quota subs from rankings.
+- Ranking rules (in `compare.md` and the skill): workload = 80% input / 20% output over 1M tokens; FX reference 26,000₫/USD; family filters = `opus`/`astra`/`deepseek` substrings, `sol` as whole token; exclude `down`/`degraded` endpoints and unpublished-quota subs from rankings.
 - Cost column in the site = `0.8*input + 0.2*output` per 1M tokens; "80% cache hit" variant uses provider cache-read price when available.

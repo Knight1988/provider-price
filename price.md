@@ -1,6 +1,6 @@
 # Bảng Giá Dịch Vụ / Price List
 
-> **Rà soát:** 2026-12-29 (Techopenclaw — bỏ subscription, PAYG only; OpenClaude mở lại — models + plans đọc được qua API public). Claudible/Experiential/Selora/InfinityRouter/TrollLLM từ 2026-12-25. Mỗi provider ghi riêng ngày xác minh; giá cũ chưa truy cập được không được coi là giá hiện hành.
+> **Rà soát:** 2026-12-30 (thêm MartLLM + OpenGateway PAYG, family DeepSeek trên site). 2026-12-29 (Techopenclaw — bỏ subscription, PAYG only; OpenClaude mở lại — models + plans đọc được qua API public). Claudible/Experiential/Selora/InfinityRouter/TrollLLM từ 2026-12-25. Mỗi provider ghi riêng ngày xác minh; giá cũ chưa truy cập được không được coi là giá hiện hành.
 
 ---
 
@@ -567,6 +567,61 @@ Giá đã nhân hệ số; hệ số có thể đổi bất kỳ lúc nào. Cộ
 
 ---
 
+## MartLLM (martllm.com, cyxoio.com)
+
+> **Xác minh:** 2026-12-30 qua `api.martllm.com/v1/models/<id>` (public, không cần key) và `api.martllm.com/api/v1/public/models` (1.552 model). cyxoio.com là landing page quảng cáo MartLLM cho DeepSeek V4.1 Flash 1214, không phải provider riêng.
+>
+> **Đơn vị:** USD/1M tokens, PAYG marketplace. Giá `input_usd`/`output_usd` là **cheapest offer now** (`offers_now`) hoặc **trung bình 7 ngày người mua trả** (`paid_7d`); range `paid_range_*` cho thấy phân tán lớn. Nạp thẻ +5,5% + $0,50; PayPal tương tự. Credit không hết hạn. Có thể cap giá mỗi call bằng `provider.max_price`.[41][42]
+>
+> Nguồn: [api.martllm.com/v1/models](https://api.martllm.com/v1/models) · [martllm.com/models/family/deepseek](https://martllm.com/models/family/deepseek) · [cyxoio.com](https://cyxoio.com)
+
+### DeepSeek V4.1 Flash — các biến thể (USD/1M tokens)
+
+Giá lấy từ `api.martllm.com/v1/models/deepseek/<id>` ngày 2026-12-30. `paid_7d` = trung bình thực trả 7 ngày; `offers_now` = offer rẻ nhất hiện tại.
+
+| Model ID | Input | Output | Cache Read | Basis | Ghi chú |
+|----------|------:|-------:|-----------:|-------|---------|
+| `deepseek/deepseek-v4.1-flash-1017` | $0.0040 | $0.0161 | $0.000047 | offers_now | rẻ nhất; paid_7d avg $0.0175/$0.0635 |
+| `deepseek/deepseek-v4.1-flash` | $0.0047 | $0.0169 | $0.000095 | offers_now | generic alias; paid_7d $0.0133/$0.0513 |
+| `deepseek/deepseek-v4.1-flash-1214` | $0.0195 | $0.0780 | $0.00039 | offers_now | bản cyxoio quảng cáo; paid_7d $0.0258/$0.1033 |
+| `deepseek/deepseek-v4-flash` | $0.0168 | $0.0349 | $0.003359 | offers_now | V4 Flash thường; paid_7d $0.0209/$0.0435 |
+| `deepseek/deepseek-v4-pro` | $0.1104 | $0.2209 | $0.003682 | offers_now | paid_7d $0.2174/$0.4348 |
+| `deepseek/deepseek-v4.1-flash-1214-fast` | $0.3078 | $1.2310 | $0.006155 | paid_7d | fast tier; range in $0.014–$0.563 |
+| `deepseek/deepseek-v4.1-flash-1017-fast` | $0.3528 | $1.4110 | $0.008231 | paid_7d | fast tier |
+| `deepseek/deepseek-v4.1-flash-fast` | $0.5625 | $2.2500 | $0.013125 | offers_now | không có paid data |
+| `deepseek/deepseek-v4.1-flash-1214-ultrafast` | $0.3534 | $1.4134 | $0.007067 | paid_7d | ultrafast; range out $0.938–$2.895 |
+| `deepseek/deepseek-v4.1-flash-1017-ultrafast` | $0.9824 | $3.9295 | $0.019648 | paid_7d | ultrafast; đắt gấp ~50× standard |
+
+> **Lưu ý:** MartLLM là open market — cùng model có nhiều seller, giá dao động theo offer. `offers_now` là snapshot một thời điểm; `paid_7d` ổn định hơn nhưng vẫn là trung bình, không phải cam kết. Không có subscription; mọi model đều PAYG.
+
+---
+
+## OpenGateway (opengateway.ai)
+
+> **Xác minh:** 2026-12-30 qua `apis.opengateway.ai/v1/models` (public, không cần key) và `opengateway.ai/models/deepseek/*`. Gateway OpenAI-compatible `https://apis.opengateway.ai/v1`.
+>
+> **Đơn vị:** USD/1M tokens, PAYG schedule price. Giá thay đổi theo khung giờ (ultrafast có chu kỳ −70% → −40% → −60% trong ngày). `team_discount_stackable` cho biết có cộng dồn discount team không.[43][44]
+>
+> Nguồn: [apis.opengateway.ai/v1/models](https://apis.opengateway.ai/v1/models) · [opengateway.ai/models/deepseek/deepseek-v4.1-flash-ultrafast](https://opengateway.ai/models/deepseek/deepseek-v4.1-flash-ultrafast) · [opengateway.ai/llms.txt](https://opengateway.ai/llms.txt)
+
+### DeepSeek — các biến thể (USD/1M tokens)
+
+Giá lấy từ `apis.opengateway.ai/v1/models` ngày 2026-12-30. Ultrfast đang trong khung −60% (từ 2026-12-30 06:00 UTC); trước đó −40% ($0.36/$1.44).
+
+| Model ID | Input | Output | Cache Read | Discount | Ghi chú |
+|----------|------:|-------:|-----------:|---------:|---------|
+| `deepseek/deepseek-v4.1-flash-eco` | $0.030 | $0.120 | $0.0006 | −90% | always-on; throughput-first, chậm hơn ultrafast |
+| `deepseek/deepseek-v4.1-flash-ultrafast` | $0.240 | $0.960 | $0.0048 | −60% | sau 06:00 UTC; trước đó $0.36/$1.44 (−40%) |
+| `deepseek/deepseek-flash` | $0.150 | $0.600 | $0.003 | list | official route |
+| `deepseek/deepseek-v4-flash` | $0.396 | $1.190 | $0.0126 | −10% | limited |
+| `deepseek/deepseek-v4-pro` | $1.188 | $3.564 | $0.0396 | −10% | limited |
+
+> **Auto-route:** `deepseek/deepseek-v4.1-flash-autoroute` bắt đầu ở Eco, tự chuyển UltraFast khi Eco đầy/chậm; billing theo model thực serve. Không có giá cố định riêng.
+>
+> **UltraFast hiệu năng:** đo 848 tok/s (p50, concurrency 1), context 1M, max output 128K, served by sionic-ai. Phù hợp agent cần latency thấp; Eco rẻ hơn ~8× nhưng chậm hơn.
+
+---
+
 ## Sources
 
 [3] https://platform.experientiallabs.ai/models
@@ -605,3 +660,7 @@ Giá đã nhân hệ số; hệ số có thể đổi bất kỳ lúc nào. Cộ
 [38] https://trollllm.xyz/pricing
 [39] https://techopenclaw.com/api/site
 [40] https://open-claude.com/api/payment/plan-pricing
+[41] https://api.martllm.com/v1/models
+[42] https://martllm.com/models/family/deepseek
+[43] https://apis.opengateway.ai/v1/models
+[44] https://opengateway.ai/models/deepseek/deepseek-v4.1-flash-ultrafast

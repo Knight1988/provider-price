@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29",
+ "generated": "2026-12-30",
  "fx_vnd_per_usd": 26000.0,
  "workload": "80% input / 20% output, 1M total tokens",
  "providers": {
@@ -30,6 +30,14 @@
   "trollllm": {
    "name": "TrollLLM",
    "site": "trollllm.xyz"
+  },
+  "martllm": {
+   "name": "MartLLM",
+   "site": "martllm.com"
+  },
+  "opengateway": {
+   "name": "OpenGateway",
+   "site": "opengateway.ai"
   }
  },
  "verified": {
@@ -39,7 +47,9 @@
   "experiential": "2026-12-25",
   "selora": "2026-12-25",
   "infinityrouter": "2026-12-25",
-  "trollllm": "2026-12-25"
+  "trollllm": "2026-12-25",
+  "martllm": "2026-12-30",
+  "opengateway": "2026-12-30"
  },
  "entries": [
   {
@@ -334,7 +344,7 @@
   {
    "provider": "techopenclaw",
    "model": "deepseek-v4-flash-tier3",
-   "family": "all",
+   "family": "deepseek",
    "sub": null,
    "payg": {
     "in": 0.017731538461538462,
@@ -351,7 +361,7 @@
   {
    "provider": "techopenclaw",
    "model": "deepseek-v4-pro",
-   "family": "all",
+   "family": "deepseek",
    "sub": null,
    "payg": {
     "in": 0.015384615384615385,
@@ -367,7 +377,7 @@
   {
    "provider": "techopenclaw",
    "model": "deepseek-v4-pro-tier3",
-   "family": "all",
+   "family": "deepseek",
    "sub": null,
    "payg": {
     "in": 0.16835000000000003,
@@ -384,7 +394,7 @@
   {
    "provider": "techopenclaw",
    "model": "deepseek-v4.1-flash",
-   "family": "all",
+   "family": "deepseek",
    "sub": null,
    "payg": {
     "in": 0.015384615384615385,
@@ -400,7 +410,7 @@
   {
    "provider": "techopenclaw",
    "model": "deepseek-v4.1-flash-1017",
-   "family": "all",
+   "family": "deepseek",
    "sub": null,
    "payg": {
     "in": 0.03,
@@ -417,7 +427,7 @@
   {
    "provider": "techopenclaw",
    "model": "deepseek-v4.1-flash-1017-standard",
-   "family": "all",
+   "family": "deepseek",
    "sub": null,
    "payg": {
     "in": 0.010957692307692309,
@@ -434,7 +444,7 @@
   {
    "provider": "techopenclaw",
    "model": "deepseek-v4.1-flash-1017-tier3",
-   "family": "all",
+   "family": "deepseek",
    "sub": null,
    "payg": {
     "in": 0.00537923076923077,
@@ -451,7 +461,7 @@
   {
    "provider": "techopenclaw",
    "model": "deepseek-v4.1-flash-1017-uncensored",
-   "family": "all",
+   "family": "deepseek",
    "sub": null,
    "payg": {
     "in": 0.07692307692307693,
@@ -467,7 +477,7 @@
   {
    "provider": "techopenclaw",
    "model": "deepseek-v4.1-flash-1214",
-   "family": "all",
+   "family": "deepseek",
    "sub": null,
    "payg": {
     "in": 0.03,
@@ -484,7 +494,7 @@
   {
    "provider": "techopenclaw",
    "model": "deepseek-v4.1-flash-1214-tier3",
-   "family": "all",
+   "family": "deepseek",
    "sub": null,
    "payg": {
     "in": 0.009284230769230769,
@@ -501,7 +511,7 @@
   {
    "provider": "techopenclaw",
    "model": "deepseek-v4.1-flash-1214-uncensored",
-   "family": "all",
+   "family": "deepseek",
    "sub": null,
    "payg": {
     "in": 0.07692307692307693,
@@ -517,7 +527,7 @@
   {
    "provider": "techopenclaw",
    "model": "deepseek-v4.1-flash-1214-uncensored-tier3",
-   "family": "all",
+   "family": "deepseek",
    "sub": null,
    "payg": {
     "in": 0.2171615384615385,
@@ -534,7 +544,7 @@
   {
    "provider": "techopenclaw",
    "model": "deepseek-v4.1-flash-standard",
-   "family": "all",
+   "family": "deepseek",
    "sub": null,
    "payg": {
     "in": 0.021915384615384618,
@@ -551,7 +561,7 @@
   {
    "provider": "techopenclaw",
    "model": "deepseek-v4.1-flash-tier3",
-   "family": "all",
+   "family": "deepseek",
    "sub": null,
    "payg": {
     "in": 0.01055923076923077,
@@ -1618,7 +1628,7 @@
   {
    "provider": "claudible",
    "model": "deepseek-3.2",
-   "family": "all",
+   "family": "deepseek",
    "sub": {
     "in": 0.13846153846153847,
     "out": 0.6923076923076923,
@@ -1874,7 +1884,7 @@
   {
    "provider": "claudible",
    "model": "deepseek-flash",
-   "family": "all",
+   "family": "deepseek",
    "sub": {
     "in": 0.036923076923076927,
     "out": 0.07384615384615385,
@@ -1890,7 +1900,7 @@
   {
    "provider": "claudible",
    "model": "deepseek-v4-flash",
-   "family": "all",
+   "family": "deepseek",
    "sub": {
     "in": 0.036923076923076927,
     "out": 0.07384615384615385,
@@ -1906,7 +1916,7 @@
   {
    "provider": "claudible",
    "model": "deepseek-v4-flash-vision-exp",
-   "family": "all",
+   "family": "deepseek",
    "sub": {
     "in": 0.036923076923076927,
     "out": 0.07384615384615385,
@@ -1922,7 +1932,7 @@
   {
    "provider": "claudible",
    "model": "deepseek-v4-pro",
-   "family": "all",
+   "family": "deepseek",
    "sub": {
     "in": 0.36923076923076925,
     "out": 0.7384615384615385,
@@ -2773,7 +2783,7 @@
   {
    "provider": "experiential",
    "model": "deepseek-v4.1-flash",
-   "family": "all",
+   "family": "deepseek",
    "sub": {
     "in": 0.6,
     "out": 2.4,
@@ -3228,7 +3238,7 @@
   {
    "provider": "infinityrouter",
    "model": "deepseek-v4.1-flash-1214",
-   "family": "all",
+   "family": "deepseek",
    "sub": null,
    "payg": {
     "in": 0.002699,
@@ -3244,7 +3254,7 @@
   {
    "provider": "infinityrouter",
    "model": "deepseek-v4.1-flash-abliterated",
-   "family": "all",
+   "family": "deepseek",
    "sub": null,
    "payg": {
     "in": 0.008996,
@@ -3853,7 +3863,7 @@
   {
    "provider": "trollllm",
    "model": "deepseek-v4-pro",
-   "family": "all",
+   "family": "deepseek",
    "sub": null,
    "payg": {
     "in": 0.474,
@@ -3872,7 +3882,7 @@
   {
    "provider": "trollllm",
    "model": "deepseek-v4-flash",
-   "family": "all",
+   "family": "deepseek",
    "sub": null,
    "payg": {
     "in": 0.211,
@@ -3891,7 +3901,7 @@
   {
    "provider": "trollllm",
    "model": "deepseek-v4-1-flash",
-   "family": "all",
+   "family": "deepseek",
    "sub": null,
    "payg": {
     "in": 0.241,
@@ -4310,7 +4320,7 @@
   {
    "provider": "openclaude",
    "model": "deepseek-v4.1-flash",
-   "family": "all",
+   "family": "deepseek",
    "sub": null,
    "payg": {
     "in": 0.15,
@@ -4326,7 +4336,7 @@
   {
    "provider": "openclaude",
    "model": "deepseek-v3.2",
-   "family": "all",
+   "family": "deepseek",
    "sub": null,
    "payg": {
     "in": 0.3,
@@ -4342,7 +4352,7 @@
   {
    "provider": "openclaude",
    "model": "deepseek-3.2",
-   "family": "all",
+   "family": "deepseek",
    "sub": null,
    "payg": {
     "in": 0.3,
@@ -4385,6 +4395,261 @@
     "cost_cache": 1.8
    },
    "note": "giá niêm yết USD; đơn vị quota top-up/VIP chưa đối chiếu request thật",
+   "status": null
+  },
+  {
+   "provider": "martllm",
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "family": "deepseek",
+   "sub": null,
+   "payg": {
+    "in": 0.004018,
+    "out": 0.016073,
+    "unit": "USD/1M",
+    "plan": "PAYG · offers now",
+    "cache_read": 4.7e-05,
+    "cost": 0.006429000000000001,
+    "cost_cache": 0.0038875600000000004
+   },
+   "note": "giá offers now; marketplace, giá biến động",
+   "status": null
+  },
+  {
+   "provider": "martllm",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "family": "deepseek",
+   "sub": null,
+   "payg": {
+    "in": 0.004744,
+    "out": 0.016869,
+    "unit": "USD/1M",
+    "plan": "PAYG · offers now",
+    "cache_read": 9.5e-05,
+    "cost": 0.007169,
+    "cost_cache": 0.00419364
+   },
+   "note": "giá offers now; marketplace, giá biến động",
+   "status": null
+  },
+  {
+   "provider": "martllm",
+   "model": "deepseek/deepseek-v4.1-flash-1214",
+   "family": "deepseek",
+   "sub": null,
+   "payg": {
+    "in": 0.0195,
+    "out": 0.078,
+    "unit": "USD/1M",
+    "plan": "PAYG · offers now",
+    "cache_read": 0.00039,
+    "cost": 0.031200000000000002,
+    "cost_cache": 0.018969600000000003
+   },
+   "note": "giá offers now; marketplace, giá biến động",
+   "status": null
+  },
+  {
+   "provider": "martllm",
+   "model": "deepseek/deepseek-v4-flash",
+   "family": "deepseek",
+   "sub": null,
+   "payg": {
+    "in": 0.016797,
+    "out": 0.034887,
+    "unit": "USD/1M",
+    "plan": "PAYG · offers now",
+    "cache_read": 0.003359,
+    "cost": 0.020415000000000003,
+    "cost_cache": 0.011814680000000001
+   },
+   "note": "giá offers now; marketplace, giá biến động",
+   "status": null
+  },
+  {
+   "provider": "martllm",
+   "model": "deepseek/deepseek-v4-pro",
+   "family": "deepseek",
+   "sub": null,
+   "payg": {
+    "in": 0.110448,
+    "out": 0.220896,
+    "unit": "USD/1M",
+    "plan": "PAYG · offers now",
+    "cache_read": 0.003682,
+    "cost": 0.1325376,
+    "cost_cache": 0.06420736
+   },
+   "note": "giá offers now; marketplace, giá biến động",
+   "status": null
+  },
+  {
+   "provider": "martllm",
+   "model": "deepseek/deepseek-v4.1-flash-1214-fast",
+   "family": "deepseek",
+   "sub": null,
+   "payg": {
+    "in": 0.30776,
+    "out": 1.231039,
+    "unit": "USD/1M",
+    "plan": "PAYG · paid 7d",
+    "cache_read": 0.006155,
+    "cost": 0.49241579999999996,
+    "cost_cache": 0.2993886
+   },
+   "note": "giá paid 7d; marketplace, giá biến động; fast tier",
+   "status": null
+  },
+  {
+   "provider": "martllm",
+   "model": "deepseek/deepseek-v4.1-flash-1017-fast",
+   "family": "deepseek",
+   "sub": null,
+   "payg": {
+    "in": 0.35276,
+    "out": 1.411041,
+    "unit": "USD/1M",
+    "plan": "PAYG · paid 7d",
+    "cache_read": 0.008231,
+    "cost": 0.5644162,
+    "cost_cache": 0.34391764
+   },
+   "note": "giá paid 7d; marketplace, giá biến động; fast tier",
+   "status": null
+  },
+  {
+   "provider": "martllm",
+   "model": "deepseek/deepseek-v4.1-flash-fast",
+   "family": "deepseek",
+   "sub": null,
+   "payg": {
+    "in": 0.5625,
+    "out": 2.25,
+    "unit": "USD/1M",
+    "plan": "PAYG · offers now",
+    "cache_read": 0.013125,
+    "cost": 0.9,
+    "cost_cache": 0.5484
+   },
+   "note": "giá offers now; marketplace, giá biến động; fast tier",
+   "status": null
+  },
+  {
+   "provider": "martllm",
+   "model": "deepseek/deepseek-v4.1-flash-1214-ultrafast",
+   "family": "deepseek",
+   "sub": null,
+   "payg": {
+    "in": 0.353359,
+    "out": 1.413432,
+    "unit": "USD/1M",
+    "plan": "PAYG · paid 7d",
+    "cache_read": 0.007067,
+    "cost": 0.5653736,
+    "cost_cache": 0.34374672
+   },
+   "note": "giá paid 7d; marketplace, giá biến động; ultrafast tier, đắt gấp ~10-50× standard",
+   "status": null
+  },
+  {
+   "provider": "martllm",
+   "model": "deepseek/deepseek-v4.1-flash-1017-ultrafast",
+   "family": "deepseek",
+   "sub": null,
+   "payg": {
+    "in": 0.982376,
+    "out": 3.929502,
+    "unit": "USD/1M",
+    "plan": "PAYG · paid 7d",
+    "cache_read": 0.019648,
+    "cost": 1.5718012000000001,
+    "cost_cache": 0.9556552800000001
+   },
+   "note": "giá paid 7d; marketplace, giá biến động; ultrafast tier, đắt gấp ~10-50× standard",
+   "status": null
+  },
+  {
+   "provider": "opengateway",
+   "model": "deepseek/deepseek-v4.1-flash-eco",
+   "family": "deepseek",
+   "sub": null,
+   "payg": {
+    "in": 0.03,
+    "out": 0.12,
+    "unit": "USD/1M",
+    "plan": "PAYG · schedule price",
+    "cache_read": 0.0006,
+    "cost": 0.048,
+    "cost_cache": 0.029184
+   },
+   "note": "−90% always-on; throughput-first tier",
+   "status": null
+  },
+  {
+   "provider": "opengateway",
+   "model": "deepseek/deepseek-v4.1-flash-ultrafast",
+   "family": "deepseek",
+   "sub": null,
+   "payg": {
+    "in": 0.24,
+    "out": 0.96,
+    "unit": "USD/1M",
+    "plan": "PAYG · schedule price",
+    "cache_read": 0.0048,
+    "cost": 0.384,
+    "cost_cache": 0.233472
+   },
+   "note": "−60% sau 2026-12-30 06:00 UTC; trước đó $0.36/$1.44",
+   "status": null
+  },
+  {
+   "provider": "opengateway",
+   "model": "deepseek/deepseek-flash",
+   "family": "deepseek",
+   "sub": null,
+   "payg": {
+    "in": 0.15,
+    "out": 0.6,
+    "unit": "USD/1M",
+    "plan": "PAYG · schedule price",
+    "cache_read": 0.003,
+    "cost": 0.24,
+    "cost_cache": 0.14592
+   },
+   "note": "official route",
+   "status": null
+  },
+  {
+   "provider": "opengateway",
+   "model": "deepseek/deepseek-v4-flash",
+   "family": "deepseek",
+   "sub": null,
+   "payg": {
+    "in": 0.396,
+    "out": 1.19,
+    "unit": "USD/1M",
+    "plan": "PAYG · schedule price",
+    "cache_read": 0.0126,
+    "cost": 0.5548,
+    "cost_cache": 0.30942400000000003
+   },
+   "note": "−10% limited",
+   "status": null
+  },
+  {
+   "provider": "opengateway",
+   "model": "deepseek/deepseek-v4-pro",
+   "family": "deepseek",
+   "sub": null,
+   "payg": {
+    "in": 1.188,
+    "out": 3.564,
+    "unit": "USD/1M",
+    "plan": "PAYG · schedule price",
+    "cache_read": 0.0396,
+    "cost": 1.6632000000000002,
+    "cost_cache": 0.9282240000000002
+   },
+   "note": "−10% limited",
    "status": null
   }
  ]

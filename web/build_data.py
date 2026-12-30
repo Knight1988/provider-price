@@ -19,6 +19,8 @@ VERIFIED = {
     "selora": "2026-12-25",
     "infinityrouter": "2026-12-25",
     "trollllm": "2026-12-25",
+    "martllm": "2026-12-30",
+    "opengateway": "2026-12-30",
 }
 
 PROVIDERS = {
@@ -29,6 +31,8 @@ PROVIDERS = {
     "selora": {"name": "Selora", "site": "selora.lol"},
     "infinityrouter": {"name": "InfinityRouter", "site": "infinityrouter.dev"},
     "trollllm": {"name": "TrollLLM", "site": "trollllm.xyz"},
+    "martllm": {"name": "MartLLM", "site": "martllm.com"},
+    "opengateway": {"name": "OpenGateway", "site": "opengateway.ai"},
 }
 
 # ---------- helpers ----------
@@ -79,6 +83,9 @@ def family(model_id):
     # sol as a whole token (regex (^|[-_/])sol($|[-_.]))
     if re.search(r"(^|[-_/])sol($|[-_.])", m):
         return "sol"
+    # deepseek family: any deepseek model id
+    if "deepseek" in m:
+        return "deepseek"
     return "all"
 
 
@@ -391,6 +398,55 @@ for model, i, o in OC_MODELS:
         payg={"in": i, "out": o, "unit": "USD/1M", "plan": "PAYG top-up (quota chưa kiểm chứng)"},
         note="giá niêm yết USD; đơn vị quota top-up/VIP chưa đối chiếu request thật")
 
+# =================== MartLLM ===================
+# Marketplace PAYG, USD/1M. Prices from api.martllm.com/v1/models/<id> on 2026-12-30.
+# price_basis offers_now = cheapest offer now; paid_7d = average of what buyers paid last 7d.
+# Note in each entry which basis was used.
+MART_MODELS = [
+    # model, in, out, cache_read, basis_note
+    ("deepseek-v4.1-flash-1017",        0.004018, 0.016073, 0.000047, "offers_now"),
+    ("deepseek-v4.1-flash",             0.004744, 0.016869, 0.000095, "offers_now"),
+    ("deepseek-v4.1-flash-1214",        0.0195,   0.078,    0.00039,  "offers_now"),
+    ("deepseek-v4-flash",               0.016797,0.034887, 0.003359, "offers_now"),
+    ("deepseek-v4-pro",                 0.110448,0.220896, 0.003682, "offers_now"),
+    ("deepseek-v4.1-flash-1214-fast",   0.30776, 1.231039, 0.006155, "paid_7d"),
+    ("deepseek-v4.1-flash-1017-fast",   0.35276, 1.411041, 0.008231, "paid_7d"),
+    ("deepseek-v4.1-flash-fast",        0.5625,  2.25,     0.013125,"offers_now"),
+    ("deepseek-v4.1-flash-1214-ultrafast",0.353359,1.413432,0.007067,"paid_7d"),
+    ("deepseek-v4.1-flash-1017-ultrafast",0.982376,3.929502,0.019648,"paid_7d"),
+]
+for model, i, o, cr, basis in MART_MODELS:
+    note = f"giá {basis.replace('_',' ')}; marketplace, giá biến động"
+    if "ultrafast" in model:
+        note += "; ultrafast tier, đắt gấp ~10-50× standard"
+    elif "fast" in model:
+        note += "; fast tier"
+    add("martllm", "deepseek/" + model, "auto",
+        sub=None,
+        payg={"in": i, "out": o, "unit": "USD/1M",
+              "plan": f"PAYG · {basis.replace('_',' ')}",
+              "cache_read": cr},
+        note=note)
+
+# =================== OpenGateway ===================
+# USD/1M from apis.opengateway.ai/v1/models on 2026-12-30.
+# Prices are schedule-based; ultrafast has a pending price change at 2026-12-30T06:00:00Z.
+OG_MODELS = [
+    # model, in, out, cache_read, note
+    ("deepseek-v4.1-flash-eco",      0.030, 0.120, 0.0006,  "−90% always-on; throughput-first tier"),
+    ("deepseek-v4.1-flash-ultrafast",0.240, 0.960, 0.0048,  "−60% sau 2026-12-30 06:00 UTC; trước đó $0.36/$1.44"),
+    ("deepseek-flash",               0.150, 0.600, 0.003,   "official route"),
+    ("deepseek-v4-flash",            0.396, 1.190, 0.0126,  "−10% limited"),
+    ("deepseek-v4-pro",              1.188, 3.564, 0.0396,  "−10% limited"),
+]
+for model, i, o, cr, note in OG_MODELS:
+    add("opengateway", "deepseek/" + model, "auto",
+        sub=None,
+        payg={"in": i, "out": o, "unit": "USD/1M",
+              "plan": "PAYG · schedule price",
+              "cache_read": cr},
+        note=note)
+
 # ---------- compute cost metrics ----------
 # workload: 80% input / 20% output over 1M total tokens.
 def cost(price):
@@ -426,7 +482,7 @@ for e in entries:
     out_entries.append(e2)
 
 data = {
-    "generated": "2026-12-29",
+    "generated": "2026-12-30",
     "fx_vnd_per_usd": FX,
     "workload": "80% input / 20% output, 1M total tokens",
     "providers": PROVIDERS,
